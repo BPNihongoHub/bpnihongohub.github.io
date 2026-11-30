@@ -1,7 +1,127 @@
 {
- "updated": "2026-11-27 09:00",
+ "updated": "2026-12-01 02:00",
  "note": "Short summaries in our own easy Japanese, based on NHK headlines. Each item disappears 7 days after its date. Full story: NHK link.",
  "items": [
+  {
+   "d": "2026-11-30",
+   "cat": "quake",
+   "lv": "important",
+   "ja": "アリューシャン列島でM7.5の大きい地震がありました。日本では海の高さが少し変わるかもしれませんが、被害の心配はありません。",
+   "ne": "अलास्काको एलुसियन टापुमा M7.5 को ठूलो भूकम्प गयो। जापानमा समुद्रको सतह अलिकति फेरिन सक्छ, तर क्षतिको चिन्ता छैन।",
+   "en": "An M7.5 quake struck the Aleutian Islands. Japan may see small sea-level changes, but no damage is expected.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261130de83571",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-11-30",
+   "cat": "politics",
+   "lv": "important",
+   "ja": "高市首相は、消費税を下げる法律などを決めるために、野党と話し合うように言いました。",
+   "ne": "प्रधानमन्त्री ताकाइचीले उपभोग कर (消費税) घटाउने कानुन लगायत पास गराउन विपक्षीसँग छलफल गर्न निर्देशन दिइन्।",
+   "en": "PM Takaichi told her party to work with the opposition to pass bills including a consumption-tax cut.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261130de83971",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-11-30",
+   "cat": "politics",
+   "lv": "info",
+   "ja": "3人目からの子どもに1000万円を新しく配る案について、自民党の幹部は「そうではない」と説明しました。",
+   "ne": "तेस्रो वा सोभन्दा पछिको बच्चालाई नयाँ १ करोड येन दिने प्रस्ताव होइन भनी LDP का नेताले स्पष्ट पारे।",
+   "en": "An LDP executive said the population-strategy proposal is not a new ¥10 million payment for third and later children.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261130de83911",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-11-30",
+   "cat": "economy",
+   "lv": "info",
+   "ja": "円の値段が下がりました（円安）。",
+   "ne": "येनको मूल्य घट्यो (येन कमजोर भयो)।",
+   "en": "The yen weakened.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261130de83908",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-11-30",
+   "cat": "culture",
+   "lv": "info",
+   "ja": "日本の「書道」が、ユネスコの無形文化遺産になることになりました。",
+   "ne": "जापानको \"सुलेखन कला (書道)\" युनेस्कोको अमूर्त सांस्कृतिक सम्पदामा सूचीकृत हुने भयो।",
+   "en": "Japanese calligraphy (shodo) is set to become a UNESCO Intangible Cultural Heritage.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261130de83505",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-11-30",
+   "cat": "safety",
+   "lv": "safety",
+   "ja": "群馬県前橋市の町の中で、地下の水路のカメラにクマが写りました。クマに気をつけてください。",
+   "ne": "गुन्माको माएबासी सहरभित्र भूमिगत नालाको क्यामेरामा भालु देखियो। भालुबाट सावधान रहनुहोस्।",
+   "en": "Maebashi, Gunma: a bear was caught on camera in an underground channel in the city. Watch out for bears.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261130de83740",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-11-30",
+   "cat": "safety",
+   "lv": "important",
+   "ja": "特殊詐欺（電話などでお金をだましとる犯罪）に気をつけるように、警察などが呼びかけました。",
+   "ne": "फोन आदिबाट पैसा ठग्ने अपराध (特殊詐欺) बाट सावधान रहन प्रहरी लगायतले आग्रह गरे।",
+   "en": "Police and others urged people to watch out for phone and other \"special fraud\" scams.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261130de83661",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-11-30",
+   "cat": "transport",
+   "lv": "info",
+   "ja": "JR総武快速線は、止まっていましたが、また動き始めました。",
+   "ne": "रोकिएको JR सोबु र्‍यापिड लाइन फेरि चल्न थाल्यो।",
+   "en": "The JR Sobu Rapid Line has resumed service.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261130de83962",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-11-29",
+   "cat": "weather",
+   "lv": "safety",
+   "ja": "日本海側の山を中心に雪が降り、全国で冬の寒さになりました。なだれに気をつけてください。",
+   "ne": "जापान सागरतर्फका पहाडमा हिउँ पर्‍यो र देशभर जाडो भयो। हिमपहिरो (なだれ) बाट सावधान रहनुहोस्।",
+   "en": "Snow mainly in Sea-of-Japan-side mountains; winter cold nationwide. Beware of avalanches.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261129de83132",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-11-29",
+   "cat": "accident",
+   "lv": "safety",
+   "ja": "栃木県さくら市で、店と家が焼ける火事があり、男性1人が亡くなりました。",
+   "ne": "तोचिगीको साकुरा सहरमा पसल र घर जल्ने आगलागीमा एक पुरुषको मृत्यु भयो।",
+   "en": "Sakura, Tochigi: a fire burned a shop-house; one man died.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261129de83235",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-11-28",
+   "cat": "sports",
+   "lv": "info",
+   "ja": "フィギュアスケートのNHK杯で、男子はマリニン選手が優勝し、女子の千葉百音選手は2位でした。",
+   "ne": "फिगर स्केटिङ NHK कपमा पुरुषतर्फ मालिनिनले जिते र महिलातर्फ चिबा मोने दोस्रो भइन्।",
+   "en": "Figure skating NHK Trophy: Malinin won the men's title; Mone Chiba was second in the women's.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261128de82900",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-11-28",
+   "cat": "economy",
+   "lv": "info",
+   "ja": "政府は、データセンターを作るときのための指針を作ることにしました。",
+   "ne": "सरकारले डाटा सेन्टर बनाउँदा पालना गर्ने निर्देशिका बनाउने भयो।",
+   "en": "The government will draw up guidelines for building data centers.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261128de82863",
+   "src": "NHK"
+  },
   {
    "d": "2026-11-27",
    "cat": "weather",
@@ -391,60 +511,6 @@
    "en": "Panasonic showed a four-legged robot that automatically checks lighting at places such as ballparks.",
    "u": "https://news.web.nhk/newsweb/na/nd-20261125de81544",
    "src": "NHK"
-  },
-  {
-   "d": "2026-11-24",
-   "cat": "weather",
-   "lv": "important",
-   "ja": "気象庁によると、この冬はいつもより暖かくなりそうです。でも、気温の変化が大きく、大雪になるおそれもあります。",
-   "ne": "मौसम विभागका अनुसार यो जाडो सामान्यभन्दा न्यानो हुन सक्छ। तर तापक्रम धेरै फेरिने र ठूलो हिउँ पर्ने सम्भावना पनि छ।",
-   "en": "The weather agency says this winter will likely be warmer than usual, but temperatures will change a lot and heavy snow is possible.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261124de80586"
-  },
-  {
-   "d": "2026-11-24",
-   "cat": "weather",
-   "lv": "safety",
-   "ja": "前線が通って、関東でも雨と風が強くなりました。長野などでは雪も降りました。",
-   "ne": "मौसमी रेखा पार गर्दा कान्तोमा पनि वर्षा र हावा बढ्यो। नागानो आदिमा हिउँ पनि पर्‍यो।",
-   "en": "A weather front brought strong rain and wind to Kanto, and snow in places like Nagano.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261124de80744"
-  },
-  {
-   "d": "2026-11-24",
-   "cat": "politics",
-   "lv": "info",
-   "ja": "高市首相は、今年2回目の補正予算を作るように指示しました。",
-   "ne": "प्रधानमन्त्री ताकाइचीले यो वर्षको दोस्रो पूरक बजेट बनाउन निर्देशन दिनुभयो।",
-   "en": "Prime Minister Takaichi ordered the making of this year's second extra budget.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261124de80761"
-  },
-  {
-   "d": "2026-11-24",
-   "cat": "economy",
-   "lv": "info",
-   "ja": "10月、東京23区の中古マンションの値段は、5か月続けて下がりました。",
-   "ne": "अक्टोबरमा टोकियोका २३ वडामा पुराना अपार्टमेन्टको मूल्य लगातार ५ महिना घट्यो।",
-   "en": "In October, used apartment prices in Tokyo's 23 wards fell for the 5th month in a row.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261124de80510"
-  },
-  {
-   "d": "2026-11-24",
-   "cat": "politics",
-   "lv": "info",
-   "ja": "国会で、消費税を下げるとどんな効果があるか、専門家が意見を話しました。",
-   "ne": "संसदमा उपभोग कर घटाउँदा के असर हुन्छ भन्नेबारे विज्ञहरूले आफ्नो विचार राखे।",
-   "en": "In the Diet, experts gave opinions on the effects of cutting the consumption tax.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261124de80414"
-  },
-  {
-   "d": "2026-11-24",
-   "cat": "safety",
-   "lv": "safety",
-   "ja": "北海道でクマ（ヒグマ）が出たという情報が続いています。山や森の近くでは気をつけてください。",
-   "ne": "होक्काइदोमा भालु (हिगुमा) देखिएको खबर लगातार आइरहेको छ। पहाड र जङ्गल नजिक होसियार हुनुहोस्।",
-   "en": "Brown bear sightings continue in Hokkaido. Be careful near mountains and forests.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261124de80701"
   }
  ]
 }
