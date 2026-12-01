@@ -1,7 +1,107 @@
 {
- "updated": "2026-12-01 02:00",
+ "updated": "2026-12-01 09:00",
  "note": "Short summaries in our own easy Japanese, based on NHK headlines. Each item disappears 7 days after its date. Full story: NHK link.",
  "items": [
+  {
+   "d": "2026-12-01",
+   "cat": "weather",
+   "lv": "safety",
+   "ja": "東北の日本海側では、昼前まで強い風や高い波、土砂災害に十分気をつけてください。",
+   "ne": "तोहोकुको जापान सागरतर्फ दिउँसोअघिसम्म तेज हावा, अग्लो छाल र पहिरोबाट धेरै सावधान रहनुहोस्।",
+   "en": "Sea-of-Japan side of Tohoku: watch for strong winds, high waves and landslides until late morning.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261201de84087",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-01",
+   "cat": "weather",
+   "lv": "safety",
+   "ja": "北海道の渡島・桧山地方に、竜巻に注意するよう情報が出ました。",
+   "ne": "होक्काइडोको ओसिमा र हियामा क्षेत्रमा आँधीबेहरी (竜巻) बाट सावधान रहन सूचना जारी भयो।",
+   "en": "Tornado alert issued for the Oshima and Hiyama areas of Hokkaido.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261201de84081",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-01",
+   "cat": "foreigners",
+   "lv": "important",
+   "ja": "交通安全白書は、外国人ドライバーの事故を減らすための対策を強くするべきだとしています。",
+   "ne": "सडक सुरक्षा श्वेतपत्रले विदेशी चालकका दुर्घटना घटाउन उपाय कडा बनाउनुपर्ने बतायो।",
+   "en": "The traffic safety white paper calls for stronger measures to prevent accidents by foreign drivers.",
+   "u": "https://news.web.nhk/newsweb/na/na-k10015148091000",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-01",
+   "cat": "society",
+   "lv": "safety",
+   "ja": "東京のJR馬喰町駅で女性がホームから突き落とされて亡くなったとみられ、中国籍の留学生が逮捕されました。",
+   "ne": "टोकियोको JR बाकुरोचो स्टेशनमा एक महिलालाई प्लेटफर्मबाट धकेलिएर मृत्यु भएको आशंका छ, चिनियाँ नागरिक विद्यार्थी पक्राउ परे।",
+   "en": "A woman died after apparently being pushed at JR Bakurocho Station, Tokyo; a Chinese student was arrested.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261201de84024",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-01",
+   "cat": "politics",
+   "lv": "info",
+   "ja": "消費税を下げる法律の案について、立憲民主党は高市首相が出て質問に答えるよう求めています。",
+   "ne": "उपभोग कर घटाउने विधेयकबारे CDP ले प्रधानमन्त्री ताकाइची आफैँ आएर प्रश्नको जवाफ दिनुपर्ने माग गरेको छ।",
+   "en": "On the consumption-tax cut bill, the CDP wants PM Takaichi to attend and answer questions.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261201de84032",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-01",
+   "cat": "transport",
+   "lv": "info",
+   "ja": "リニア中央新幹線の名古屋駅の工事が、東山線の工区でも遅れています（JR東海）。",
+   "ne": "लिनियर सिन्कान्सेनको नागोया स्टेशन निर्माण हिगासियामा लाइन खण्डमा पनि ढिलो भइरहेको JR सेन्ट्रलले बतायो।",
+   "en": "JR Central: Linear Shinkansen construction at Nagoya Station is also delayed in the Higashiyama Line section.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261201de84015",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-01",
+   "cat": "society",
+   "lv": "important",
+   "ja": "浜岡原子力発電所の不正は、いちばん重いレベルのルール違反だと規制庁が評価する方針です。",
+   "ne": "हामाओका आणविक बिजुली केन्द्रको अनियमिततालाई सबैभन्दा गम्भीर स्तरको नियम उल्लङ्घन मान्ने नियामक निकायको योजना छ।",
+   "en": "Regulators plan to rate the Hamaoka nuclear plant misconduct as the most serious level of rule violation.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261130de83995",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-01",
+   "cat": "society",
+   "lv": "info",
+   "ja": "日本製鉄の工場の爆発事故から1年です。会社は安全を一番大切にすると話しました。",
+   "ne": "निप्पोन स्टिलको कारखानामा विस्फोट भएको एक वर्ष भयो। कम्पनीले सुरक्षालाई पहिलो प्राथमिकता दिने बतायो।",
+   "en": "One year after the Nippon Steel plant explosion, the company pledged to put safe operation first.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261201de84008",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-01",
+   "cat": "world",
+   "lv": "info",
+   "ja": "中国で初めて、外国人の宇宙飛行士が宇宙から地球に帰ってきました。",
+   "ne": "चीनमा पहिलो पटक विदेशी अन्तरिक्ष यात्री अन्तरिक्षबाट पृथ्वी फर्किए।",
+   "en": "For the first time, a foreign astronaut has returned to Earth on a Chinese mission.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261201de84010",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-01",
+   "cat": "world",
+   "lv": "info",
+   "ja": "国際刑事裁判所（ICC）の赤根智子所長が、会議で各国に支援を求めました。",
+   "ne": "अन्तर्राष्ट्रिय फौजदारी अदालत (ICC) की अध्यक्ष अकाने तोमोकोले सम्मेलनमा देशहरूसँग सहयोग मागिन्।",
+   "en": "ICC President Tomoko Akane asked member states for support at their assembly.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261201de84055",
+   "src": "NHK"
+  },
   {
    "d": "2026-11-30",
    "cat": "quake",
