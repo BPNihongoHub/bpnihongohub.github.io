@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01 09:00",
+ "updated": "2026-12-01 21:00",
  "note": "Short summaries in our own easy Japanese, based on NHK headlines. Each item disappears 7 days after its date. Full story: NHK link.",
  "items": [
   {
@@ -100,6 +100,66 @@
    "ne": "अन्तर्राष्ट्रिय फौजदारी अदालत (ICC) की अध्यक्ष अकाने तोमोकोले सम्मेलनमा देशहरूसँग सहयोग मागिन्।",
    "en": "ICC President Tomoko Akane asked member states for support at their assembly.",
    "u": "https://news.web.nhk/newsweb/na/nd-20261201de84055",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-01",
+   "cat": "safety",
+   "lv": "safety",
+   "ja": "JR馬喰町駅の事件で、逮捕された人は15分ぐらいホームを歩き回っていたことがわかりました。駅のホームでは、線路から離れて立ちましょう。",
+   "ne": "JR बाकुरोचो स्टेशनको घटनामा पक्राउ परेका व्यक्ति करिब १५ मिनेट प्लेटफर्ममा घुमिरहेको पत्ता लाग्यो। स्टेशनको प्लेटफर्ममा रेलमार्गबाट टाढा उभिनुहोस्।",
+   "en": "Bakurocho Station case: the suspect wandered the platform for about 15 minutes. Stand back from the edge on platforms.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261201de84593",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-01",
+   "cat": "accident",
+   "lv": "safety",
+   "ja": "福岡県上毛町で、軽自動車が川のそばの土手から落ちて、1人が亡くなりました。",
+   "ne": "फुकुओकाको कोगे सहरमा सानो गाडी खोला छेउको डिलबाट खस्दा एक जनाको मृत्यु भयो।",
+   "en": "Koge, Fukuoka: a light car fell from a riverbank and one person died.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261201de84678",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-01",
+   "cat": "economy",
+   "lv": "info",
+   "ja": "株の値段が少し上がりました。円の値段は少しだけ動きました。",
+   "ne": "सेयरको मूल्य अलिकति बढ्यो। येनको मूल्य थोरै मात्र हल्लियो।",
+   "en": "Stocks rose slightly; the yen moved only a little.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261201de84265",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-01",
+   "cat": "economy",
+   "lv": "info",
+   "ja": "熊本の地震で被害を受けた工場や店で、また仕事を始める動きがあります。",
+   "ne": "कुमामोतो भूकम्पले क्षति पुगेका कारखाना र पसलहरूले फेरि काम सुरु गर्न थालेका छन्।",
+   "en": "Factories and shops hit by the Kumamoto quake are starting to reopen.",
+   "u": "https://news.web.nhk/newsweb/na/na-k10015193321000",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-01",
+   "cat": "world",
+   "lv": "info",
+   "ja": "核兵器を禁止する条約の会議で、日本の被爆者が核兵器をなくすよう訴えました。",
+   "ne": "आणविक हतियार प्रतिबन्ध सन्धिको सम्मेलनमा जापानका परमाणु बम पीडितहरूले आणविक हतियार हटाउन आग्रह गरे।",
+   "en": "At the nuclear weapons ban treaty meeting, Japanese atomic-bomb survivors called for abolishing nuclear weapons.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261201de84655",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-01",
+   "cat": "society",
+   "lv": "info",
+   "ja": "宮城県の山の中で2人が見つかった事件で、女子高校生のスマホの電源が途中で切られた可能性があると調べられています。",
+   "ne": "मियागीको पहाडमा दुई जनाको शव भेटिएको घटनामा, हाईस्कूल छात्राको मोबाइल बीचमै बन्द गरिएको हुन सक्ने भनी अनुसन्धान भइरहेको छ।",
+   "en": "Miyagi mountain case: police think the high-school girl's phone may have been switched off partway.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261201de84211",
    "src": "NHK"
   },
   {
