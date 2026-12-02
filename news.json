@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02 09:00",
+ "updated": "2026-12-02 21:00",
  "note": "Short summaries in our own easy Japanese, based on NHK headlines. Each item disappears 7 days after its date. Full story: NHK link.",
  "items": [
   {
@@ -100,6 +100,86 @@
    "ne": "ओकिनावाका अमेरिकी सैनिक अड्डासम्बन्धी सम्झौता (SACO) भएको ३० वर्ष भयो, तर फुतेन्मा अड्डा अझै फिर्ता भएको छैन।",
    "en": "30 years after the SACO agreement, the return of the US Futenma base is still not in sight.",
    "u": "https://news.web.nhk/newsweb/na/nd-20261201de84735",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-02",
+   "cat": "foreigners",
+   "lv": "important",
+   "ja": "在留資格のルールが厳しくなり、日本に住む中国の人たちが不安に思っていることを、NHKが解説しました。",
+   "ne": "भिसा (在留資格) नियम कडा भएपछि जापानमा बस्ने चिनियाँहरू चिन्तित भएको बारे NHK ले व्याख्या गर्‍यो।",
+   "en": "NHK explainer: stricter residence-status rules are worrying Chinese residents in Japan.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261201de84264",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-02",
+   "cat": "weather",
+   "lv": "info",
+   "ja": "新潟県で、大雪で車が動けなくなったときのために、物を届ける訓練をしました。",
+   "ne": "निगातामा भारी हिउँले गाडी अड्किँदा राहत सामग्री पुर्‍याउने अभ्यास गरियो।",
+   "en": "Niigata held a drill delivering supplies to cars stranded by heavy snow.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261202de85159",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-02",
+   "cat": "safety",
+   "lv": "info",
+   "ja": "年末に向けて犯罪などを防ぐため、富山でパトロールが始まりました。",
+   "ne": "वर्षको अन्त्यतिर हुने अपराध रोक्न तोयामामा गस्ती सुरु भयो।",
+   "en": "Toyama started year-end patrols to prevent crime.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261202de84832",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-02",
+   "cat": "society",
+   "lv": "info",
+   "ja": "馬喰町駅の事件で、逮捕された人は「その日の夕方に突き落とすことを決めた」という内容を話しています。",
+   "ne": "बाकुरोचो स्टेशन घटनाका आरोपीले \"त्यस दिन बेलुका धकेल्ने निर्णय गरेँ\" भन्ने आशयको बयान दिएका छन्।",
+   "en": "Bakurocho case: the suspect reportedly said he decided that evening to push someone.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261202de85228",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-02",
+   "cat": "society",
+   "lv": "info",
+   "ja": "宮城県岩沼市のアパートで男性が亡くなり、一緒に住んでいた26歳の女性が殺人の疑いで逮捕されました。",
+   "ne": "मियागीको इवानुमाको अपार्टमेन्टमा एक पुरुषको मृत्यु भयो; सँगै बस्ने २६ वर्षीया महिला हत्याको आरोपमा पक्राउ परिन्।",
+   "en": "Iwanuma, Miyagi: a man died in an apartment; a 26-year-old woman living with him was arrested on suspicion of murder.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261202de85219",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-02",
+   "cat": "accident",
+   "lv": "safety",
+   "ja": "京都市西京区の家で火事があり、2人が病院に運ばれました。",
+   "ne": "क्योतोको निसिक्यो वार्डमा घरमा आगलागी हुँदा २ जनालाई अस्पताल लगियो।",
+   "en": "Nishikyo, Kyoto: a house fire sent two people to hospital.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261202de85273",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-02",
+   "cat": "society",
+   "lv": "info",
+   "ja": "柏崎刈羽原発でテロ対策の工事が延びたことについて、柏崎市長は「安全を守ってほしい」と話しました。",
+   "ne": "कासिवाजाकी-कारिवा आणविक केन्द्रमा आतङ्कवाद रोक्ने काम ढिलो भएकोमा मेयरले \"सुरक्षा सुनिश्चित गर्नुहोस्\" भने।",
+   "en": "Kashiwazaki-Kariwa nuclear plant: the mayor urged safety after anti-terror work was delayed.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261202de85248",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-02",
+   "cat": "culture",
+   "lv": "info",
+   "ja": "大分県の富貴寺で、紅葉の夜のライトアップが行われています。",
+   "ne": "ओइताको फुकिजी मन्दिरमा रातो पातको रातिको बत्ती सजावट भइरहेको छ।",
+   "en": "Fukiji Temple in Oita is lighting up its autumn leaves at night.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261202de84849",
    "src": "NHK"
   },
   {
@@ -360,6 +440,16 @@
    "ne": "तोचिगीको साकुरा सहरमा पसल र घर जल्ने आगलागीमा एक पुरुषको मृत्यु भयो।",
    "en": "Sakura, Tochigi: a fire burned a shop-house; one man died.",
    "u": "https://news.web.nhk/newsweb/na/nd-20261129de83235",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-11-29",
+   "cat": "foreigners",
+   "lv": "important",
+   "ja": "大きい運送会社で、「特定技能」の外国人ドライバーを雇う動きがあります。でも課題もあります。",
+   "ne": "ठूला ढुवानी कम्पनीहरूले \"特定技能\" भिसाका विदेशी चालक भर्ना गर्न थालेका छन्, तर केही चुनौती पनि छन्।",
+   "en": "Major logistics firms are starting to hire foreign drivers under Specified Skilled Worker (SSW) status, though challenges remain.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261129de83366",
    "src": "NHK"
   },
   {
