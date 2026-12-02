@@ -1,7 +1,107 @@
 {
- "updated": "2026-12-01 21:00",
+ "updated": "2026-12-02 09:00",
  "note": "Short summaries in our own easy Japanese, based on NHK headlines. Each item disappears 7 days after its date. Full story: NHK link.",
  "items": [
+  {
+   "d": "2026-12-02",
+   "cat": "weather",
+   "lv": "important",
+   "ja": "政府は、この冬の大雪にそなえて、首相官邸に情報を集める部屋を作りました。",
+   "ne": "सरकारले यस जाडोको भारी हिउँको तयारीका लागि प्रधानमन्त्री कार्यालयमा सूचना सङ्कलन कक्ष खोल्यो।",
+   "en": "The government set up an information office at the PM's residence to prepare for heavy snow this winter.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261201de84188",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-02",
+   "cat": "accident",
+   "lv": "safety",
+   "ja": "大阪府堺市で2階建てのアパートが全部焼ける火事があり、2人が亡くなり3人がけがをしました。",
+   "ne": "ओसाकाको साकाईमा दुईतले अपार्टमेन्ट पूरै जल्दा २ जनाको मृत्यु र ३ जना घाइते भए।",
+   "en": "Sakai, Osaka: a two-story apartment burned down; two died and three were injured.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261202de84768",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-02",
+   "cat": "safety",
+   "lv": "important",
+   "ja": "馬喰町駅の事件で、逮捕された人はホームドアがない別の駅にも行っていた可能性があります。",
+   "ne": "बाकुरोचो स्टेशन घटनाका आरोपी प्लेटफर्म ढोका नभएका अन्य स्टेशनमा पनि गएको हुन सक्ने देखियो।",
+   "en": "Bakurocho case: the suspect may also have visited other stations without platform doors.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261201de84730",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-02",
+   "cat": "politics",
+   "lv": "info",
+   "ja": "国会では、議員の数を減らす法律と消費税を下げる法律について、与党と野党の意見が分かれています。",
+   "ne": "संसदमा सांसद संख्या घटाउने र उपभोग कर घटाउने विधेयकबारे सत्तापक्ष र विपक्षीबीच मत बाझिएको छ।",
+   "en": "In the Diet, ruling and opposition parties disagree on how to debate seat cuts and the consumption-tax cut.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261202de84743",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-02",
+   "cat": "health",
+   "lv": "info",
+   "ja": "大阪大学で、おなかの中の赤ちゃんの肺の手術が、へその緒がつながったまま成功しました。日本で初めてです。",
+   "ne": "ओसाका विश्वविद्यालयमा नाल जोडिएकै अवस्थामा गर्भको बच्चाको फोक्सोको शल्यक्रिया सफल भयो। जापानमा पहिलो पटक हो।",
+   "en": "Osaka University: Japan's first lung surgery on a fetus while still attached by the umbilical cord succeeded.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261201de84726",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-02",
+   "cat": "transport",
+   "lv": "info",
+   "ja": "鹿児島県の南九州自動車道は、止まっていた一部の道が通れるようになりました。",
+   "ne": "कागोसिमाको मिनामी-क्युसु एक्सप्रेसवेको बन्द भएको केही खण्ड फेरि खुल्यो।",
+   "en": "Part of the Minami-Kyushu Expressway in Kagoshima has reopened.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261202de84754",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-02",
+   "cat": "transport",
+   "lv": "info",
+   "ja": "笹子トンネルの事故から14年です。古い道路や橋をなくしたりまとめたりする動きが広がっています。",
+   "ne": "सासागो सुरुङ दुर्घटना भएको १४ वर्ष भयो। पुराना सडक र पुल हटाउने वा एकीकृत गर्ने प्रयास बढ्दैछ।",
+   "en": "14 years after the Sasago Tunnel collapse, moves to remove or consolidate old infrastructure are spreading.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261201de84675",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-02",
+   "cat": "economy",
+   "lv": "info",
+   "ja": "沖縄の美ら海水族館の経済効果は1200億円以上だとわかりました。",
+   "ne": "ओकिनावाको चुराउमी एक्वेरियमको आर्थिक प्रभाव १२० अर्ब येनभन्दा बढी भएको पाइयो।",
+   "en": "Okinawa Churaumi Aquarium's economic impact is estimated at over ¥120 billion.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261202de84736",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-02",
+   "cat": "world",
+   "lv": "info",
+   "ja": "北朝鮮のキム総書記と中国の習主席が会い、関係を発展させることを確認しました。",
+   "ne": "उत्तर कोरियाका किम र चीनका सी जिनपिङले भेटेर सम्बन्ध अघि बढाउने कुरा पक्का गरे।",
+   "en": "North Korea's Kim and China's Xi met and agreed to develop ties.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261202de84745",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-02",
+   "cat": "politics",
+   "lv": "info",
+   "ja": "沖縄の米軍基地についての合意（SACO）から30年ですが、普天間基地はまだ返されていません。",
+   "ne": "ओकिनावाका अमेरिकी सैनिक अड्डासम्बन्धी सम्झौता (SACO) भएको ३० वर्ष भयो, तर फुतेन्मा अड्डा अझै फिर्ता भएको छैन।",
+   "en": "30 years after the SACO agreement, the return of the US Futenma base is still not in sight.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261201de84735",
+   "src": "NHK"
+  },
   {
    "d": "2026-12-01",
    "cat": "weather",
@@ -530,146 +630,6 @@
    "ne": "हिरोसिमाको आकितातामा त्यहाँको विशेष फल युजुको टिपाइ भइरहेको छ।",
    "en": "Akitakata, Hiroshima: harvest of the local specialty yuzu citrus is under way.",
    "u": "https://news.web.nhk/newsweb/na/nd-20261126de82135",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-11-25",
-   "cat": "economy",
-   "lv": "info",
-   "ja": "日本の株の値段が大きく下がりました。一時、2100円以上下がりました。半導体の会社の株が多く売られました。",
-   "ne": "जापानको शेयर मूल्य धेरै घट्यो। एक समय २१०० येनभन्दा बढी घट्यो। सेमिकन्डक्टर कम्पनीका शेयर धेरै बेचिए।",
-   "en": "Japanese stock prices fell sharply, at one point by more than 2,100 yen. Many semiconductor company shares were sold.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261125de80958"
-  },
-  {
-   "d": "2026-11-25",
-   "cat": "politics",
-   "lv": "info",
-   "ja": "政府は今年2回目の補正予算を作ります。熊本の地震からの復旧などに使う予定です。",
-   "ne": "सरकारले यो वर्ष दोस्रो पूरक बजेट बनाउँदैछ। मुख्य गरी कुमामोतो भूकम्पपछिको पुनर्निर्माणमा प्रयोग हुनेछ।",
-   "en": "The government will make a second extra budget this year, mainly for recovery from the Kumamoto earthquake.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261125de80904"
-  },
-  {
-   "d": "2026-11-25",
-   "cat": "weather",
-   "lv": "safety",
-   "ja": "空の上に強い寒気が来て、各地でとても寒くなりました。暖かい服を着てください。",
-   "ne": "माथि आकाशमा कडा चिसो हावा आएकाले धेरै ठाउँमा एकदमै जाडो भयो। न्यानो लुगा लगाउनुहोस्।",
-   "en": "Strong cold air has come over Japan and many places became very cold. Wear warm clothes.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261125de81083"
-  },
-  {
-   "d": "2026-11-25",
-   "cat": "weather",
-   "lv": "safety",
-   "ja": "青森県では雪が降りました。道がこおってすべりやすいので、気をつけてください。",
-   "ne": "आओमोरीमा हिउँ पर्‍यो। बाटो जमेर चिप्लो छ, होसियार हुनुहोस्।",
-   "en": "It snowed in Aomori. Roads are icy and slippery, so be careful.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261125de81049"
-  },
-  {
-   "d": "2026-11-25",
-   "cat": "weather",
-   "lv": "info",
-   "ja": "大雪で電気が止まっていた福島県の家は、すべて電気がもどりました。",
-   "ne": "ठूलो हिउँले फुकुसिमामा बिजुली गएका सबै घरमा अब बिजुली फर्कियो।",
-   "en": "Power has come back to all homes in Fukushima that lost electricity due to heavy snow.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261125de81495"
-  },
-  {
-   "d": "2026-11-25",
-   "cat": "foreigners",
-   "lv": "important",
-   "ja": "高いお金がかかる病院の治療を受けるために日本に来る外国人について、国（厚生労働省）はルールを強くする方向で考えています。",
-   "ne": "महँगो अस्पताल उपचार गराउने उद्देश्यले जापान आउने विदेशीबारे स्वास्थ्य मन्त्रालयले नियम कडा बनाउने तयारी गर्दैछ।",
-   "en": "The health ministry is planning stricter rules for foreigners who come to Japan to get expensive treatment under the health insurance system.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261125de81522"
-  },
-  {
-   "d": "2026-11-25",
-   "cat": "accident",
-   "lv": "safety",
-   "ja": "神奈川県で、車が道を反対に走って事故があり、人が亡くなりました。車は5分以上反対に走っていました。",
-   "ne": "कानागावामा गाडी उल्टो दिशामा गुडेर दुर्घटना भयो र एक जनाको मृत्यु भयो। गाडी ५ मिनेटभन्दा बढी उल्टो गुडेको थियो।",
-   "en": "In Kanagawa, a car driving the wrong way caused a fatal accident. It drove the wrong way for more than 5 minutes.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261125de81420"
-  },
-  {
-   "d": "2026-11-25",
-   "cat": "accident",
-   "lv": "safety",
-   "ja": "埼玉県上尾市で家が火事になり、1人が亡くなりました。冬は火事が多いので、ストーブなどに気をつけましょう。",
-   "ne": "साइतामाको आगेओमा घरमा आगलागी भई एक जनाको मृत्यु भयो। जाडोमा आगलागी धेरै हुन्छ, हिटर आदिमा ध्यान दिनुहोस्।",
-   "en": "A house fire in Ageo, Saitama killed one person. Fires are common in winter, so be careful with heaters.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261125de81449"
-  },
-  {
-   "d": "2026-11-25",
-   "cat": "politics",
-   "lv": "info",
-   "ja": "公明党と立憲民主党は、政治のお金（献金）のルールを強くする法律の案を、いっしょに国会に出しました。",
-   "ne": "कोमेइतो र संवैधानिक प्रजातान्त्रिक पार्टीले राजनीतिक चन्दाको नियम कडा पार्ने विधेयक संयुक्त रूपमा संसदमा पेश गरे।",
-   "en": "Komeito and the Constitutional Democratic Party jointly submitted a bill to tighten rules on political donations.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261125de81170"
-  },
-  {
-   "d": "2026-11-25",
-   "cat": "society",
-   "lv": "info",
-   "ja": "安倍元首相がうたれた事件の裁判で、2回目の裁判が行われます。弁護士は「刑は10年以下がいい」と言うつもりです。",
-   "ne": "पूर्वप्रधानमन्त्री आबेमाथि गोली हानेको मुद्दाको दोस्रो तहको सुनुवाइमा वकिलहरूले १० वर्षभन्दा कम सजाय माग्ने भएका छन्।",
-   "en": "In the appeal trial over the shooting of former PM Abe, the defence will argue for a sentence of 10 years or less.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261125de81466"
-  },
-  {
-   "d": "2026-11-25",
-   "cat": "accident",
-   "lv": "safety",
-   "ja": "北海道の函館で、観光バスなど4台の車がぶつかりました。道がすべったことが原因かもしれません。雪の道はゆっくり運転してください。",
-   "ne": "होक्काइडोको हाकोदातेमा पर्यटक बस सहित ४ वटा गाडी ठोक्किए। बाटो चिप्लिएर भएको हुन सक्छ। हिउँ परेको बाटोमा बिस्तारै चलाउनुहोस्।",
-   "en": "Hakodate, Hokkaido: four vehicles including a tour bus collided, possibly after skidding. Drive slowly on snowy roads.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261125de81034",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-11-25",
-   "cat": "accident",
-   "lv": "safety",
-   "ja": "岡山県美作市で、車が歩いていた80代の女性にぶつかり、女性が亡くなりました。",
-   "ne": "ओकायामाको मिमासाकामा गाडीले हिँडिरहेकी ८० वर्ष माथिकी महिलालाई ठक्कर दिँदा उनको मृत्यु भयो।",
-   "en": "Mimasaka, Okayama: a woman in her 80s died after being hit by a car while walking.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261125de81126",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-11-25",
-   "cat": "society",
-   "lv": "info",
-   "ja": "徳島県阿波市の市長が、だましてお金を取った疑いで逮捕され、市長をやめると言いました。",
-   "ne": "तोकुसिमाको आवा सहरका मेयर ठगीको आरोपमा पक्राउ परेपछि उनले पद छोड्ने बताए।",
-   "en": "The mayor of Awa City, Tokushima, arrested on suspicion of fraud, says he will resign.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261125de81248",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-11-25",
-   "cat": "culture",
-   "lv": "info",
-   "ja": "沖縄の首里城の式典に、中国は来ませんでした。台湾の人を招待したことに反対したためと見られています。",
-   "ne": "ओकिनावाको सुरी किल्लाको समारोहमा चीन आएन। ताइवानका मानिसलाई निम्तो दिएकोमा विरोध गरेको हुन सक्ने भनिएको छ।",
-   "en": "China skipped an Okinawa ceremony at Shuri Castle, apparently in protest at Taiwanese guests being invited.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261125de81536",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-11-25",
-   "cat": "economy",
-   "lv": "info",
-   "ja": "パナソニックが4本の足で歩くロボットを見せました。野球場などのライトを自動で調べることができます。",
-   "ne": "पानासोनिकले चार खुट्टाले हिँड्ने रोबोट देखायो। यसले बेसबल मैदान आदिका बत्ती आफैँ जाँच्न सक्छ।",
-   "en": "Panasonic showed a four-legged robot that automatically checks lighting at places such as ballparks.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261125de81544",
    "src": "NHK"
   }
  ]
