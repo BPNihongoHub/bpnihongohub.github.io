@@ -1,7 +1,77 @@
 {
- "updated": "2026-12-02 21:00",
+ "updated": "2026-12-03 09:00",
  "note": "Short summaries in our own easy Japanese, based on NHK headlines. Each item disappears 7 days after its date. Full story: NHK link.",
  "items": [
+  {
+   "d": "2026-12-03",
+   "cat": "weather",
+   "lv": "safety",
+   "ja": "北日本から西日本で、かみなりや急な強い雨に気をつけてください。北海道では雪がもっと積もるかもしれません。",
+   "ne": "उत्तरदेखि पश्चिम जापानसम्म चट्याङ र अचानक भारी वर्षाबाट सावधान रहनुहोस्। होक्काइडोमा अझ धेरै हिउँ पर्न सक्छ।",
+   "en": "From northern to western Japan, watch for lightning and sudden heavy rain; snow may pile up more in Hokkaido.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261203de85399",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-03",
+   "cat": "society",
+   "lv": "safety",
+   "ja": "山梨県で、生後6か月の赤ちゃんを床にたたきつけて死なせた疑いで、父親が逮捕されました。",
+   "ne": "यामानासीमा ६ महिनाकी छोरीलाई भुइँमा पछारेर मारेको आरोपमा बुबा पक्राउ परे।",
+   "en": "Yamanashi: a father was arrested on suspicion of killing his 6-month-old daughter by slamming her on the floor.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261203de85384",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-03",
+   "cat": "politics",
+   "lv": "info",
+   "ja": "陸上自衛隊の遠くまで届くミサイルの装置が、北海道の上富良野駐屯地に運ばれました。",
+   "ne": "स्थल आत्मरक्षा बलको लामो दूरीको क्षेप्यास्त्र उपकरण होक्काइडोको कामिफुरानो शिविरमा ल्याइयो।",
+   "en": "Long-range missile equipment for the Ground Self-Defense Force arrived at Camp Kamifurano, Hokkaido.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261203de85407",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-03",
+   "cat": "politics",
+   "lv": "info",
+   "ja": "ロシアにいる日本の大使が、ロシアの高官と会い、これからも話し合いを続けることで一致しました。",
+   "ne": "रुसका लागि जापानी राजदूतले रुसी उच्च अधिकारीसँग भेटेर कुराकानी जारी राख्ने सहमति गरे।",
+   "en": "Japan's ambassador met a senior Russian official; both agreed to keep communicating on pending issues.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261203de85378",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-03",
+   "cat": "culture",
+   "lv": "info",
+   "ja": "「恐怖新聞」などで知られる漫画家のつのだじろうさんが亡くなりました。",
+   "ne": "\"क्योफु सिम्बुन\" आदि कमिक्सका लागि चिनिने कार्टुनिस्ट जिरो सुनोदाको निधन भयो।",
+   "en": "Manga artist Jiro Tsunoda, known for \"Kyofu Shimbun\", has died.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261203de85419",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-03",
+   "cat": "world",
+   "lv": "info",
+   "ja": "ロシア軍がウクライナの首都キーウへの攻撃を続けています。国立歌劇場の近くにも攻撃がありました。",
+   "ne": "रुसी सेनाले युक्रेनको राजधानी किभमा आक्रमण जारी राखेको छ, राष्ट्रिय ओपेरा भवन नजिक पनि आक्रमण भयो।",
+   "en": "Russian attacks on Kyiv continue, including near the National Opera.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261203de85386",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-03",
+   "cat": "world",
+   "lv": "info",
+   "ja": "北朝鮮のキム総書記は中国の習主席に大切にもてなされ、二つの国の結びつきを確認しました。",
+   "ne": "उत्तर कोरियाका किमलाई चीनका सीले विशेष स्वागत गरे र दुई देशको एकता पक्का गरे।",
+   "en": "Kim Jong Un, warmly received by Xi, confirmed unity between North Korea and China.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261203de85373",
+   "src": "NHK"
+  },
   {
    "d": "2026-12-02",
    "cat": "weather",
@@ -530,196 +600,6 @@
    "ne": "एसियामा २००० भन्दा बढीको ज्यान लिने रेकर्ड भारी वर्षा भएको एक वर्ष भयो। जीवन पहिलेजस्तै बनाउनु चुनौती छ।",
    "en": "One year since record rains in Asia killed over 2,000 people; rebuilding lives remains a challenge.",
    "u": "https://news.web.nhk/newsweb/na/nd-20261127de82141",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-11-26",
-   "cat": "weather",
-   "lv": "safety",
-   "ja": "岐阜県では大雪のため、郡上市などで約2400の家の電気が止まっています。もどるまで1週間かかる所もあります。",
-   "ne": "गिफु प्रिफेक्चरमा भारी हिउँका कारण गुजो सहर लगायत करिब २४०० घरमा बत्ती छैन। केही ठाउँमा बत्ती फर्किन एक हप्ता लाग्न सक्छ।",
-   "en": "Heavy snow in Gifu: about 2,400 homes in Gujo and nearby still have no power. Some may wait up to a week.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261126de81569",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-11-26",
-   "cat": "weather",
-   "lv": "important",
-   "ja": "石川県などでは1月のような寒さでしたが、26日は晴れます。朝と昼の気温の差が大きいので、体に気をつけてください。",
-   "ne": "इसिकावा लगायत ठाउँमा जनवरीजस्तै जाडो भयो, तर २६ गते घाम लाग्छ। बिहान र दिउँसोको तापक्रममा ठूलो फरक हुने भएकाले स्वास्थ्यमा ध्यान दिनुहोस्।",
-   "en": "Ishikawa and nearby had January-like cold; the 26th turns sunny. Big gap between morning and daytime temperatures, so take care.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261125de81408",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-11-26",
-   "cat": "transport",
-   "lv": "info",
-   "ja": "広島県のJR福塩線で、線路にイノシシがいたため、一部の電車が止まりました。",
-   "ne": "हिरोसिमाको JR फुकुएन लाइनमा रेलमार्गमा बँदेल आएकाले केही रेल रोकिए।",
-   "en": "JR Fukuen Line (Hiroshima): some trains stopped because a wild boar was on the tracks.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261126de81576",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-11-26",
-   "cat": "politics",
-   "lv": "info",
-   "ja": "野党は、関文部科学大臣の責任を問う決議案を国会に出す予定です。与党は反対する予定です。",
-   "ne": "विपक्षी दलहरूले शिक्षामन्त्री सेकीमाथि जिम्मेवारी माग्ने प्रस्ताव संसदमा पेस गर्ने तयारी गरेका छन्। सत्तापक्षले यसलाई अस्वीकार गर्ने प्रयास गर्नेछ।",
-   "en": "Opposition parties plan to submit a censure motion against Education Minister Seki; the ruling side will try to vote it down.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261126de81559",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-11-26",
-   "cat": "economy",
-   "lv": "info",
-   "ja": "アメリカの中央銀行（FRB）は、多くの仕事でコストが上がっていると言いました。来月、金利をさらに上げるか注目されています。",
-   "ne": "अमेरिकी केन्द्रीय बैंक (FRB) ले धेरै क्षेत्रमा खर्च बढेको बतायो। अर्को महिना ब्याजदर अझै बढाउँछ कि भन्नेमा सबैको ध्यान छ।",
-   "en": "The US Federal Reserve says costs are rising in many industries; markets watch whether it raises rates again next month.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261126de81570",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-11-26",
-   "cat": "world",
-   "lv": "info",
-   "ja": "ウクライナがロシアの石油工場を攻撃していて、ロシアの石油を作る力が30％ぐらい下がったと言われています。",
-   "ne": "युक्रेनले रुसका तेल प्रशोधन कारखानामा आक्रमण गरिरहेको छ, जसले गर्दा रुसको तेल प्रशोधन क्षमता करिब ३०% घटेको भनिएको छ।",
-   "en": "Ukraine's attacks on Russian oil refineries may have cut Russia's refining capacity by about 30% since October.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261126de81562",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-11-26",
-   "cat": "quake",
-   "lv": "important",
-   "ja": "熊本県で震度5弱の地震から1週間です。天草や芦北などでは地震が多い状態が続いています。家具が倒れないようにするなど、準備を続けてください。",
-   "ne": "कुमामोतोमा भूकम्प (震度5弱) गएको एक हप्ता भयो। आमाकुसा, आसिकिता लगायत ठाउँमा अझै धेरै भूकम्प गइरहेका छन्। फर्निचर नढल्ने बनाउने जस्ता तयारी जारी राख्नुहोस्।",
-   "en": "One week after the shindo 5-lower quake in Kumamoto, quakes remain frequent around Amakusa and Ashikita. Keep preparing, e.g. fix furniture so it cannot fall.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261126de81759",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-11-26",
-   "cat": "accident",
-   "lv": "safety",
-   "ja": "鹿児島県姶良市で家が火事になり、3人が亡くなって見つかりました。",
-   "ne": "कागोसिमाको आइरा सहरमा घरमा आगलागी हुँदा ३ जनाको शव भेटियो।",
-   "en": "Aira, Kagoshima: three people found dead after a house fire.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261126de81572",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-11-26",
-   "cat": "accident",
-   "lv": "safety",
-   "ja": "千葉県銚子市で家が全部焼け、2人が亡くなりました。冬はストーブの火に気をつけてください。",
-   "ne": "चिबाको चोसीमा एउटा घर पूरै जल्दा २ जनाको मृत्यु भयो। जाडोमा हिटरको आगोमा ध्यान दिनुहोस्।",
-   "en": "Choshi, Chiba: a house burned down and two people died. Be careful with heaters in winter.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261126de81678",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-11-26",
-   "cat": "transport",
-   "lv": "important",
-   "ja": "東京の港区で国道に穴があき、トラックが一時動けなくなりました。近くで地下鉄の駅の工事をしています。",
-   "ne": "टोकियोको मिनातो वार्डमा राष्ट्रिय राजमार्गमा खाल्डो पर्दा एउटा ट्रक केही समय अड्कियो। नजिकै मेट्रो स्टेशनको निर्माण भइरहेको छ।",
-   "en": "Minato, Tokyo: a road caved in and a truck was briefly stuck; subway station work is under way nearby.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261126de82022",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-11-26",
-   "cat": "politics",
-   "lv": "info",
-   "ja": "中国の海警局の船2隻が、沖縄の尖閣諸島の近くで日本の海に入りました。",
-   "ne": "चीनको तटरक्षक बलका २ वटा जहाज ओकिनावाको सेन्काकु टापु नजिक जापानको समुद्री क्षेत्रमा पसे।",
-   "en": "Two China Coast Guard ships entered Japanese waters near the Senkaku Islands, Okinawa.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261126de82093",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-11-26",
-   "cat": "society",
-   "lv": "info",
-   "ja": "お年寄りに電話をしてから家に入ってお金をとった強盗事件で、3人の無期懲役が決まります（最高裁）。",
-   "ne": "बूढाबूढीलाई फोन गरेर पछि घरमा पसी पैसा लुट्ने घटनाका ३ जनाको आजीवन कारावास सर्वोच्च अदालतबाट पक्का हुने भयो।",
-   "en": "Supreme Court: life sentences for three people in a \"phone-call-then-robbery\" case will be finalized.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261126de82095",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-11-26",
-   "cat": "society",
-   "lv": "info",
-   "ja": "結婚していないとうそをついて交際し、子どもが生まれた事件の裁判で、2審はお金の支払いを610万円以上に増やしました。",
-   "ne": "अविवाहित भएको झूट बोलेर सम्बन्ध राखी बच्चा जन्मिएको मुद्दामा उच्च अदालतले क्षतिपूर्ति बढाएर ६१ लाख येनभन्दा बढी तिर्न आदेश दियो।",
-   "en": "High court raised damages to over ¥6.1 million in a case where a man hid his marriage and a child was born.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261126de82076",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-11-26",
-   "cat": "safety",
-   "lv": "info",
-   "ja": "山形県長井市で、死亡事故が続いた交差点に信号機がつけられることになりました。",
-   "ne": "यामागातको नागाई सहरमा मृत्यु हुने दुर्घटना बारम्बार भएको चोकमा ट्राफिक बत्ती राखिने भयो।",
-   "en": "Nagai, Yamagata: traffic lights will be installed at a crossing with repeated fatal accidents.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261126de82077",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-11-26",
-   "cat": "world",
-   "lv": "info",
-   "ja": "エジプトのカイロの近くで交通事故があり、火事になって31人が亡くなりました。",
-   "ne": "इजिप्टको कायरो नजिक सडक दुर्घटनापछि आगो लाग्दा ३१ जनाको मृत्यु भयो।",
-   "en": "Near Cairo, Egypt: a road crash caused a fire and 31 people died.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261126de81584",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-11-26",
-   "cat": "culture",
-   "lv": "info",
-   "ja": "滋賀県高島市で、子どもたちの夢をテーマにしたイルミネーションが始まりました。",
-   "ne": "सिगाको ताकासिमामा बालबालिकाको सपनाको विषयमा बत्ती सजावट (इल्युमिनेसन) सुरु भयो।",
-   "en": "Takashima, Shiga: an illumination themed on children's dreams has started.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261126de81803",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-11-26",
-   "cat": "education",
-   "lv": "important",
-   "ja": "学校に行かない子ども（不登校）が過去いちばん多い35万9424人になりました。小学生で増えています。",
-   "ne": "विद्यालय नजाने बालबालिका (不登校) को संख्या अहिलेसम्मकै सबैभन्दा धेरै ३,५९,४२४ पुग्यो। प्राथमिक विद्यालयका विद्यार्थीमा बढेको छ।",
-   "en": "A record 359,424 children are not attending school (futoko), with the rise mainly among elementary students.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261126de81766",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-11-26",
-   "cat": "foreigners",
-   "lv": "important",
-   "ja": "高いお金がかかる保険の治療を受けるために日本に来る外国人について、厚生労働省は対応を強くする方針を出しました。",
-   "ne": "महँगो बीमा उपचार लिने उद्देश्यले जापान आउने विदेशीहरूबारे स्वास्थ्य मन्त्रालयले कडाइ गर्ने नीति ल्यायो।",
-   "en": "Health ministry plans stronger steps against foreigners entering Japan to use expensive insurance-covered treatment.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261126de81810",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-11-26",
-   "cat": "culture",
-   "lv": "info",
-   "ja": "広島県安芸高田市で、特産のゆずの収穫が行われています。",
-   "ne": "हिरोसिमाको आकितातामा त्यहाँको विशेष फल युजुको टिपाइ भइरहेको छ।",
-   "en": "Akitakata, Hiroshima: harvest of the local specialty yuzu citrus is under way.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261126de82135",
    "src": "NHK"
   }
  ]
