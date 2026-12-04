@@ -1241,6 +1241,7 @@ function render(){
   if(r==='acc')return renderAccount();if(r==='pay')return renderPay();if(r==='rate')return renderReview();if(r==='story')return renderStory();if(r==='class')return renderClass();if(r==='teacher')return renderTeacher();if(r.startsWith('teacher/codes/')){try{sessionStorage.setItem('rk_ckey',r.slice(14))}catch(e){}history.replaceState(null,'','#teacher');return renderTeacher()}
   if(r==='pass'||r.startsWith('pass/'))return window.renderPass?renderPass():null;
   if(r==='updates')return window.renderUpdates?renderUpdates():null;
+  if(r==='sc/care'||r.startsWith('sc/care/'))return window.CARE?CARE.render(r):null;/* Nursing 介護 has its own layout in care.js */
   if(r==='sc'||r.startsWith('sc/'))return window.SC?SC.render(r):null;/* special courses (Driving 運転免許 …) in sc.js */
   if(r==='units')return renderUnits();
   if(r==='books')return renderBooks();
@@ -2616,5 +2617,5 @@ window.PSH={shell:(a,b)=>shell(a,b),be:()=>BE,toast:m=>toast(m),
 boot();
 })();
 </script>
-<script src="pass.js"></script><script src="updates.js"></script><script src="sc.js"></script>
+<script src="pass.js"></script><script src="updates.js"></script><script src="sc.js"></script><script src="care.js"></script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done){done=true;location.reload()}});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();setInterval(()=>r.update(),30*60e3)}).catch(()=>{})}</script>
