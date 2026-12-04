@@ -8,8 +8,8 @@ const ID='care';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const P=()=>window.PSH;const shell=(a,b)=>P().shell(a,b);
-const ST=(k,d)=>{try{const v=localStorage.getItem('rk_sc_'+ID+'_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}};
-const SS=(k,v)=>{try{localStorage.setItem('rk_sc_'+ID+'_'+k,JSON.stringify(v))}catch(e){}};
+const ST=(k,d)=>{try{const v=localStorage.getItem('rk_sc2_'+ID+'_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+const SS=(k,v)=>{try{localStorage.setItem('rk_sc2_'+ID+'_'+k,JSON.stringify(v))}catch(e){}};
 let I=null,KEY=null;const UX={};
 const b64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const pad=n=>String(n).padStart(2,'0');
@@ -35,6 +35,7 @@ let CSS=false;function css(){if(CSS)return;CSS=true;const s=document.createEleme
 .kx .tabsx a{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:inherit;text-decoration:none;font-weight:700;font-size:13.5px}
 .kx .tabsx a i{font-style:normal;font-family:var(--f-jp)}.kx .tabsx a.on{background:var(--ai);border-color:var(--ai);color:#fff}
 .kx .hero{padding:20px;background:linear-gradient(120deg,#0b1d48,#1d4aa0);color:#fff;border:0;position:relative;overflow:hidden}
+.kx .imps{color:#e5193f;font-weight:800}.kx .unith{margin:12px 2px 6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.kx .unith small{flex-basis:100%;color:var(--muted)}
 .kx .hero:after{content:'介';position:absolute;right:-10px;top:-40px;font:900 170px/1 var(--f-jp);opacity:.08}
 .kx .hero .eb{color:#f3d27a;font-weight:800;font-size:12px;letter-spacing:3px}.kx .hero h1{margin:4px 0;font-size:25px}.kx .hero p{margin:0;opacity:.88;font-size:14px}.kx .hero rt{font-size:9px}
 .kx .big3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:14px 0}
@@ -75,7 +76,7 @@ let CSS=false;function css(){if(CSS)return;CSS=true;const s=document.createEleme
 .kx .muted{color:var(--muted)}.kx .setg{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:8px 0 4px}.kx .setg a{padding:12px;text-align:center;text-decoration:none;color:inherit;font-weight:800}.kx .setg a small{display:block;font-weight:600;color:var(--muted)}`;document.head.appendChild(s)}
 const tabs=on=>`<nav class="tabsx" aria-label="Nursing sections">${TABS.map(([v,k,l])=>`<a href="#sc/${ID}/${v}" class="${v===on?'on':''}"><i>${k}</i>${l}</a>`).join('')}</nav>`;
 function page(on,inner){css();shell('sc',`<div class="kx">${tabs(on)}${inner}</div>`);window.scrollTo(0,0)}
-const lockCard=()=>`<section class="card" style="padding:22px;text-align:center"><div style="font-size:30px">🔒</div><h2 style="margin:6px 0">Open every topic</h2><p class="muted">Topics of 介護の基本① are free. Everything else opens with the subscription · <b>¥${Number(I.price||2000).toLocaleString('en')}</b> / 6 months.</p><a class="btn grad" href="#pay" data-subgo="1" data-subc="${ID}">Subscription</a><form class="kcode" style="display:flex;gap:8px;max-width:420px;margin:14px auto 0"><input placeholder="Code XXXX-XXXXXXXX" autocomplete="off" aria-label="Unlock code" style="flex:1;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:inherit"><button class="btn">Unlock</button></form><p class="muted kerr" style="min-height:1em"></p></section>`;
+const lockCard=()=>`<section class="card" style="padding:22px;text-align:center"><div style="font-size:30px">🔒</div><h2 style="margin:6px 0">Open every topic</h2><p class="muted">Unit 1 (मर्यादा र स्वतन्त्रता) is free. Everything else opens with the subscription · <b>¥${Number(I.price||2000).toLocaleString('en')}</b> / 6 months.</p><a class="btn grad" href="#pay" data-subgo="1" data-subc="${ID}">Subscription</a><form class="kcode" style="display:flex;gap:8px;max-width:420px;margin:14px auto 0"><input placeholder="Code XXXX-XXXXXXXX" autocomplete="off" aria-label="Unlock code" style="flex:1;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:inherit"><button class="btn">Unlock</button></form><p class="muted kerr" style="min-height:1em"></p></section>`;
 document.addEventListener('submit',async e=>{const f=e.target.closest&&e.target.closest('form.kcode');if(!f)return;e.preventDefault();const code=f.querySelector('input').value,er=f.parentNode.querySelector('.kerr'),b=f.querySelector('button');b.disabled=true;
   const k=await unwrap(code);if(!k){er.textContent='This code is not correct.';b.disabled=false;return}
   const S=P(),cc=code.toUpperCase().replace(/[^0-9A-Z]/g,'');let r=true,all=false;try{const K=await fetch('sc/'+ID+'/keys.json').then(r=>r.json());all=!!(K.a&&K.a.includes(cc.slice(0,4)))}catch(x){}
@@ -89,27 +90,28 @@ function topicDone(t){const r=RES();let ok=0,n=0;for(const k in r){const [u,,tp]
 function home(){const ts=I.topics||[],ready=ts.length;
   page('home',`<section class="card hero"><div class="eb">${esc(I.eb)}</div><h1>介護 Nursing care</h1><p>特定技能1号 介護 · two exams, one course</p></section>
   <div class="big3">
-   <a class="card sec" href="#sc/${ID}/skill"><span class="k">技</span><b>介護技能評価試験</b><small>45 प्रश्न · 60 मिनेट · नेपालीमा। ${I.areas.length-1} भाग: ${I.areas.filter(a=>a.k!=='jitsugi').map(a=>esc(a.ja)).join(' · ')}।</small><div class="steps"><span>① नोट पढ्ने</span><span>② त्यही विषयका प्रश्न</span></div><small>${ready} topics ready</small></a>
-   <a class="card sec s2" href="#sc/${ID}/jp"><span class="k">日</span><b>介護日本語評価試験</b><small>15 問 · 30 分 · ことば 5 · 会話・声かけ 5 · 文章 5 (जापानीमा)।</small><div class="steps"><span>ことば</span><span>声かけ</span><span>文章</span></div></a>
-   <a class="card sec s3" href="#sc/${ID}/mock"><span class="k">試</span><b>Mock test · 模擬試験</b><small>असली परीक्षाजस्तै Set 1, 2, 3 … घडी चलिरहन्छ, समय सकिए आफैँ submit हुन्छ।</small><div class="steps"><span>技能 45問 60分</span><span>日本語 15問 30分</span></div></a>
+   <a class="card sec" href="#sc/${ID}/skill"><span class="k">技</span><b>介護技能評価試験</b><small>45 प्रश्न · 60 मिनेट · नेपालीमा। ${I.areas.length-1} भाग: ${I.areas.filter(a=>a.k!=='jitsugi').map(a=>esc(a.ja)).join(' · ')}।</small><div class="steps"><span>① नोट पढ्ने</span><span>② त्यही विषयका प्रश्न</span></div><small>${ready} बुँदा · ${(I.units||[]).reduce((s,u)=>s+(u.nq||0),0)} प्रश्न · ${esc(I.book||'')}</small></a>
+   <a class="card sec s2" href="#sc/${ID}/jp"><span class="k">日</span><b>介護日本語評価試験</b><small>15 問 · 30 分 · ことば 5 · 会話・声かけ 5 · 文章 5 (जापानीमा)। ${(I.jps||[]).length?'':'<b>Coming soon</b>'}</small><div class="steps"><span>ことば</span><span>声かけ</span><span>文章</span></div></a>
+   <a class="card sec s3" href="#sc/${ID}/mock"><span class="k">試</span><b>Mock test · 模擬試験</b><small>असली परीक्षाजस्तै Set 1, 2, 3 … घडी चलिरहन्छ, समय सकिए आफैँ submit हुन्छ।</small><div class="steps"><span>技能 45問 60分</span><span>★ महत्त्वपूर्ण बुँदा Mock</span></div></a>
   </div>
   <section class="card" style="padding:14px 18px"><b>पढ्ने तरिका</b><ol style="margin:6px 0 0;padding-left:20px;line-height:1.8"><li>介護技能: एउटा विषय खोल्ने → नोट पढ्ने → तलै त्यसका प्रश्न गर्ने।</li><li>介護日本語: ことば याद गर्ने → 声かけ र 文章 का प्रश्न।</li><li>हप्तामा एक पटक Mock test (समय सहित)।</li><li>Mistakes मा गलत भएका प्रश्न फेरि गर्ने।</li></ol></section>
   ${KEY?'':lockCard()}`)}
 /* ---------- 介護技能: areas → topics ---------- */
 function topicCard(t){const d=topicDone(t),op=open(t.u);
-  return `<a class="card uc ${U_(t.u)&&U_(t.u).ready?'':'soon'}" href="#sc/${ID}/topic/${t.id}"><div class="h"><b>TOPIC ${esc(t.id)}</b>${badge(t.u)}</div><div class="ne">${esc(t.ne)}</div><div class="t">${t.jr}</div><small>${t.nq} questions</small>${op&&t.nq?`<div class="bar"><i style="width:${Math.round(d.ok/t.nq*100)}%"></i></div><small>✓ ${d.ok} / ${t.nq} correct</small>`:''}</a>`}
+  return `<a class="card uc ${U_(t.u)&&U_(t.u).ready?'':'soon'}" href="#sc/${ID}/topic/${t.id}"><div class="h"><b>TOPIC ${esc(t.id)}</b>${badge(t.u)}</div><div class="ne">${t.im?'<span class="imps">★</span> ':''}${esc(t.ne)}</div><div class="t">${t.jr}</div><small>${t.nq} questions</small>${op&&t.nq?`<div class="bar"><i style="width:${Math.round(d.ok/t.nq*100)}%"></i></div><small>✓ ${d.ok} / ${t.nq} correct</small>`:''}</a>`}
 function skill(){const ts=I.topics||[];
   page('skill',`<h2 style="margin:6px 0 4px">介護技能評価試験 · ज्ञान भाग</h2><p class="muted">विषय छान्नुहोस्: पहिले नोट पढ्ने, अनि तलै त्यही विषयका प्रश्न। सबै नेपालीमा।</p>
-  ${I.areas.map(a=>{const L=ts.filter(t=>t.a===a.k);return `<div class="areah"><h2>${esc(a.ja)}</h2><b>${esc(a.ne)}</b><small>परीक्षामा ${a.n} प्रश्न</small></div>${L.length?`<section class="ugrid">${L.map(topicCard).join('')}</section>`:'<section class="card" style="padding:14px 16px" class="muted">Coming soon · छिट्टै आउँदै छ</section>'}`}).join('')}`)}
+  <p class="muted" style="margin:0 0 6px"><span class="imps">★</span> = महत्त्वपूर्ण बुँदा (परीक्षामा धेरै आउने)। ${esc(I.sub||'')}</p>
+  ${I.areas.map(a=>{const us=I.units.filter(u=>u.a===a.k);return `<div class="areah"><h2>${esc(a.ja)}</h2><b>${esc(a.ne)}</b><small>परीक्षामा ${a.n} प्रश्न</small></div>${us.length?us.map(u=>{const L=ts.filter(t=>t.u===u.n);return `<div class="unith"><b>Unit ${u.n}</b> ${esc(u.ne)} ${badge(u.n)}<small>${esc(u.part||'')} · ${L.length} बुँदा · ${u.nq} प्रश्न</small></div><section class="ugrid">${L.map(topicCard).join('')}</section>`}).join(''):'<section class="card" style="padding:14px 16px">Coming soon · छिट्टै आउँदै छ</section>'}`}).join('')}`)}
 function blocks(bl){return bl.map(b=>{const k=b[0];if(k==='p')return `<p>${esc(b[1])}</p>`;if(k==='ul')return `<ul>${b[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
   if(k==='h')return `<h3>${esc(b[1])}</h3>`;
   if(k==='tbl')return `<div class="tblw"><table><tr>${b[1].map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${b[2].map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>`;return ''}).join('')}
 async function topic(id){const ts=I.topics||[],i=ts.findIndex(t=>t.id===id),t=ts[i];if(!t)return skill();if(!open(t.u))return page('skill',`<h2 style="margin:6px 0">${esc(t.ne)}</h2>`+lockCard());
   const U=await unit(t.u),N=U.notes.find(n=>n[4]===id),Q=U.q.filter(q=>q.tp===id);const nx=ts[i+1],pv=ts[i-1];
-  qStart('topic',Q,`${t.id} ${t.ne}`,{back:'#sc/'+ID+'/topic/'+id,pre:`<section class="card note"><h2>${esc(t.ne)}<small>${t.jr}</small></h2>${N?blocks(N[3]):''}</section><div class="divh">यो विषयका प्रश्न · ${Q.length}</div>`,
+  qStart('topic',Q,`${t.id} ${t.ne}`,{back:'#sc/'+ID+'/topic/'+id,pre:`<section class="card note"><h2>${t.im?'<span class="imps">★ महत्त्वपूर्ण</span> ':''}${esc(t.ne)}<small>${t.jr}</small></h2>${N?blocks(N[3]):''}</section><div class="divh">यो विषयका प्रश्न · ${Q.length}</div>`,
     post:`<div class="foot" style="justify-content:space-between">${pv?`<a class="btn" href="#sc/${ID}/topic/${pv.id}">← ${esc(pv.id)}</a>`:'<span></span>'}${nx?`<a class="btn grad" href="#sc/${ID}/topic/${nx.id}">Next topic ${esc(nx.id)} →</a>`:''}</div>`,tab:'skill'})}
 /* ---------- 介護日本語 ---------- */
-function jp(){const us=I.units.filter(u=>u.ready);
+function jp(){const us=I.units.filter(u=>u.ready);if(!(I.jps||[]).length)return page('jp',`<h2 style="margin:6px 0 4px">介護日本語評価試験</h2><p class="muted">15 問 · 30 分 · ことば 5 · 会話・声かけ 5 · 文章 5</p><section class="card" style="padding:22px;text-align:center"><b>Coming soon · छिट्टै आउँदै छ</b><p class="muted" style="margin:6px 0 0">जापानी भाषा भागको किताब आएपछि यहाँ ことば, 声かけ, 文章 र Mock test थपिन्छ।</p></section>`);
   page('jp',`<h2 style="margin:6px 0 4px">介護日本語評価試験</h2><p class="muted">15 問 · 30 分 · ことば 5 · 会話・声かけ 5 · 文章 5. All questions are in Japanese (furigana button on top).</p>
   <div class="big3">${(I.jps||[]).map((s,j)=>`<a class="card sec ${j==1?'s2':j==2?'s3':''}" href="#sc/${ID}/jpq/${s.pt}"><span class="k">${['語','話','文'][j]||'日'}</span><b>${esc(s.ja)}</b><small>${esc(s.ne)}</small><small>Practice · 10 at a time</small></a>`).join('')}</div>
   <div class="areah"><h2>ことば · Words by topic</h2><small>शब्द सूची + flashcard</small></div>
@@ -129,7 +131,7 @@ async function jpq(arg){const [pt,n]=String(arg||'').split('-').map(Number);cons
 function rng(seed){let x=seed>>>0||1;return()=>{x^=x<<13;x>>>=0;x^=x>>17;x^=x<<5;x>>>=0;return x/4294967296}}
 function seeded(a,seed){const r=rng(seed);a=a.slice();for(let i=a.length-1;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
 const areaOf=q=>{const t=(I.topics||[]).find(x=>x.id===q.tp);return t?t.a:'kihon'};
-async function buildSet(m,set){const all=(await openUnits()).flatMap(U=>U.q).filter(q=>m.pt.includes(q.pt));let L=[];
+async function buildSet(m,set){const all=(await openUnits()).flatMap(U=>U.q).filter(q=>m.pt.includes(q.pt)&&(!m.im||q.im));let L=[];
   const by=k=>seeded(all.filter(q=>m.by==='pt'?String(q.pt)===k:areaOf(q)===k),set*7919+m.n);
   for(const [k,c] of Object.entries(m.q))L=L.concat(by(k).slice(0,c));
   if(L.length<m.n){const used=new Set(L);L=L.concat(seeded(all.filter(q=>!used.has(q)),set*104729).slice(0,m.n-L.length))}
@@ -137,7 +139,7 @@ async function buildSet(m,set){const all=(await openUnits()).flatMap(U=>U.q).fil
 async function mock(arg){const M=I.mocks||[];
   if(!arg){const h=ST('hist',[]).filter(x=>x.m==='mock');const pool=(await openUnits()).flatMap(U=>U.q);
     return page('mock',`<h2 style="margin:6px 0 4px">Mock test · 模擬試験</h2><p class="muted">असली परीक्षाको ढाँचा र समय। घडी चलिरहन्छ; समय सकिए आफैँ submit हुन्छ। हरेक Set का प्रश्न फरक क्रममा।${KEY?'':' अहिले Free भागका प्रश्न मात्र; Subscription पछि सबै विषयबाट।'}</p>
-    ${M.map(m=>{const n=pool.filter(q=>m.pt.includes(q.pt)).length;return `<div class="areah"><h2>${esc(m.name)}</h2><small>${m.n} 問 · ${m.min} 分 · pass ${m.pass}+ (${Math.round(m.pass/m.n*100)}%)</small></div><p class="muted" style="margin:0">${esc(m.desc||'')}</p><div class="setg">${Array.from({length:m.sets||5},(_,i)=>{const r=h.find(x=>x.k===m.k+'-'+(i+1));return `<a class="card" href="#sc/${ID}/mock/${m.k}-${i+1}">Set ${i+1}<small>${r?`last ${r.s}/${r.n}`:n<m.n?Math.min(n,m.n)+' q available':m.n+' q'}</small></a>`}).join('')}</div>`}).join('')}
+    ${M.map(m=>{const n=pool.filter(q=>m.pt.includes(q.pt)&&(!m.im||q.im)).length;return `<div class="areah"><h2>${esc(m.name)}</h2><small>${m.n} 問 · ${m.min} 分 · pass ${m.pass}+ (${Math.round(m.pass/m.n*100)}%)</small></div><p class="muted" style="margin:0">${esc(m.desc||'')}</p><div class="setg">${Array.from({length:m.sets||5},(_,i)=>{const r=h.find(x=>x.k===m.k+'-'+(i+1));return `<a class="card" href="#sc/${ID}/mock/${m.k}-${i+1}">Set ${i+1}<small>${r?`last ${r.s}/${r.n}`:n<m.n?Math.min(n,m.n)+' q available':m.n+' q'}</small></a>`}).join('')}</div>`}).join('')}
     ${h.length?`<h3 style="margin:16px 0 6px">History</h3><section class="card" style="padding:12px 16px">${h.map(x=>`<div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0"><span>${new Date(x.d).toLocaleDateString()} · ${esc(x.t)}</span><b>${x.s} / ${x.n}</b></div>`).join('')}</section>`:''}${KEY?'':lockCard()}`)}
   const [k,s]=arg.split('-'),m=M.find(x=>x.k===k);if(!m)return mock();const set=+s||1;const L=await buildSet(m,set);if(!L.length)return page('mock',lockCard());
   const pass=Math.ceil(m.pass*L.length/m.n);qStart('mock',L,`${m.name} · Set ${set}`,{min:Math.max(1,Math.round(m.min*L.length/m.n)),pass,tab:'mock',hk:k+'-'+set,back:'#sc/'+ID+'/mock'})}
