@@ -739,7 +739,7 @@ details.codebox{margin-top:10px}details.codebox summary{cursor:pointer;color:var
 .lg h3{margin:0 0 4px;font-size:18px}.gm{font-weight:700;color:#c98a00}.gcore{margin:6px 0;padding-left:20px}.gbox{border:1px solid rgba(120,130,170,.25);border-radius:10px;padding:8px 10px;margin:8px 0}.gbox>b{display:inline-block;background:#0a1440;color:#ffd76a;border-radius:6px;padding:1px 8px;font-size:12px;margin-bottom:4px}.gbox table{border-collapse:collapse;width:100%}.gbox td{padding:4px 6px;border-top:1px dotted rgba(120,130,170,.3)}.gex{margin:4px 0;padding-left:22px}.gex li{margin:4px 0}.gex small,.gmist small{color:#667;font-family:'Noto Sans Devanagari',sans-serif}.gmist s{color:#e5193f}
 .ltsc{display:flex;gap:12px;align-items:center;flex-wrap:wrap;position:sticky;top:64px;z-index:5}.ltsc b{font-size:22px;color:#2443e8}.ltq p{margin:0 0 8px;font-size:16px}.lto{display:flex;flex-wrap:wrap;gap:6px}.lto .chip.lok{background:#18a058;color:#fff;border-color:#18a058}.lto .chip.lng{background:#e5193f;color:#fff;border-color:#e5193f}
 .vtop{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}.vtop .inp{flex:1;min-width:200px}
-.vlist{padding:6px 10px}.vrow{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(120,130,170,.15)}.vrow:last-child{border:0}.vrow>i{font-style:normal;font-size:22px}.vrow>div{flex:1;min-width:0;display:flex;flex-direction:column}.vrow b{font-size:14px;word-break:break-word}.vrow small{font-size:11.5px;color:#889;word-break:break-all}.vbt{display:flex;gap:4px;flex:none}.vt{font-style:normal;background:#e5193f;color:#fff;border-radius:4px;padding:0 4px}
+.vlist{padding:6px 10px}.vrow{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(120,130,170,.15)}.vrow:last-child{border:0}.vrow>i{font-style:normal;font-size:22px}.vrow>div{flex:1;min-width:0;display:flex;flex-direction:column}.vrow b{font-size:14px;word-break:break-word}.vrow small{font-size:11.5px;color:#889;word-break:break-all}.vbt{display:flex;gap:4px;flex:none}.vfull{font-style:normal;background:linear-gradient(90deg,#e3a200,#ffd76a);color:#0a1440;border-radius:5px;padding:0 6px;font-size:11px;margin-right:4px}.vt{font-style:normal;background:#e5193f;color:#fff;border-radius:4px;padding:0 4px}
 /* 2026-12 premium polish */
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:no-preference){
@@ -2429,12 +2429,12 @@ let TLK=[];
 /* ---------- Teacher-only "My files" (2026-12-04): every made + uploaded file, encrypted.
    vault/index.bin (site) + /filesN/f/<id>.<i>.bin (repos BPNihongoHub/filesN). Key only in Firestore config/vault (teacher-only rule).
    Builder: raku-nihongo/website-lib/vault.py ---------- */
-let VK=null,VIDX=null;const VS={c:'',l:'',q:''};
+let VK=null,VIDX=null;const VS={c:'',l:'',q:'',s:'m'};
 async function vDec(buf){const b=new Uint8Array(buf);return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},VK,b.slice(12))}
 async function vKeyLoad(raw){const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);const prev=VK;VK=k;
   try{const buf=await fetch('vault/index.bin',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()});VIDX=JSON.parse(new TextDecoder().decode(await vDec(buf)));return true}catch(e){VK=prev;return false}}
 const VEXT=n=>(n.split('.').pop()||'').toLowerCase();
-const VMIME={pdf:'application/pdf',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'};
+const VMIME={txt:'text/plain;charset=utf-8',pdf:'application/pdf',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'};
 const VICO={pdf:'📕',png:'🖼️',jpg:'🖼️',jpeg:'🖼️',docx:'📘',xlsx:'📗'};
 const fsz=b=>b>1e6?(b/1e6).toFixed(1)+' MB':Math.max(1,Math.round(b/1e3))+' KB';
 async function vBlob(x,prog){const [,,n,,,repo,id,k]=x,parts=[];
@@ -2451,16 +2451,17 @@ async function renderVault(){
         let good=false;try{good=await vKeyLoad(b64d(v))}catch(e){}
         if(!good){$('#vkmsg').textContent='❌ Key does not match. Check you copied the whole last line (ends with =).';return}
         try{await BE.api.cfgSet('vault',{k:v,at:Date.now()})}catch(e){}renderVault()};return}}
-  const VO=['Kanji','Meaning · Vocabulary','Grammar','Questions · Tests · Homework','Teaching plan · Day files','Uploaded by you','Covers & photos','Logo · Social · Ads','Other'],vo=c=>(VO.indexOf(c)+1||99);const C=[...new Set(VIDX.map(x=>x[0]))].sort((a,b)=>vo(a)-vo(b)),Lv=['N5','N4','N3','N2','N1','General','—'].filter(l=>VIDX.some(x=>x[1]===l));
-  const q=VS.q.toLowerCase(),L=VIDX.filter(x=>(!VS.c||x[0]===VS.c)&&(!VS.l||x[1]===VS.l)&&(!q||(x[2]+' '+x[3]).toLowerCase().includes(q)));
+  const VO=['Uploaded · Books (PDF)','Uploaded · Word','Uploaded · Text','Uploaded · Photos','Kanji','Meaning · Vocabulary','Grammar','Questions · Tests · Homework','Teaching plan · Day files','Uploaded by you','Covers & photos','Logo · Social · Ads','Other'],vo=c=>(VO.indexOf(c)+1||99);const SX=VIDX.filter(x=>(x[10]||(/^Upload/.test(x[0])?'u':'m'))===VS.s);const C=[...new Set(SX.map(x=>x[0]))].sort((a,b)=>vo(a)-vo(b)),Lv=['N5','N4','N3','N2','N1','General','—'].filter(l=>SX.some(x=>x[1]===l));
+  const q=VS.q.toLowerCase(),L=SX.filter(x=>(!VS.c||x[0]===VS.c)&&(!VS.l||x[1]===VS.l)&&(!q||(x[2]+' '+x[3]).toLowerCase().includes(q)));
   const grp={};L.forEach(x=>(grp[x[0]]=grp[x[0]]||[]).push(x));
   const tot=VIDX.reduce((a,x)=>a+x[4],0);
   shell('vault',`${head}<section class="card vtop"><div><b>${VIDX.length}</b> files · ${fsz(tot)}</div><input id="vq" class="inp" placeholder="🔍 Search name…" value="${esc(VS.q)}"></section>
-   <div class="lchips"><button class="chip ${!VS.c?'on':''}" data-vc="">All</button>${C.map(c=>`<button class="chip ${VS.c===c?'on':''}" data-vc="${esc(c)}">${esc(c)} (${VIDX.filter(x=>x[0]===c).length})</button>`).join('')}</div>
-   <div class="lchips"><button class="chip ${!VS.l?'on':''}" data-vl="">All levels</button>${Lv.map(l=>`<button class="chip ${VS.l===l?'on':''}" data-vl="${l}">${l==='—'?'Uploads':l}</button>`).join('')}</div>
-   ${Object.keys(grp).sort((a,b)=>vo(a)-vo(b)).map(c=>`<h3 class="bkhead">${esc(c)} · ${grp[c].length}</h3><div class="card vlist">${grp[c].sort((a,b)=>(a[1]+a[2]).localeCompare(b[1]+b[2],undefined,{numeric:true})).slice(0,VS.c||q||VS.l?2000:60).map(x=>{const i=VIDX.indexOf(x),e=VEXT(x[2]);
-     return `<div class="vrow"><i>${VICO[e]||'📄'}</i><div><b>${esc(x[2])}</b><small>${x[1]==='—'?'Upload':x[1]} · ${fsz(x[4])}${x[8]?' · <em class="vt">Teacher</em>':''} · <span class="muted">${esc(x[3])}</span></small></div><span class="vbt">${['pdf','png','jpg','jpeg'].includes(e)?`<button class="chip" data-vv="${i}">👁 View</button>`:''}<button class="chip" data-vd="${i}">⬇</button></span></div>`}).join('')}${!(VS.c||q||VS.l)&&grp[c].length>60?`<button class="chip" data-vc="${esc(c)}">Show all ${grp[c].length} →</button>`:''}</div>`).join('')||'<div class="card empty">No files.</div>'}`);
-  $$('[data-vc]').forEach(b=>b.onclick=()=>{VS.c=b.dataset.vc;renderVault()});
+   <div class="ltabs"><button class="usec ${VS.s==='m'?'on':''}" data-vs="m"><b>📚 Made by us · ${VIDX.filter(x=>(x[10]||'m')==='m'&&!/^Upload/.test(x[0])).length}</b></button><button class="usec ${VS.s==='u'?'on':''}" data-vs="u"><b>📤 Uploaded by you · ${VIDX.filter(x=>x[10]==='u'||/^Upload/.test(x[0])).length}</b></button></div>
+   <div class="lchips"><button class="chip ${!VS.c?'on':''}" data-vc="">All</button>${C.map(c=>`<button class="chip ${VS.c===c?'on':''}" data-vc="${esc(c)}">${esc(c.replace(/^Uploaded · /,''))} (${SX.filter(x=>x[0]===c).length})</button>`).join('')}</div>
+   <div class="lchips"><button class="chip ${!VS.l?'on':''}" data-vl="">All levels</button>${Lv.map(l=>`<button class="chip ${VS.l===l?'on':''}" data-vl="${l}">${l==='—'?'Other':l}</button>`).join('')}</div>
+   ${Object.keys(grp).sort((a,b)=>vo(a)-vo(b)).map(c=>`<h3 class="bkhead">${esc(c)} · ${grp[c].length}</h3><div class="card vlist">${grp[c].sort((a,b)=>((b[9]||0)-(a[9]||0))||(a[1]+a[2]).localeCompare(b[1]+b[2],undefined,{numeric:true})).slice(0,VS.c||q||VS.l?2000:60).map(x=>{const i=VIDX.indexOf(x),e=VEXT(x[2]);
+     return `<div class="vrow"><i>${VICO[e]||'📄'}</i><div><b>${x[9]?'<em class="vfull">⭐ Full book</em> ':''}${esc(x[2])}</b><small>${x[1]==='—'?'Upload':x[1]} · ${fsz(x[4])}${x[8]?' · <em class="vt">Teacher</em>':''} · <span class="muted">${esc(x[3])}</span></small></div><span class="vbt">${['pdf','png','jpg','jpeg','txt'].includes(e)?`<button class="chip" data-vv="${i}">👁 View</button>`:''}<button class="chip" data-vd="${i}">⬇</button></span></div>`}).join('')}${!(VS.c||q||VS.l)&&grp[c].length>60?`<button class="chip" data-vc="${esc(c)}">Show all ${grp[c].length} →</button>`:''}</div>`).join('')||'<div class="card empty">No files.</div>'}`);
+  $$('[data-vc]').forEach(b=>b.onclick=()=>{VS.c=b.dataset.vc;renderVault()});$$('[data-vs]').forEach(b=>b.onclick=()=>{VS.s=b.dataset.vs;VS.c='';VS.l='';renderVault()});
   $$('[data-vl]').forEach(b=>b.onclick=()=>{VS.l=b.dataset.vl;renderVault()});
   const qi=$('#vq');let tq;qi.oninput=()=>{clearTimeout(tq);tq=setTimeout(()=>{VS.q=qi.value;renderVault();const n=$('#vq');n.focus();n.setSelectionRange(n.value.length,n.value.length)},350)};
   const run=async(b,view)=>{const x=VIDX[+(b.dataset.vv||b.dataset.vd)],old=b.textContent,w=view?window.open('','_blank'):null;
