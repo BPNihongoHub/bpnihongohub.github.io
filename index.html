@@ -788,6 +788,19 @@ html{scroll-behavior:smooth}
 .pi-l span{font-size:13px;color:var(--muted)}
 .payid ol{margin:0;padding-left:20px;font-size:14px;line-height:1.55}
 .pcode{font-family:ui-monospace,Menlo,monospace;letter-spacing:1px;color:var(--gold)}
+
+.livedot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#22c55e;margin-right:6px;box-shadow:0 0 0 0 rgba(34,197,94,.7);animation:livep 1.6s infinite}
+@keyframes livep{0%{box-shadow:0 0 0 0 rgba(34,197,94,.7)}70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.liveTx{color:#22c55e!important;font-weight:700}
+.turow{cursor:pointer}.turow:hover td{background:var(--ai-soft)}.tdet{color:var(--ai)!important;font-weight:700}
+.ttab td small{display:block}
+.udet{display:grid;gap:12px;padding:6px 2px 10px}
+.udg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.udg>div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.udg small,.udays>small,.uev>small{display:block;font-size:11.5px;color:var(--muted);font-weight:700}
+.udays>div{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.udays span{display:grid;text-align:center;font-size:11px;color:var(--muted);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:4px 8px}.udays span b{font-size:12.5px;color:var(--ink)}
+.uev ol{margin:4px 0 0;padding-left:20px;font-size:13.5px;line-height:1.6;max-height:260px;overflow:auto}.uev time{color:var(--muted);font-size:12px;margin-right:8px}
+.uhw{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.uhw span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 8px}.uhw span.ok{border-color:#22c55e;color:#22c55e}
 </style>
 <div id="app"><div class="loginwrap"><div class="aur a1"></div><div class="aur a2"></div></div></div>
 <div id="toast" class="toast" hidden></div>
@@ -1371,6 +1384,36 @@ async function tPayHome(){const el=$('#tpayHome');if(!el||!BE.admin||!BE.api||!B
   el.querySelectorAll('[data-hok],[data-hno]').forEach(b=>b.onclick=async()=>{const ok=!!b.dataset.hok,p=by(b.dataset.hok||b.dataset.hno);if(!p)return;if(!ok&&!confirmSoft(b))return;b.disabled=true;try{await BE.api.decide(p,ok);toast(ok?'✓ Approved: '+(p.name||p.email||'student')+' is open for 6 months':'Rejected')}catch(e){toast('Could not save. Try again.');b.disabled=false;return}tPayHome()});
   el.querySelectorAll('[data-big]').forEach(im=>im.onclick=()=>im.classList.toggle('big'))}
 function confirmSoft(b){if(b.dataset.sure)return true;b.dataset.sure=1;b.textContent='Tap again to reject';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='✕ Reject'}},4000);return false}
+
+/* ---------- student activity for the teacher: minutes on site, online now, what they did ---------- */
+const ACTK={min:0,q:0,ev:null,lastSend:0,lastTick:Date.now()};
+const actDay=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const actOn=()=>BE.ok&&BE.user&&!BE.admin&&BE.api&&BE.api.act;
+function actPg(){const h=(location.hash||'#home').slice(1).split('/')[0],L=SECL[h];return exam().toUpperCase()+' · '+(L?L[2]:h)}
+function actEv(text,q){if(!actOn())return;const ev=LS.get('actev',[]);ev.unshift([Date.now(),exam().toUpperCase()+' · '+text]);LS.set('actev',ev.slice(0,60));ACTK.ev=ev.slice(0,60);ACTK.q+=q||0;actSend(true)}
+function actSend(force){if(!actOn())return;const now=Date.now();if(!force&&now-ACTK.lastSend<120000)return;ACTK.lastSend=now;
+  const o={pg:actPg(),day:actDay(),min:Math.round(ACTK.min*10)/10,q:ACTK.q};if(ACTK.ev)o.ev=ACTK.ev;ACTK.min=0;ACTK.q=0;ACTK.ev=null;
+  BE.api.act(BE.user.uid,o).catch(()=>{ACTK.min+=o.min;ACTK.q+=o.q})}
+setInterval(()=>{const now=Date.now(),gap=now-ACTK.lastTick;ACTK.lastTick=now;if(document.hidden||!actOn())return;
+  if(gap<90000)ACTK.min+=gap/60000;actSend(false)},30000);
+document.addEventListener('visibilitychange',()=>{ACTK.lastTick=Date.now();if(document.hidden&&actOn()&&ACTK.min>=.5)actSend(true)});
+const ACTP={h:(location.hash||'#home').slice(1)||'home',t:Date.now()};
+function actPgName(h){const [a,...r]=h.split('/'),L=SECL[a];let n=L?L[2]:a;
+  if(a==='pass'&&r[0]==='g')n='Pass? Try it · grammar page '+(r[1]||'').toUpperCase()+' #'+(+r[2]+1);else if(a==='pass'&&r.length)n='Pass? Try it · '+r.join(' ');
+  if(a==='read'&&BK&&BK[BS.id])n='Book: '+BK[BS.id].t;if(a==='uquiz')n='Homework test '+(({k:'Kanji',v:'Vocabulary',g:'Grammar'})[US.sec]||'')+' Unit '+(US.unit||'');return n}
+function actVisit(){if(!actOn())return;const h=(location.hash||'#home').slice(1)||'home',now=Date.now();
+  if(ACTP.h&&ACTP.h!==h){const sec=Math.round((now-ACTP.t)/1000);if(sec>=5){const ev=LS.get('actev',[]);ev.unshift([ACTP.t,exam().toUpperCase()+' · Opened '+actPgName(ACTP.h)+' · '+(sec<60?sec+' s':Math.round(sec/60)+' min')]);LS.set('actev',ev.slice(0,60));ACTK.ev=ev.slice(0,60)}}
+  if(ACTP.h!==h){ACTP.h=h;ACTP.t=now}}
+window.addEventListener('hashchange',()=>{actVisit();if(actOn()&&Date.now()-ACTK.lastSend>60000)actSend(true)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){actVisit();ACTP.h='';}else{ACTP.h=(location.hash||'#home').slice(1)||'home';ACTP.t=Date.now()}});
+
+const fmin=m=>{m=Math.round(+m||0);return m<60?m+' min':Math.floor(m/60)+' h '+(m%60)+' min'};
+function actDetail(u){const a=u.act||{},g=u.prog||{},ev=a.ev||[],hw=Object.entries(g.hw||{});
+  const days=Object.entries(a.d||{}).sort((x,y)=>y[0].localeCompare(x[0])).slice(0,14);
+  return `<div class="udet"><div class="udg"><div><small>Online now?</small><b>${a.on&&Date.now()-a.on<4*60000?'🟢 Yes · '+esc(a.pg||''):'⚪ No'}</b></div><div><small>Last active</small><b>${a.on?ago(a.on):ago(u.last)}</b></div><div><small>Total time on site</small><b>${fmin(a.t)}</b></div><div><small>Questions answered (tracked)</small><b>${a.q||0}</b></div><div><small>Course · answered · accuracy</small><b>${esc(String(g.ex||'').toUpperCase())} · ${g.done||0} · ${g.done?Math.round((g.ok||0)*100/g.done):0}%</b></div><div><small>Study days</small><b>${g.days||0}</b></div></div>
+   ${days.length?`<div class="udays"><small>Minutes per day (last 14 days)</small><div>${days.map(([d,m])=>`<span><b>${fmin(m)}</b>${d.slice(5)}</span>`).join('')}</div></div>`:''}
+   <div class="uev"><small>What they did (latest first)</small>${ev.length?`<ol>${ev.map(([t,x])=>`<li><time>${new Date(t).toLocaleString('en-GB',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}</time>${esc(x)}</li>`).join('')}</ol>`:'<p class="muted">Nothing recorded yet (tracking started 2026-12-04).</p>'}</div>
+   ${hw.length?`<div class="uev"><small>Homework best scores</small><div class="uhw">${hw.map(([k,v])=>`<span class="${v>=35?'ok':''}">${esc(k)}: ${v}/50</span>`).join('')}</div></div>`:''}</div>`}
 function levelBar(){const cur=exam(),others=COURSES.filter(c=>!LVL.includes(c[0]));
   return `<section class="lvbar" id="courses"><div class="eyebrow"><span class="lvnum">1</span>レベルを選ぶ · Choose your level</div>
   <div class="lvrow">${LVL.map(k=>{const c=COURSES.find(x=>x[0]===k)||[k,k.toUpperCase(),'',0];return `<button class="lvb ${cur===k?'sel':''} ${c[3]?'':'off'}" data-exam="${k}" aria-pressed="${cur===k}"><b>${k.toUpperCase()}</b><small>${c[3]?esc(c[2]):'Soon'}</small></button>`}).join('')}</div>
@@ -1554,6 +1597,7 @@ function renderPage(){
   $$('.opt').forEach(b=>b.onclick=()=>{if(Q.checked)return;const i=+b.dataset.q;Q.ans[i]=+b.dataset.o;
     b.parentNode.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b));const s=$('#cnt');if(s)s.textContent=t('answered',{a:Object.keys(Q.ans).length,b:qs.length})});
   const doCheck=()=>{Q.checked=true;let r=0;qs.forEach((q,i)=>{const ok=Q.ans[i]===q.a;r+=ok;P.mark(qid(q),ok)});if(r===qs.length)P.hana++;
+    try{actEv(Q.mode==='mock'?`Mock test Set ${Q.mockSet} part ${Q.part}: ${r}/${qs.length}`:Q.mode==='review'?`Mistakes review: ${r}/${qs.length}`:`Practice ${(SECL[Q.sel.sec]||[0,0,Q.sel.sec])[2]||Q.sel.sec} ${Q.sel.set==='all'?'(all sets)':'Set '+Q.sel.set}: ${r}/${qs.length}`,qs.length)}catch(e){}
     if(Q.mode==='mock'){qs.forEach((q,i)=>Q.mockRes.push([q,Q.ans[i]===q.a]));const js=['n4','n5'].includes(exam())?jlpt5Score(Q.mockRes):jlptScore(Q.mockRes);const h=LS.get('mock',{});h[Q.mockSet]=js.hasR?js.tot:js.lk;LS.set('mock',h)}
     P.save();clearInterval(tick);Q.elapsed=Date.now()-Q.t0;renderPage();window.scrollTo({top:0,behavior:'smooth'})};
   const ch=$('#check');if(ch)ch.onclick=()=>{const un=qs.length-Object.keys(Q.ans).length;
@@ -1748,7 +1792,7 @@ function uPage(){
   $('#furi').onclick=()=>{S.furi=!S.furi;saveS();uPage()};
   $$('.opt').forEach(b=>b.onclick=()=>{if(US.checked)return;US.ans[+b.dataset.q]=+b.dataset.o;b.parentNode.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b));const s=$('#ucnt');if(s)s.textContent=ut('done')+' '+Object.keys(US.ans).length+'/'+L.length});
   const sb=$('#usub');if(sb)sb.onclick=()=>{const miss=L.length-Object.keys(US.ans).length;if(miss&&!US.warn){US.warn=true;$('#uwarn').textContent=ut('warn',{n:miss});return}
-    US.checked=true;let r=0;L.forEach((q,i)=>{if(US.ans[i]===q.a)r++});const res=LS.get('ures',{}),k=UKP()+US.sec+US.unit,o=res[k]||{b:0};res[k]={b:Math.max(o.b||0,r),l:r,d:today()};LS.set('ures',res);
+    US.checked=true;let r=0;L.forEach((q,i)=>{if(US.ans[i]===q.a)r++});try{actEv(`Homework ${({k:'Kanji',v:'Vocabulary',g:'Grammar'})[US.sec]||US.sec} Unit ${US.unit}: ${r}/${L.length}${r/L.length>=.7?' ✓ pass':' ✕'}`,L.length)}catch(e){}const res=LS.get('ures',{}),k=UKP()+US.sec+US.unit,o=res[k]||{b:0};res[k]={b:Math.max(o.b||0,r),l:r,d:today()};LS.set('ures',res);
     try{P.log[today()]=(P.log[today()]||0)+L.length;P.save()}catch(e){}
     uPage();scrollTo(0,0)};
   [$('#uagain'),$('#uagain2')].forEach(b=>b&&(b.onclick=()=>uStart(US.sec,US.unit)));
@@ -1800,6 +1844,7 @@ async function renderBooks(){
 }
 async function renderRead(){
   await loadBooks();const b=BK[BS.id];if(!b){location.hash='#books';return}
+  if(!(b.e&&!window.MK))try{actEv('Read book: '+b.t,0)}catch(e){}
   if(b.e&&!window.MK){shell('books',`<section class="card emptyx"><div class="ex-ic">🔒</div><h2>${esc(b.t)}</h2><p class="muted">This book opens with the subscription.</p></section>${subPrem()}<p style="text-align:center"><a class="chip" href="#books">← ${bt('back')}</a></p>`);return}
   shell('books',`<section class="card qhead"><h2>${esc(b.t)}</h2><span class="muted">${b.n} ${bt('pages')}</span><a class="chip" href="#books">← ${bt('back')}</a></section>
   <p class="cpnote">🔒 ${bt('cp')}</p>
@@ -1943,6 +1988,7 @@ function fbApi(){
       const p=norm(s);if(p.lastDay!==day()){await r.update({last:TS(),lastDay:day()});p.last=Date.now()}return p},
     saveProf:(uid,o)=>F.doc('users/'+uid).update(Object.assign({name:o.name,phone:o.phone},'cls' in o?{cls:o.cls}:{})),
     progress:(uid,sum)=>F.doc('users/'+uid).update({prog:sum,last:TS(),lastDay:day()}),
+    act:(uid,o)=>{const inc=firebase.firestore.FieldValue.increment,u={'act.on':Date.now(),'act.pg':o.pg||'',last:TS(),lastDay:day()};if(o.min){u['act.t']=inc(o.min);u['act.d.'+o.day]=inc(o.min)}if(o.q)u['act.q']=inc(o.q);if(o.ev)u['act.ev']=o.ev;return F.doc('users/'+uid).update(u)},
     async stGet(uid){const s=await F.doc('users/'+uid+'/st/main').get();return s.exists?s.data():null},
     stPut:(uid,v)=>F.doc('users/'+uid+'/st/main').set({v,t:Date.now()}),
     async isAdmin(){try{await F.doc('config/admin').get();return true}catch(e){BE.aerr=(e&&(e.code||e.message))||String(e);try{const r=await A.currentUser.getIdTokenResult();BE.aerr+=' · '+r.signInProvider+' · v='+r.claims.email_verified}catch(x){}return false}},/* rules let only the teacher read config/* */
@@ -1994,6 +2040,7 @@ function mockApi(){/* localhost test double with the same shape as fbApi */
     async touch(u){const d=db();d.users[u.uid].last=Date.now();put(d);return Object.assign({},d.users[u.uid])},
     async saveProf(uid,o){const d=db();Object.assign(d.users[uid],o);put(d)},
     async progress(uid,s){const d=db();d.users[uid].prog=s;d.users[uid].last=Date.now();put(d)},
+    async act(uid,o){const d=db(),u=d.users[uid],a=u.act=u.act||{t:0,d:{},q:0};a.on=Date.now();a.pg=o.pg||'';if(o.min){a.t=(a.t||0)+o.min;a.d=a.d||{};a.d[o.day]=(a.d[o.day]||0)+o.min}if(o.q)a.q=(a.q||0)+o.q;if(o.ev)a.ev=o.ev;u.last=Date.now();put(d)},
     async stGet(uid){return (db().st||{})[uid]||null},async stPut(uid,v){const d=db();d.st=d.st||{};d.st[uid]={v,t:Date.now()};put(d)},
     async isAdmin(){return(db().users[db().me]||{}).email==='teacher@example.com'},
     async key(cx){return LS.get('mockcode'+(cx||'n3'),null)},async hasKey(cx){return !!LS.get('mockcode'+(cx||'n3'),null)},async setKey(cx,c){LS.set('mockcode'+(cx||'n3'),c)},
@@ -2323,8 +2370,8 @@ async function renderTeacher(){
     return `<section class="card tday"><b>🏫 Class ${esc(TD.cls)} report · ${M.length} students</b><p class="muted" style="margin:6px 0">Class accuracy by part (weakest first): ${ws.map(([k,a])=>`<b style="color:${a<60?'var(--shu,#e5193f)':a<80?'#e3a200':'inherit'}">${TL[k]||k} ${a}%</b>`).join(' · ')||'not enough answers yet'}</p>
      <div class="tscroll"><table class="ttab"><thead><tr><th>Student</th><th>Answered</th><th>Accuracy</th><th>Weakest part</th><th>Homework ✓</th><th>Last seen</th></tr></thead><tbody>${M.map(u=>{const r=pr(u);return `<tr><td>${esc(u.name||u.email||'')}</td><td>${r.d}</td><td>${r.a}%</td><td>${weak(u)}</td><td>${r.h}</td><td>${ago(u.last)}</td></tr>`}).join('')}</tbody></table></div></section>`})():''}
   <div class="ttools"><input id="tq" placeholder="${at('search')}" value="${esc(TD.q)}"><select id="tsort">${[['last',at('last')],['joined',at('joined')],['done',at('done')],['name',at('name')]].map(([k,l])=>`<option value="${k}" ${TD.sort===k?'selected':''}>${l}</option>`).join('')}</select></div>
-  <div class="tscroll"><table class="ttab"><thead><tr><th>${at('name')}</th><th>${at('last')}</th><th>${at('done')}</th><th>${at('acc2')}</th><th>${at('hw')} ✓</th><th>${at('joined')}</th><th></th></tr></thead><tbody>
-  ${L.map(u=>{const x=pr(u),on=(u.last||0)>=wk;return `<tr><td><b>${esc(u.name||'—')}</b><small>${esc(u.email||'')}${u.phone?' · '+esc(u.phone):''}</small></td><td><span class="dot ${on?'on':''}"></span>${ago(u.last)}</td><td>${x.d}</td><td>${x.a}%</td><td>${x.h}</td><td>${fdate(u.created)}</td><td>${!isPaidP(u,tc)&&isTrialP(u)?`<span class="paidtag" style="background:#e3a200">🎁 trial ${trialLeft(u)}d</span> `:''}${isPaidP(u,tc)?`<span class="paidtag">¥ ✓ ${fdate(untilOf(u,tc))}</span>`:(untilOf(u,tc)?'<span class="muted">⌛ '+fdate(untilOf(u,tc))+'</span> ':'')}<button class="chip" data-pd="${u.id}" data-v="${isPaidP(u,tc)?0:1}">${PAYC(tc)} ${isPaidP(u,tc)?at('takePaid'):at('givePaid')}</button></td></tr>`}).join('')||`<tr><td colspan="7" class="muted">${at('none')}</td></tr>`}
+  <div class="tscroll"><table class="ttab"><thead><tr><th>${at('name')}</th><th>${at('last')}</th><th>⏱ Time on site</th><th>${at('done')}</th><th>${at('acc2')}</th><th>${at('hw')} ✓</th><th>${at('joined')}</th><th></th></tr></thead><tbody>
+  ${L.map(u=>{const x=pr(u),on=(u.last||0)>=wk,a=u.act||{},live=a.on&&Date.now()-a.on<4*60000,tdy=Math.round((a.d||{})[actDay()]||0),wkm=Math.round(Object.entries(a.d||{}).filter(([k])=>k>=ymd(new Date(Date.now()-6*864e5))).reduce((s,[,v])=>s+v,0));return `<tr class="turow" data-ud="${u.id}"><td><b>${live?'<span class="livedot" title="Online now"></span>':''}${esc(u.name||'—')}</b><small>${esc(u.email||'')}${u.phone?' · '+esc(u.phone):''}</small>${live?`<small class="liveTx">● Online now · ${esc(a.pg||'')}</small>`:''}<small class="tdet">▸ Details</small></td><td><span class="dot ${on?'on':''}"></span>${ago(u.last)}</td><td><b>${fmin(a.t)}</b><small>Today ${fmin(tdy)} · 7 days ${fmin(wkm)}</small></td><td>${x.d}${a.q?`<small>${a.q} answered (all)</small>`:''}</td><td>${x.a}%</td><td>${x.h}</td><td>${fdate(u.created)}</td><td>${!isPaidP(u,tc)&&isTrialP(u)?`<span class="paidtag" style="background:#e3a200">🎁 trial ${trialLeft(u)}d</span> `:''}${isPaidP(u,tc)?`<span class="paidtag">¥ ✓ ${fdate(untilOf(u,tc))}</span>`:(untilOf(u,tc)?'<span class="muted">⌛ '+fdate(untilOf(u,tc))+'</span> ':'')}<button class="chip" data-pd="${u.id}" data-v="${isPaidP(u,tc)?0:1}">${PAYC(tc)} ${isPaidP(u,tc)?at('takePaid'):at('givePaid')}</button></td></tr><tr class="tdrow" id="ud_${u.id}" hidden><td colspan="8">${actDetail(u)}</td></tr>`}).join('')||`<tr><td colspan="8" class="muted">${at('none')}</td></tr>`}
   </tbody></table></div>
   <h2 class="hsech"><i>★</i>${at('revs')} (${RV.length})</h2>
   ${RV.map(r=>`<div class="card trev"><div><span class="st">${stars(r.stars||0)}</span> <b>${esc(r.name||'')}</b><p>${esc(r.text||'')}</p><small>${fdate(r.created)}</small></div><button class="chip ${r.show?'on':''}" data-rv="${r.id}" data-v="${r.show?0:1}">${r.show?at('hide'):at('show')}</button></div>`).join('')||`<p class="muted">${at('none')}</p>`}
@@ -2353,6 +2400,7 @@ async function renderTeacher(){
   renderBills(PH.concat(PY.filter(p=>!PH.some(h=>h.id===p.id))),U);
   $$('[data-ok]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{await BE.api.decide(byId(b.dataset.ok),true);toast('✓')}catch(e){toast(at('err'))}renderTeacher()});
   $$('[data-no]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{await BE.api.decide(byId(b.dataset.no),false)}catch(e){toast(at('err'))}renderTeacher()});
+  $$('[data-ud]').forEach(r=>r.onclick=e=>{if(e.target.closest('button,a'))return;const d=$('#ud_'+r.dataset.ud);if(d){d.hidden=!d.hidden;const t=r.querySelector('.tdet');if(t)t.textContent=d.hidden?'▸ Details':'▾ Hide details'}});
   $$('[data-pd]').forEach(b=>b.onclick=async()=>{try{await BE.api.setPaid(b.dataset.pd,b.dataset.v==='1',tc)}catch(e){toast(at('err'))}renderTeacher()});
   $$('[data-rv]').forEach(b=>b.onclick=async()=>{try{await BE.api.showReview(b.dataset.rv,b.dataset.v==='1')}catch(e){toast(at('err'))}renderTeacher()});
   $$('[data-img]').forEach(a=>a.onclick=e=>{e.preventDefault();const im=a.querySelector('img');const w=document.createElement('div');w.className='imgzoom';w.innerHTML=`<img src="${im.src}" alt="">`;w.onclick=()=>w.remove();document.body.appendChild(w)});
