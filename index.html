@@ -725,6 +725,49 @@ details.codebox{margin-top:10px}details.codebox summary{cursor:pointer;color:var
 .nextstep em{margin-left:auto;font-style:normal;font-size:22px}
 .bkhead{margin:16px 0 8px;font-size:14px;font-weight:900;color:var(--muted);letter-spacing:.3px}
 .bcard.bfree{border-color:#14a37f}
+
+/* 2026-12 premium polish */
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:no-preference){
+ main.wrap>*{animation:pIn .5s cubic-bezier(.2,.7,.2,1) both}
+ main.wrap>*:nth-child(2){animation-delay:.04s}main.wrap>*:nth-child(3){animation-delay:.08s}main.wrap>*:nth-child(4){animation-delay:.12s}main.wrap>*:nth-child(5){animation-delay:.16s}main.wrap>*:nth-child(6){animation-delay:.2s}main.wrap>*:nth-child(n+7){animation-delay:.24s}
+ .spath .pstep{animation:pIn .5s cubic-bezier(.2,.7,.2,1) both}.spath .pstep:nth-child(2){animation-delay:.06s}.spath .pstep:nth-child(3){animation-delay:.12s}.spath .pstep:nth-child(4){animation-delay:.18s}.spath .pstep:nth-child(5){animation-delay:.24s}
+}
+@keyframes pIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.btn,.lvb,.pstep,.tools4 a,.bcard,.subprem,.nextstep{transition:transform .2s cubic-bezier(.2,.7,.2,1),box-shadow .2s,border-color .2s,background .2s}
+.btn:active,.lvb:active,.pstep:active,.tools4 a:active,.bcard:active,.subprem:active,.nextstep:active{transform:scale(.98)}
+/* subscription card */
+.subprem{position:relative;overflow:hidden;display:flex;align-items:center;gap:16px;margin:14px 0 6px;padding:20px 20px;border-radius:24px;text-decoration:none;color:#fff;
+ background:radial-gradient(120% 140% at 0% 0%,#2a2470 0%,#14123a 45%,#0b0a22 100%);border:1px solid rgba(255,210,63,.45);box-shadow:0 18px 40px rgba(10,8,40,.45),inset 0 1px 0 rgba(255,255,255,.08)}
+.subprem:hover{transform:translateY(-2px);box-shadow:0 24px 50px rgba(10,8,40,.55),0 0 0 1px rgba(255,210,63,.6)}
+.sc-glow{position:absolute;right:-60px;top:-80px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(255,196,60,.45),transparent 65%);pointer-events:none}
+.subprem::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.12) 45%,transparent 60%);transform:translateX(-100%);animation:scShine 4.5s ease-in-out 1s infinite;pointer-events:none}
+@keyframes scShine{0%,60%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){.subprem::after{animation:none;display:none}}
+.sc-crown{flex:0 0 auto;width:54px;height:54px;border-radius:17px;display:grid;place-items:center;font-size:26px;color:#1a1300;background:linear-gradient(135deg,#ffe58a,#f5b301 55%,#e08a00);box-shadow:0 8px 20px rgba(245,179,1,.35)}
+.sc-txt{flex:1;min-width:0}
+.sc-t{display:block;font-size:13px;letter-spacing:2.5px;text-transform:uppercase;font-weight:800;color:#ffd96a}
+.sc-p{font-size:40px;line-height:1.05;font-weight:900;letter-spacing:-.5px;background:linear-gradient(180deg,#fff,#ffe7a3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sc-btn{flex:0 0 auto;padding:12px 18px;border-radius:999px;font-weight:900;font-size:15px;color:#1a1300;background:linear-gradient(135deg,#ffe58a,#f5b301);box-shadow:0 6px 16px rgba(245,179,1,.35)}
+.sc-btn em{font-style:normal}
+@media(max-width:420px){.subprem{padding:18px 16px;gap:12px}.sc-crown{width:46px;height:46px;font-size:22px}.sc-p{font-size:34px}.sc-btn{padding:10px 14px;font-size:14px}}
+.sublk{border-color:rgba(245,179,1,.6)!important;color:var(--gold)!important;font-weight:800}
+/* premium surfaces */
+:root:not([data-theme="light"]) .pstep,:root:not([data-theme="light"]) .lvb:not(.sel),:root:not([data-theme="light"]) .tools4 a{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border-color:rgba(255,255,255,.1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.pstep{padding:16px;border-radius:20px;box-shadow:0 1px 0 rgba(255,255,255,.04) inset}
+.pstep:hover{box-shadow:0 14px 34px rgba(53,39,201,.22);border-color:rgba(154,140,255,.6)}
+.pstep i{box-shadow:0 8px 18px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.25)}
+.pstep .pn{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);font-size:12px}
+.pstep::after{left:28px}
+.pstep>em{transition:transform .2s}.pstep:hover>em{transform:translateX(4px);color:var(--ink)}
+.lvb{border-radius:18px;padding:13px 4px 11px}
+.lvb.sel{box-shadow:0 10px 26px rgba(232,31,85,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+.tools4 a{border-radius:18px;padding:14px 4px}
+.tools4 a:hover{transform:translateY(-2px)}
+.hsec2{font-size:19px;letter-spacing:-.2px}
+.lvnum{box-shadow:0 4px 10px rgba(232,31,85,.3)}
+.crumb a{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.bcard:hover{transform:translateY(-2px)}
 </style>
 <div id="app"><div class="loginwrap"><div class="aur a1"></div><div class="aur a2"></div></div></div>
 <div id="toast" class="toast" hidden></div>
@@ -1204,7 +1247,7 @@ const PRICES=[['N5',2000],['N4',2000],['N3',2000],['N2',3000],['N1',3000]];
 const SHOWPRICE=false;
 const priceBox=()=>!SHOWPRICE?'':`<div class="pricebox"><div class="eyebrow">${t('priceT')}</div><div class="prow">${PRICES.map(([k,y])=>`<div class="pr ${k.toLowerCase()===exam()?'sel':''}"><b>JLPT ${k}</b><span>¥${y.toLocaleString('en')}</span></div>`).join('')}</div><p class="muted">${t('priceNote')}</p></div>`;
 function renderUnlock(){
-  if(BE.ok&&!UNL){shell('home',`${ph('🔓',at('payT'),PAYC())}<section class="card accbox paybox"><div class="big">${PAY.cur}${PAY.price.toLocaleString('en')}</div><b>${at('per6')}</b>
+  if(BE.ok&&!UNL){shell('unlock',`${ph('✦','Subscription',PAYC())}<section class="card accbox paybox"><div class="eyebrow">SUBSCRIPTION</div><div class="big">${subPrice()}</div><b>${at('per6')}</b>
     <ol><li>${BE.user?'✓ ':''}${at('login')} (Google / Email)</li><li>${at('st2')}</li><li>${at('st3')}</li><li>${at('st4')}</li></ol>
     ${BE.user?(isPaidP(BE.prof)?`<p>${at('paid')}</p>`:`<a class="btn grad" href="#pay">💳 ${at('payT')}</a>`):`<a class="btn grad" href="#acc">${at('login')} →</a>`}
     ${BE.user?`<details class="codebox"><summary>Code?</summary><form id="uf"><input id="ucode" placeholder="XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" required><div class="err" id="uerr" role="alert"></div><button class="btn ghost" id="ubtn">🔓 ${t('unlockBtn')}</button></form></details>`:
@@ -1291,8 +1334,11 @@ function planCard(done){if(!/^n[1-5]$/.test(exam()))return '';
 
 /* ---------- 2026-12 clear navigation: level → section → item ---------- */
 const LVL=['n5','n4','n3','n2','n1'];
-const SECL={home:['家','ホーム','Home'],pass:['合','実力チェック','Pass? Try it'],books:['本','教材','Books'],read:['本','教材','Books'],units:['課','宿題','Homework'],uquiz:['課','宿題','Homework'],quiz:['練','練習','Practice'],mock:['試','模試','Mock test'],srs:['札','単語カード','Flashcards'],review:['誤','間違い','Mistakes'],words:['辞','単語帳','Dictionary'],updates:['🔔','お知らせ','Updates'],acc:['人','アカウント','Account'],pay:['¥','お支払い','Payment'],unlock:['🔓','コードで開く','Unlock'],class:['教','オンライン授業','Online class'],teacher:['師','先生','Teacher']};
+const SECL={home:['家','ホーム','Home'],pass:['合','実力チェック','Pass? Try it'],books:['本','教材','Books'],read:['本','教材','Books'],units:['課','宿題','Homework'],uquiz:['課','宿題','Homework'],quiz:['練','練習','Practice'],mock:['試','模試','Mock test'],srs:['札','単語カード','Flashcards'],review:['誤','間違い','Mistakes'],words:['辞','単語帳','Dictionary'],updates:['🔔','お知らせ','Updates'],acc:['人','アカウント','Account'],pay:['¥','お支払い','Payment'],unlock:['✦','サブスクリプション','Subscription'],class:['教','オンライン授業','Online class'],teacher:['師','先生','Teacher']};
 const lvName=()=>(COURSES.find(c=>c[0]===exam())||[0,'JLPT'])[1];
+
+const subPrice=()=>'¥'+(['n2','n1'].includes(exam())?'3,000':'2,000');
+function subPrem(){return `<a class="subprem" href="#unlock"><span class="sc-glow" aria-hidden="true"></span><span class="sc-crown" aria-hidden="true">✦</span><div class="sc-txt"><b class="sc-t">Subscription</b><div class="sc-p">${subPrice()}</div></div><span class="sc-btn">Subscribe <em>→</em></span></a>`}
 function levelBar(){const cur=exam(),others=COURSES.filter(c=>!LVL.includes(c[0]));
   return `<section class="lvbar" id="courses"><div class="eyebrow"><span class="lvnum">1</span>レベルを選ぶ · Choose your level</div>
   <div class="lvrow">${LVL.map(k=>{const c=COURSES.find(x=>x[0]===k)||[k,k.toUpperCase(),'',0];return `<button class="lvb ${cur===k?'sel':''} ${c[3]?'':'off'}" data-exam="${k}" aria-pressed="${cur===k}"><b>${k.toUpperCase()}</b><small>${c[3]?esc(c[2]):'Soon'}</small></button>`}).join('')}</div>
@@ -1325,7 +1371,7 @@ function renderHome(){
   const pct=s=>s.total?Math.round(s.done/s.total*100):0;const due=SR.due().length;
   const bars=ALL_T.map(ty=>{const s=typeStats(ty);const a=s.done?Math.round(s.ok/s.done*100):0;return `<div class="brow"><span>${TL[ty]}<small>${TN(ty)}</small></span><div class="bar"><i style="width:${a}%;background:${!s.done?'var(--line)':a<60?'var(--shu)':a<80?'var(--gold)':'var(--ok)'}"></i></div><b>${s.done?a+'%':'–'}</b></div>`}).join('');
   const weakest=ALL_T.map(ty=>({ty,s:typeStats(ty)})).filter(x=>x.s.done>=5).sort((a,b)=>a.s.ok/a.s.done-b.s.ok/b.s.done)[0];
-  HJ=true;const HH=`<div class="updbar"><a class="updbtn" href="#updates" aria-label="Updates"><span class="updn" id="updN" hidden></span>Updates <b>⋮</b></a></div>${levelBar()}${UNL?'':`<section class="card unlockcard"><div><b>🎁 ${t('freeDemo')}</b><p>${t('lockedN',{n:(D.sets||[]).length-(D.free||[]).length})}${SHOWPRICE?' · N5–N3 ¥2,000 · N2–N1 ¥3,000':''}</p></div><a class="btn grad" href="#unlock">🔓 ${t('unlockBtn')}</a></section>`}${studyPath()}${toolsRow()}<section class="card instcard" id="instHome"></section><h2 class="hsec2"><span class="lvnum">4</span>今日の勉強 · My progress</h2>
+  HJ=true;const HH=`<div class="updbar"><a class="updbtn" href="#updates" aria-label="Updates"><span class="updn" id="updN" hidden></span>Updates <b>⋮</b></a></div>${levelBar()}${UNL||!(COURSES.find(c=>c[0]===exam())||[0,0,0,1])[3]?'':subPrem()}${studyPath()}${toolsRow()}<section class="card instcard" id="instHome"></section><h2 class="hsec2"><span class="lvnum">4</span>今日の勉強 · My progress</h2>
   <section class="dash"><div class="d-top"><div class="d-l"><div class="h-hello">${t('hello')}${me()?', <b>'+esc(me())+'</b>':''} 👋</div><h1>${t('goalT',{n:S.goal})}</h1>
    <div class="row d-btns"><button class="btn light" data-go="kanji">${t('startP')} →</button><a class="btn glass" href="#mock">${t('navMock')}</a></div></div>
    <div class="d-r">${ring(tcount,S.goal,t('today'))}<label class="d-goal">${t('goalL')} <select id="goalSel" class="glass">${[...new Set([10,20,30,50,100,+S.goal])].sort((a,b)=>a-b).map(g=>`<option ${g==S.goal?'selected':''}>${g}</option>`).join('')}</select></label></div></div>
@@ -1422,7 +1468,7 @@ function renderQuiz(){
   shell('quiz',`${ph('練',t('navQuiz'),t('choose'))}<section class="card qhead setup" style="display:grid;gap:14px">
   <div class="chips">${Object.keys(SECT).filter(k=>D.q.some(q=>SECT[k].includes(q.t))).map(k=>[k,SECJ[k]+' '+(LI===0?'':t(k))]).map(([v,x])=>`<button class="chip ${s.sec===v?'on':''}" data-sec="${v}">${x}</button>`).join('')}</div>
   <div class="chips">${[['all',t('all')]].concat(types.map(ty=>[ty,TL[ty]+(TN(ty)?' · '+TN(ty):'')])).map(([v,x])=>`<button class="chip ${s.type===v?'on':''}" data-type="${v}">${x}</button>`).join('')}</div>
-  <div class="row"><label for="setSel">${t('set')}</label><select id="setSel"><option value="all">${t('allSets')}</option>${sets.map(n=>`<option value="${n}" ${s.set==n?'selected':''} class="${isLocked(n)?'lkred':'okgreen'}">${isLocked(n)?'🔒 ':'✅ '}${t('setN',{n})}${(D.free||[]).includes(n)&&!UNL?' · '+t('freeTag'):''}</option>`).join('')}</select><span></span><span>${(()=>{const lk=sets.filter(n=>isLocked(n));return lk.length?`<span class="lkchip r">🔒 Locked: Set ${lk.length>3?lk[0]+'–'+lk[lk.length-1]:lk.join(', ')}</span>`:`<span class="lkchip g">✅ All sets open</span>`})()}</span>
+  <div class="row"><label for="setSel">${t('set')}</label><select id="setSel"><option value="all">${t('allSets')}</option>${sets.map(n=>`<option value="${n}" ${s.set==n?'selected':''} class="${isLocked(n)?'lkred':'okgreen'}">${isLocked(n)?'🔒 ':'✅ '}${t('setN',{n})}${(D.free||[]).includes(n)&&!UNL?' · '+t('freeTag'):''}</option>`).join('')}</select><span></span><span>${(()=>{const lk=sets.filter(n=>isLocked(n));return lk.length?`<span class="lkchip r">🔒 Subscription: Set ${lk.length>3?lk[0]+'–'+lk[lk.length-1]:lk.join(', ')}</span>`:`<span class="lkchip g">✅ All sets open</span>`})()}</span>
   <label for="ordSel">${t('order')}</label><select id="ordSel"><option value="exam" ${s.order==='exam'?'selected':''}>${t('ordExam')}</option><option value="shuffle" ${s.order==='shuffle'?'selected':''}>${t('ordShuf')}</option><option value="new" ${s.order==='new'?'selected':''}>${t('ordNew')}</option></select></div>
   <div><button class="btn grad" id="go">${t('start')}</button></div></section>`);
   $$('[data-sec]').forEach(b=>b.onclick=()=>{s.sec=b.dataset.sec;s.type='all';renderQuiz()});
@@ -1634,7 +1680,7 @@ async function loadUnits(){if(UD&&UDE===exam())return;UDE=exam();if(!['n3','n4',
 async function renderUnits(){
   if(!UD||UDE!==exam()){shell('units','<div class="card empty" style="margin-top:20px">…</div>');await loadUnits()}
   const res=LS.get('ures',{}),sec=US.sec,kp=UKP();
-  const card=u=>{if(u.lk&&!u.qs)return `<div class="card ucard ulock"><div class="uh"><b>Unit ${u.n}</b><span class="ubadge">🔒 Locked</span></div>${u.title?`<small class="muted">${esc(u.te||u.title)}</small>`:''}<a class="btn ghost" href="#unlock">🔒 ${t('unlockBtn')} · ${u.lk}問</a></div>`;const r=res[kp+sec+u.n];const pct=r?Math.round(r.b/u.qs.length*100):null;
+  const card=u=>{if(u.lk&&!u.qs)return `<div class="card ucard ulock"><div class="uh"><b>Unit ${u.n}</b><span class="ubadge">🔒 Subscription</span></div>${u.title?`<small class="muted">${esc(u.te||u.title)}</small>`:''}<a class="btn ghost sublk" href="#unlock">🔒 Subscription · ${subPrice()}</a></div>`;const r=res[kp+sec+u.n];const pct=r?Math.round(r.b/u.qs.length*100):null;
     return `<div class="card ucard ${r?(r.b/u.qs.length>=UPASS?'pass':'tried'):''}"><div class="uh"><b>Unit ${u.n}</b>${r?`<span class="ubadge ${r.b/u.qs.length>=UPASS?'ok':'ng'}">${r.b/u.qs.length>=UPASS?'✓ ':''}${ut('best')} ${r.b}/${u.qs.length}</span>`:`<span class="ubadge">${ut('notyet')}</span>`}</div>
     ${u.title?`<small class="muted">${esc(u.te||u.title)}</small>`:''}<div class="bar"><i style="width:${pct||0}%;background:${pct==null?'var(--line)':pct>=70?'var(--ok)':'var(--shu)'}"></i></div>
     <button class="btn ${r?'':'grad'}" data-us="${u.n}">${r?ut('again'):ut('start')} · ${u.qs.length}問</button></div>`};
@@ -1714,7 +1760,7 @@ async function renderBooks(){
   const SS=BSECS();if(!SS.includes(BS.sec))BS.sec=SS[0]||'k';const sec=BS.sec,list=Object.entries(BK).filter(([,b])=>bOf(b)&&b.sec===sec);
   shell('books',`<section class="card uhero"><div class="eyebrow">LIBRARY · 教材</div><h1>${bt('lib')}</h1><p class="muted">${bt('libS')}</p><p class="cpnote">🔒 ${bt('cp')}</p></section>
   <div class="usecs bsecs" role="tablist">${SS.map(s=>`<button role="tab" aria-selected="${s===sec}" class="usec ${s===sec?'on':''}" data-bs="${s}"><b>${BICON[s]} ${bt(s)}</b></button>`).join('')}</div>
-  ${(()=>{const card=([id,b])=>`<button class="card bcard ${b.e&&!window.MK?'blk':'bok'} ${b.e?'':'bfree'}" data-bid="${id}"><b>${esc(b.t)}</b>${b.sub?`<small>${esc(b.sub)}</small>`:''}<span>${b.n} ${bt('pages')}</span><i class="btag">${b.e&&!window.MK?'🔒 Locked':b.e?'✅ Open':'🎁 Free'}</i></button>`;
+  ${(()=>{const card=([id,b])=>`<button class="card bcard ${b.e&&!window.MK?'blk':'bok'} ${b.e?'':'bfree'}" data-bid="${id}"><b>${esc(b.t)}</b>${b.sub?`<small>${esc(b.sub)}</small>`:''}<span>${b.n} ${bt('pages')}</span><i class="btag">${b.e&&!window.MK?'🔒 Subscription':b.e?'✅ Open':'🎁 Free'}</i></button>`;
     const isU=([,b])=>/(Unit|Lesson) \d+$/.test(b.t),full=list.filter(x=>!isU(x)),units=list.filter(isU);
     return (full.length?`<h3 class="bkhead">Full books · 一冊の本</h3><div class="bkgrid">${full.map(card).join('')}</div>`:'')+(units.length?`<h3 class="bkhead">Unit by unit · ユニット別 (${units.length})</h3><div class="bkgrid">${units.map(card).join('')}</div>`:'')})()}`);
   $$('[data-bs]').forEach(x=>x.onclick=()=>{BS.sec=x.dataset.bs;renderBooks()});
@@ -1722,7 +1768,7 @@ async function renderBooks(){
 }
 async function renderRead(){
   await loadBooks();const b=BK[BS.id];if(!b){location.hash='#books';return}
-  if(b.e&&!window.MK){shell('books',`<section class="card emptyx"><div class="ex-ic">🔒</div><h2>${esc(b.t)}</h2><p>${at('payS')}</p><a class="btn grad" href="#acc">${at('acc')} →</a> <a class="chip" href="#books">← ${bt('back')}</a></section>`);return}
+  if(b.e&&!window.MK){shell('books',`<section class="card emptyx"><div class="ex-ic">🔒</div><h2>${esc(b.t)}</h2><p class="muted">This book opens with the subscription.</p></section>${subPrem()}<p style="text-align:center"><a class="chip" href="#books">← ${bt('back')}</a></p>`);return}
   shell('books',`<section class="card qhead"><h2>${esc(b.t)}</h2><span class="muted">${b.n} ${bt('pages')}</span><a class="chip" href="#books">← ${bt('back')}</a></section>
   <p class="cpnote">🔒 ${bt('cp')}</p>
   <div class="bzoom"><button class="chip" data-z="-1" aria-label="zoom out">－</button><span id="bzl">${BS.z||100}%</span><button class="chip" data-z="1" aria-label="zoom in">＋</button></div>
