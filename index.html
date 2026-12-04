@@ -768,6 +768,19 @@ html{scroll-behavior:smooth}
 .lvnum{box-shadow:0 4px 10px rgba(232,31,85,.3)}
 .crumb a{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .bcard:hover{transform:translateY(-2px)}
+
+.tpayhome{margin:12px 0 4px;padding:16px;border-radius:22px;background:linear-gradient(160deg,rgba(62,230,160,.10),rgba(255,255,255,.03));border:1.5px solid rgba(62,230,160,.35)}
+.tpayhome.has{background:linear-gradient(160deg,rgba(255,77,141,.16),rgba(255,210,63,.08));border-color:rgba(255,120,120,.6);box-shadow:0 12px 30px rgba(232,31,85,.2)}
+.tph-h{display:flex;align-items:center;gap:12px}.tph-h b{display:block;font-size:16px}.tph-h small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.tph-bell{font-size:24px}.tpayhome.has .tph-bell{animation:ring 1.6s ease-in-out infinite}
+@keyframes ring{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(14deg)}20%,40%{transform:rotate(-14deg)}}
+.tph-n{margin-left:auto;min-width:30px;height:30px;border-radius:15px;background:#e5193f;color:#fff;font-weight:900;display:grid;place-items:center;padding:0 8px}
+.tph-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;margin-top:12px;padding:12px;border-radius:16px;background:var(--paper);border:1px solid var(--line)}
+.tph-i b{display:block}.tph-i small{display:block;color:var(--muted);font-size:12.5px}
+.tph-img{grid-row:span 2;width:64px;height:64px;object-fit:cover;border-radius:10px;cursor:zoom-in;border:1px solid var(--line)}
+.tph-img.big{position:fixed;inset:5vh 5vw;width:90vw;height:90vh;object-fit:contain;background:rgba(0,0,0,.85);z-index:60;cursor:zoom-out;border-radius:0}
+.tph-b{grid-column:1/-1;display:flex;gap:8px}.tph-b .btn{flex:1;justify-content:center}
+.tph-more{display:block;margin-top:10px;font-size:13px;font-weight:700;color:var(--ai)}
 </style>
 <div id="app"><div class="loginwrap"><div class="aur a1"></div><div class="aur a2"></div></div></div>
 <div id="toast" class="toast" hidden></div>
@@ -1199,6 +1212,7 @@ function render(){
   (views[r]||renderHome)();
 }
 window.addEventListener('hashchange',()=>{Q.inPage=false;window.scrollTo(0,0);render()});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-subgo]');if(a)SS.set('after','pay')},true);
 
 const MORE={ja:'その他',en:'More',ne:'अरू',vi:'Thêm',id:'Lainnya',my:'နောက်ထပ်',zh:'更多',tl:'Iba pa'};
 const ph=(g,ti,sub)=>`<section class="phead"><i>${g}</i><div><h1>${ti}</h1>${sub?`<p>${sub}</p>`:''}</div></section>`;
@@ -1221,7 +1235,7 @@ function shell(active,inner){
   const bnav=`<nav class="bnav">${mainT.map(lnk).join('')}<button class="${moreT.some(x=>x[0]===active)?'on':''}" id="moreBtn" aria-expanded="false"><i aria-hidden="true">⋯</i><span>${LANGS[LI][0]==='ne'?'More':MORE[LANGS[LI][0]]||'More'}</span></button></nav><div class="moresheet" id="moreSheet" hidden><div class="ms-in">${moreT.map(lnk).join('')}</div></div>`;
   $('#app').innerHTML=`<header class="top"><div class="in"><a class="brand" href="#home">${hanko('hk')}<div><b>BP Nihongo <em>Hub</em></b><small>日本語 · <strong>JLPT</strong></small></div></a>
   <div class="tools">${langSel('langTop')}<button class="iconbtn" id="themeBtn" aria-label="${t('theme')}">◐</button><a class="iconbtn accbtn ${BE.user?'in':''}" href="#acc" aria-label="${at('acc')}">${BE.user?esc(((BE.prof&&BE.prof.name)||BE.user.email||'?').trim().charAt(0).toUpperCase()||'人'):'人'}</a>${UNL?'':`<a class="iconbtn lockbtn" href="#unlock" aria-label="${t('unlockT')}">🔒</a>`}</div>
-  ${nav('tabs')}</div></header>${stBar(active)}${crumbBar(active==='books'&&(location.hash||'')==='#read'?'read':active)}<main class="wrap">${inner}${nextStep(active)}</main>
+  ${nav('tabs')}</div></header>${stBar(active)}${crumbBar((h=>SECL[h]&&h!=='home'&&active!=='home'?h:active)((location.hash||'#home').slice(1).split('/')[0]))}<main class="wrap">${inner}${nextStep(active)}</main>
   <footer class="wrap foot-note">© BP Nihongo Hub · Binod Paudel · <a href="lists/" style="color:inherit">Free JLPT N5–N1 lists</a> · <a href="legal.html" style="color:inherit">Terms · Privacy · 特定商取引法</a></footer>${bnav}`;
   bindLang('langTop');$$('[data-tolv]').forEach(a=>a.onclick=e=>{e.preventDefault();location.hash='#home';setTimeout(()=>{const c=$('#courses');if(c)c.scrollIntoView({behavior:'smooth',block:'start'})},60)});
   const sb=$('#stbar button');if(sb)sb.onclick=()=>{LS.set(sb.dataset.k,1);sb.parentNode.remove()};
@@ -1338,7 +1352,18 @@ const SECL={home:['家','ホーム','Home'],pass:['合','実力チェック','Pa
 const lvName=()=>(COURSES.find(c=>c[0]===exam())||[0,'JLPT'])[1];
 
 const subPrice=()=>'¥'+(['n2','n1'].includes(exam())?'3,000':'2,000');
-function subPrem(){return `<a class="subprem" href="#unlock"><span class="sc-glow" aria-hidden="true"></span><span class="sc-crown" aria-hidden="true">✦</span><div class="sc-txt"><b class="sc-t">Subscription</b><div class="sc-p">${subPrice()}</div></div><span class="sc-btn">Subscribe <em>→</em></span></a>`}
+function subPrem(){return `<a class="subprem" href="#pay" data-subgo="1"><span class="sc-glow" aria-hidden="true"></span><span class="sc-crown" aria-hidden="true">✦</span><div class="sc-txt"><b class="sc-t">Subscription</b><div class="sc-p">${subPrice()}</div></div><span class="sc-btn">Subscribe <em>→</em></span></a>`}
+
+async function tPayHome(){const el=$('#tpayHome');if(!el||!BE.admin||!BE.api||!BE.api.pays)return;let PY=[];
+  try{PY=(await BE.api.pays()).sort((a,b)=>tms(b.created)-tms(a.created))}catch(e){el.innerHTML='<p class="muted">Could not load payments.</p>';return}
+  el.classList.toggle('has',PY.length>0);
+  el.innerHTML=`<div class="tph-h"><span class="tph-bell">🔔</span><div><b>Payments to approve · 支払い確認</b><small>${PY.length?PY.length+' student(s) waiting. Check the screenshot, then Approve: everything opens for 6 months.':'No new payments. You will see them here.'}</small></div>${PY.length?`<span class="tph-n">${PY.length}</span>`:''}</div>
+  ${PY.map(p=>`<div class="tph-row"><div class="tph-i"><b>${esc(p.name||p.email||'Student')}</b><small>${PAYC(p.course||'n3')} · ${PAY.cur}${esc(p.amount||'')} · ${esc(p.method||'')} · ${fdate(p.created)}</small>${p.txn?`<small>ID: ${esc(p.txn)}</small>`:''}${p.note?`<small>${esc(p.note)}</small>`:''}</div>${p.img&&/^data:image\/jpeg;base64,/.test(p.img)?`<img class="tph-img" src="${p.img}" alt="payment screenshot" data-big="1">`:''}<div class="tph-b"><button class="btn grad" data-hok="${p.id}">✓ Approve</button><button class="btn ghost" data-hno="${p.id}">✕ Reject</button></div></div>`).join('')}
+  <a class="tph-more" href="#teacher">Teacher page (all students, bills) →</a>`;
+  const by=id=>PY.find(x=>x.id===id);
+  el.querySelectorAll('[data-hok],[data-hno]').forEach(b=>b.onclick=async()=>{const ok=!!b.dataset.hok,p=by(b.dataset.hok||b.dataset.hno);if(!p)return;if(!ok&&!confirmSoft(b))return;b.disabled=true;try{await BE.api.decide(p,ok);toast(ok?'✓ Approved: '+(p.name||p.email||'student')+' is open for 6 months':'Rejected')}catch(e){toast('Could not save. Try again.');b.disabled=false;return}tPayHome()});
+  el.querySelectorAll('[data-big]').forEach(im=>im.onclick=()=>im.classList.toggle('big'))}
+function confirmSoft(b){if(b.dataset.sure)return true;b.dataset.sure=1;b.textContent='Tap again to reject';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='✕ Reject'}},4000);return false}
 function levelBar(){const cur=exam(),others=COURSES.filter(c=>!LVL.includes(c[0]));
   return `<section class="lvbar" id="courses"><div class="eyebrow"><span class="lvnum">1</span>レベルを選ぶ · Choose your level</div>
   <div class="lvrow">${LVL.map(k=>{const c=COURSES.find(x=>x[0]===k)||[k,k.toUpperCase(),'',0];return `<button class="lvb ${cur===k?'sel':''} ${c[3]?'':'off'}" data-exam="${k}" aria-pressed="${cur===k}"><b>${k.toUpperCase()}</b><small>${c[3]?esc(c[2]):'Soon'}</small></button>`}).join('')}</div>
@@ -1371,7 +1396,7 @@ function renderHome(){
   const pct=s=>s.total?Math.round(s.done/s.total*100):0;const due=SR.due().length;
   const bars=ALL_T.map(ty=>{const s=typeStats(ty);const a=s.done?Math.round(s.ok/s.done*100):0;return `<div class="brow"><span>${TL[ty]}<small>${TN(ty)}</small></span><div class="bar"><i style="width:${a}%;background:${!s.done?'var(--line)':a<60?'var(--shu)':a<80?'var(--gold)':'var(--ok)'}"></i></div><b>${s.done?a+'%':'–'}</b></div>`}).join('');
   const weakest=ALL_T.map(ty=>({ty,s:typeStats(ty)})).filter(x=>x.s.done>=5).sort((a,b)=>a.s.ok/a.s.done-b.s.ok/b.s.done)[0];
-  HJ=true;const HH=`<div class="updbar"><a class="updbtn" href="#updates" aria-label="Updates"><span class="updn" id="updN" hidden></span>Updates <b>⋮</b></a></div>${levelBar()}${UNL||!(COURSES.find(c=>c[0]===exam())||[0,0,0,1])[3]?'':subPrem()}${studyPath()}${toolsRow()}<section class="card instcard" id="instHome"></section><h2 class="hsec2"><span class="lvnum">4</span>今日の勉強 · My progress</h2>
+  HJ=true;const HH=`<div class="updbar"><a class="updbtn" href="#updates" aria-label="Updates"><span class="updn" id="updN" hidden></span>Updates <b>⋮</b></a></div>${BE.admin?'<section class="tpayhome" id="tpayHome"><p class="muted">Loading payments…</p></section>':''}${levelBar()}${UNL||BE.admin||!(COURSES.find(c=>c[0]===exam())||[0,0,0,1])[3]?'':subPrem()}${studyPath()}${toolsRow()}<section class="card instcard" id="instHome"></section><h2 class="hsec2"><span class="lvnum">4</span>今日の勉強 · My progress</h2>
   <section class="dash"><div class="d-top"><div class="d-l"><div class="h-hello">${t('hello')}${me()?', <b>'+esc(me())+'</b>':''} 👋</div><h1>${t('goalT',{n:S.goal})}</h1>
    <div class="row d-btns"><button class="btn light" data-go="kanji">${t('startP')} →</button><a class="btn glass" href="#mock">${t('navMock')}</a></div></div>
    <div class="d-r">${ring(tcount,S.goal,t('today'))}<label class="d-goal">${t('goalL')} <select id="goalSel" class="glass">${[...new Set([10,20,30,50,100,+S.goal])].sort((a,b)=>a-b).map(g=>`<option ${g==S.goal?'selected':''}>${g}</option>`).join('')}</select></label></div></div>
@@ -1396,7 +1421,7 @@ function renderHome(){
   {const g=$('#pcGoal');if(g)g.onclick=()=>{S.goal=+g.dataset.g;saveS();renderHome()};const pd=$('#pcDate');if(pd)pd.onchange=()=>{LS.set('examdate',pd.value===ymd(jlptNext())?'':pd.value);renderHome()}}
   $$('[data-bsec]').forEach(b=>b.onclick=()=>{BS.sec=b.dataset.bsec});
   $$('[data-hsec]').forEach(b=>b.onclick=()=>{US.sec=b.dataset.hsec;US.inPage=false});
-  bindCommon();reviewsHome();storiesHome();bindHomeTop();
+  bindCommon();reviewsHome();storiesHome();bindHomeTop();tPayHome();
 }
 
 function bindCommon(){
@@ -1854,7 +1879,7 @@ async function beInit(){
     if(u){BE.err='';try{BE.prof=await BE.api.touch(u)}catch(e){BE.err='profile: '+((e&&(e.code||e.message))||e)}try{BE.admin=await BE.api.isAdmin()}catch(e){}
       if(BE.admin)beBlk();
       if(BE.admin||isTrialP(BE.prof)||isPaidP(BE.prof,DX))beKey();else if(!MKC[DX]){const cc=LS.get(codeKey(DX),'');if(cc)unlock(cc,true)}stPull()}
-    BE.ready=true;render()});
+    BE.ready=true;if(u&&!BE.admin&&SS.get('after')==='pay'){SS.set('after','');if(location.hash!=='#pay'){location.hash='#pay';return}}render()});
 }
 async function beBlk(){/* teacher: publish the ids of the account keys so they cannot be typed in or saved on a phone */
   if(!BE.api.setBlk)return;try{const ids=[];for(const cx of ['n3','n5','n4','n2','n1']){try{const c=await BE.api.key(cx);if(c)ids.push(c.toUpperCase().replace(/[^0-9A-Z]/g,'').slice(0,4))}catch(e){}}
@@ -2070,7 +2095,7 @@ async function renderAccount(){
 function renderPay(){
   if(!BE.ok){location.hash='#acc';return}
   if(!BE.ready){shell('acc',`<div class="card empty">…</div>`);return}
-  if(!BE.user){shell('acc',`${ph('¥',at('payT'),'')}${inAppBox()}${subCard()}<section class="card accbox signbox"><p style="margin:0">🔒 The PayPay QR shows after you sign in, so your payment is saved to your own account.</p><a class="btn grad" href="#acc">👤 Sign in first →</a></section>`);inAppWire();return}
+  if(!BE.user){shell('acc',`${ph('¥',at('payT'),'')}${inAppBox()}${subCard()}<section class="card accbox signbox"><p style="margin:0">🔒 The PayPay QR shows after you sign in, so your payment is saved to your own account.</p><a class="btn grad" href="#acc" data-subgo="1">👤 Sign in first →</a></section>`);inAppWire();return}
   shell('acc',`${ph('¥',at('payT'),PAYC()+' · '+PAY.cur+PAY.price.toLocaleString('en')+' · '+at('per6'))}
   ${PAY.link&&/^https:\/\/buy\.stripe\.com\//.test(PAY.link)?`<section class="card accbox"><b>💳 ${at('cardT')}</b><p class="muted" style="margin:0">${at('cardS')}</p><a class="btn grad" target="_blank" rel="noopener" href="${PAY.link}?client_reference_id=${encodeURIComponent(BE.user.uid)}${BE.user.email?'&prefilled_email='+encodeURIComponent(BE.user.email):''}">💳 ${at('cardB')}</a></section>`:''}
   <section class="card accbox"><b>📱 PayPay</b><p>${at('payS')}</p><div class="qrbox"><a href="${PAY.pp||PAY.qr}" target="_blank" rel="noopener" title="PayPay"><img src="${PAY.qr}" alt="QR" onerror="this.replaceWith(Object.assign(document.createElement('p'),{className:'muted',textContent:'${at('noqr')}'}))"></a></div>${PAY.pp?`<a class="btn grad" style="display:block;text-align:center;margin:10px auto 0;max-width:320px;background:#ff0033" target="_blank" rel="noopener" href="${PAY.pp}">📱 PayPay で払う · Pay with PayPay</a>`:''}${PAY.ppid?`<p style="text-align:center;margin:10px 0 0">PayPay ID: <b style="font-size:17px;letter-spacing:.5px">${PAY.ppid}</b> <button class="chip" onclick="navigator.clipboard&&navigator.clipboard.writeText('${PAY.ppid}').then(()=>toast('Copied: ${PAY.ppid}'))">📋 Copy</button></p>`:''}
