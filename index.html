@@ -1323,7 +1323,7 @@ function renderUnlock(){
     const ok=await unlock($('#ucode').value,false);if(!ok){b.disabled=false;b.textContent='🔓 '+t('unlockBtn');$('#uerr').innerHTML=uerrMsg()}else{toast(t('unlocked')+(CODEUNTIL?' · Open until '+fdate(CODEUNTIL):''))}};
 }
 /* ---------- home ---------- */
-const COURSES=[['n5','JLPT N5','入門',1],['n4','JLPT N4','初級',1],['n3','JLPT N3','中級',1],['n2','JLPT N2','中上級',0],['n1','JLPT N1','上級',0],['jft','JFT-Basic','A2',0],['bjt','BJT','Business',0],['ssw','SSW 特定技能','Skills',0],['food','Food 外食','SSW',0],['care','Nursing 介護','SSW',1],['drive','Driving licence','運転免許',0]];
+const COURSES=[['n5','JLPT N5','入門',1],['n4','JLPT N4','初級',1],['n3','JLPT N3','中級',1],['n2','JLPT N2','中上級',0],['n1','JLPT N1','上級',0],['jft','JFT-Basic','A2',0],['bjt','BJT','Business',0],['ssw','SSW 特定技能','Skills',0],['food','Food 外食','SSW',0],['care','Nursing 介護','SSW',1],['drive','Driving licence','運転免許',1]];
 const exam=()=>LS.get('exam','n3');
 function typeStats(ty){const qs=D.q.filter(q=>q.t===ty);let done=0,ok=0;qs.forEach(q=>{const v=P.res[qid(q)];if(v!=null){done++;ok+=v}});return{total:qs.length,done,ok}}
 function secStats(types){return types.map(typeStats).reduce((a,b)=>({total:a.total+b.total,done:a.done+b.done,ok:a.ok+b.ok}),{total:0,done:0,ok:0})}
@@ -2341,7 +2341,7 @@ function renderBills(ALL,U){const box=$('#billBox');if(!box)return;
   const draw=()=>{const q=BF.q.toLowerCase();
     const R=ALL.filter(x=>(!BF.c||(x.course||'n3')===BF.c)&&(!BF.m||mon(x)===BF.m)&&(!BF.s||st(x)===BF.s)&&(!q||[x.name,x.email,x.txn,uOf(x).phone,rcNo(x)].join(' ').toLowerCase().includes(q))).sort((a,b)=>(b.created||0)-(a.created||0));
     const ok=R.filter(x=>st(x)==='approved'),tot=ok.reduce((a,x)=>a+(+x.amount||0),0);
-    const byC=['n5','n4','n3','n2','n1','care'].map(c=>[c,ok.filter(x=>(x.course||'n3')===c)]).filter(([,a])=>a.length);
+    const byC=['n5','n4','n3','n2','n1','care','drive'].map(c=>[c,ok.filter(x=>(x.course||'n3')===c)]).filter(([,a])=>a.length);
     const yen=n=>PAY.cur+(+n||0).toLocaleString('en');
     box.querySelector('#bfSum').innerHTML=`<div class="astats"><div><b>${R.length}</b><span>Bills</span></div><div><b>${ok.length}</b><span>✅ Approved</span></div><div><b>${yen(tot)}</b><span>Total received</span></div></div>
       <p class="muted" style="font-size:12px;margin:8px 4px 0">${byC.map(([c,a])=>PAYC(c)+': '+a.length+' · '+yen(a.reduce((s,x)=>s+(+x.amount||0),0))).join(' &nbsp;|&nbsp; ')||'—'}</p>`;
@@ -2491,10 +2491,10 @@ async function renderTeacher(){
   let CR=null;try{CR=(await BE.api.classReqs()).sort((a,b)=>(b.created||0)-(a.created||0))}catch(e){CR=null}
   let TDN=LS.get('todo',{});try{TDN=Object.assign({},TDN,await BE.api.todoGet())}catch(e){}
   shell('teacher',`${ph('師',at('tT'),new Date().toISOString().slice(0,10))}
-  <div class="erow" style="margin:0 0 12px">${['n5','n4','n3','care'].map(c=>`<button class="chip ${c===tc?'on':''}" data-tc="${c}">${PAYC(c)}</button>`).join('')}</div>
+  <div class="erow" style="margin:0 0 12px">${['n5','n4','n3','care','drive'].map(c=>`<button class="chip ${c===tc?'on':''}" data-tc="${c}">${PAYC(c)}</button>`).join('')}</div>
   ${(()=>{const ok=PH.filter(p=>p.status==='approved'),sum=a=>a.reduce((t,p)=>t+(+p.amount||0),0),yen=n=>PAY.cur+n.toLocaleString('en'),mo=new Date().toISOString().slice(0,7),tm=ok.filter(p=>fdate(p.decided||p.created).startsWith(mo)),tr=U.filter(u=>isTrialP(u)&&!['n5','n4','n3','n2','n1'].some(c=>isPaidP(u,c))).length;
     return `<section class="card money"><div class="mtop"><div><small>💰 Total received · 合計</small><b>${yen(sum(ok))}</b><span>${ok.length} approved payment(s)</span></div><div><small>📅 This month (${mo})</small><b>${yen(sum(tm))}</b><span>${tm.length} payment(s)</span></div><div><small>⏳ Waiting to check</small><b>${PY.length}</b><span>🎁 On free trial: ${tr}</span></div></div>
-    <div class="mgrid">${['n5','n4','n3','n2','n1','care'].map(c=>{const a=ok.filter(p=>(p.course||'n3')===c);return `<div class="mc"><b>${PAYC(c)}</b><i>${yen(sum(a))}</i><span>${a.length} student(s)</span></div>`}).join('')}</div></section>`})()}
+    <div class="mgrid">${['n5','n4','n3','n2','n1','care','drive'].map(c=>{const a=ok.filter(p=>(p.course||'n3')===c);return `<div class="mc"><b>${PAYC(c)}</b><i>${yen(sum(a))}</i><span>${a.length} student(s)</span></div>`}).join('')}</div></section>`})()}
   ${hk?'':`<section class="card accbox"><b>🔑 ${at('keyT')} · ${PAYC(tc)}</b><p class="muted" style="margin:0">${at('keyS')}</p><form id="kF" class="erow"><input id="kC" placeholder="XXXX-XXXXXXXX" autocomplete="off" style="flex:2"><button class="btn grad">${at('save')}</button></form></section>`}
   ${todoBox(TDN)}<div id="tSCodes"></div><div id="tCodes"></div>
   ${(()=>{const d0=new Date();d0.setHours(0,0,0,0);const T0=d0.getTime(),W0=T0-6*864e5,ms=v=>tms(v)||+v||0;
