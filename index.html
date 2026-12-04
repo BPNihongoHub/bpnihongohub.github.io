@@ -1179,9 +1179,12 @@ function beWait(){return new Promise(r=>{if(BE.ready)return r();let n=0;const iv
 function devId(){let d=LS.get('devid','');if(!d){d=Math.random().toString(36).slice(2,10)+Date.now().toString(36);LS.set('devid',d)}return d}
 const isAllCode=(K,code)=>!!(K&&K.a&&K.a.includes(code.slice(0,4)));/* one code that opens N3+N4+N5 */
 async function codeBind(cx,code,all){await beWait();if(!BE.ok||!BE.api||!BE.api.codeGet)return true;if(!BE.user)return 'signin';if(BE.admin)return true;
-  const id=(all?'all':cx)+'_'+code.slice(0,4),dv=devId(),uid=BE.user.uid;
+  const k4=code.slice(0,4);let gen=0;try{gen=((BE.api.codeGen?await BE.api.codeGen():{})[k4])||0}catch(e){}
+  const id=(all?'all':cx)+'_'+k4+(gen?'~'+gen:''),dv=devId(),uid=BE.user.uid;
+  const was=Object.assign({},LS.get('cbl',{}),(BE.prof&&BE.prof.cb)||{});if(was[k4]!=null&&was[k4]<gen)return 'expired';/* this account/device already used the code's earlier 6 months */
   try{const d=await BE.api.codeGet(id);
-    if(!d){const now=Date.now();await BE.api.codeSet(id,{uid,email:(BE.user.email||'').slice(0,120),dev:[dv],at:now});CODEUNTIL=now+SIXM();return true}
+    if(!d){const now=Date.now();await BE.api.codeSet(id,{uid,email:(BE.user.email||'').slice(0,120),dev:[dv],at:now});CODEUNTIL=now+SIXM();const l=LS.get('cbl',{});l[k4]=gen;LS.set('cbl',l);try{if(BE.api.cbSet)await BE.api.cbSet(uid,k4,gen)}catch(e){}return true}
+    if(d.uid===uid){const l=LS.get('cbl',{});if(l[k4]==null){l[k4]=gen;LS.set('cbl',l)}}
     if(d.uid!==uid)return 'other';if(d.at&&Date.now()>d.at+SIXM())return 'expired';CODEUNTIL=(d.at||Date.now())+SIXM();const ds=d.dev||[];if(ds.includes(dv))return true;if(ds.length>=3)return 'dev3';
     await BE.api.codeSet(id,{uid,email:d.email||'',dev:ds.concat(dv),at:d.at||Date.now()});return true}
   catch(e){return true}}/* offline or rules not pasted yet: do not block */
@@ -1471,7 +1474,7 @@ function renderHome(){
   {const g=$('#pcGoal');if(g)g.onclick=()=>{S.goal=+g.dataset.g;saveS();renderHome()};const pd=$('#pcDate');if(pd)pd.onchange=()=>{LS.set('examdate',pd.value===ymd(jlptNext())?'':pd.value);renderHome()}}
   $$('[data-bsec]').forEach(b=>b.onclick=()=>{BS.sec=b.dataset.bsec});
   $$('[data-hsec]').forEach(b=>b.onclick=()=>{US.sec=b.dataset.hsec;US.inPage=false});
-  bindCommon();reviewsHome();storiesHome();bindHomeTop();tPayHome();
+  bindCommon();reviewsHome();storiesHome();bindHomeTop();tPayHome();codeAutoFree();
 }
 
 function bindCommon(){
@@ -1988,6 +1991,7 @@ function fbApi(){
       const p=norm(s);if(p.lastDay!==day()){await r.update({last:TS(),lastDay:day()});p.last=Date.now()}return p},
     saveProf:(uid,o)=>F.doc('users/'+uid).update(Object.assign({name:o.name,phone:o.phone},'cls' in o?{cls:o.cls}:{})),
     progress:(uid,sum)=>F.doc('users/'+uid).update({prog:sum,last:TS(),lastDay:day()}),
+    cbSet:(uid,k,g)=>F.doc('users/'+uid).update({['cb.'+k]:g}),
     act:(uid,o)=>{const inc=firebase.firestore.FieldValue.increment,u={'act.on':Date.now(),'act.pg':o.pg||'',last:TS(),lastDay:day()};if(o.min){u['act.t']=inc(o.min);u['act.d.'+o.day]=inc(o.min)}if(o.q)u['act.q']=inc(o.q);if(o.ev)u['act.ev']=o.ev;return F.doc('users/'+uid).update(u)},
     async stGet(uid){const s=await F.doc('users/'+uid+'/st/main').get();return s.exists?s.data():null},
     stPut:(uid,v)=>F.doc('users/'+uid+'/st/main').set({v,t:Date.now()}),
@@ -2040,6 +2044,7 @@ function mockApi(){/* localhost test double with the same shape as fbApi */
     async touch(u){const d=db();d.users[u.uid].last=Date.now();put(d);return Object.assign({},d.users[u.uid])},
     async saveProf(uid,o){const d=db();Object.assign(d.users[uid],o);put(d)},
     async progress(uid,s){const d=db();d.users[uid].prog=s;d.users[uid].last=Date.now();put(d)},
+    async cbSet(uid,k,g){const d=db();d.users[uid].cb=d.users[uid].cb||{};d.users[uid].cb[k]=g;put(d)},
     async act(uid,o){const d=db(),u=d.users[uid],a=u.act=u.act||{t:0,d:{},q:0};a.on=Date.now();a.pg=o.pg||'';if(o.min){a.t=(a.t||0)+o.min;a.d=a.d||{};a.d[o.day]=(a.d[o.day]||0)+o.min}if(o.q)a.q=(a.q||0)+o.q;if(o.ev)a.ev=o.ev;u.last=Date.now();put(d)},
     async stGet(uid){return (db().st||{})[uid]||null},async stPut(uid,v){const d=db();d.st=d.st||{};d.st[uid]={v,t:Date.now()};put(d)},
     async isAdmin(){return(db().users[db().me]||{}).email==='teacher@example.com'},
@@ -2297,27 +2302,36 @@ async function stCodesBox(){const el=$('#tSCodes');if(!el||!BE.api.cfgGet)return
       await BE.api.cfgSet('codes',{d:new TextDecoder().decode(raw),at:Date.now()});sessionStorage.removeItem('rk_ckey');toast('✓ Student codes saved in your Teacher page')}catch(e){el.innerHTML='<section class="card"><b>🎟 Student codes</b><p class="muted">Could not save the codes. Open the link again while signed in as teacher.</p></section>';return}}
   let C=null,U={};try{const d=await BE.api.cfgGet('codes');C=d&&d.d?JSON.parse(d.d):null}catch(e){}
   if(!C){el.innerHTML='<section class="card"><b>🎟 Student codes</b><p class="muted">Not added yet. Open the special link from Claude once (while signed in here).</p></section>';return}
-  try{(await BE.api.codes()).forEach(x=>U[x.id]=x)}catch(e){}
+  await codeAutoFree();try{(await BE.api.codes()).forEach(x=>U[x.id]=x)}catch(e){}
+  let G={},H={};try{G=await BE.api.codeGen()}catch(e){}try{const d=await BE.api.cfgGet('codehist');H=d&&d.d?JSON.parse(d.d):{}}catch(e){}
+  const cid=(c,k4)=>c+'_'+k4+(G[k4]?'~'+G[k4]:'');
   const NM={n5:'N5',n4:'N4',n3:'N3',all:'ALL (N3+N4+N5)'},fm=c=>c.slice(0,4)+'-'+c.slice(4,8)+'-'+c.slice(8);
-  const L=(C[SCT.c]||[]).map((r,i)=>({n:i+1,c:r[0],st:r[1],note:r[2],u:U[SCT.c+'_'+r[0].slice(0,4)]})),q=SCT.q.toLowerCase();
+  const L=(C[SCT.c]||[]).map((r,i)=>({n:i+1,c:r[0],st:r[1],note:r[2],u:U[cid(SCT.c,r[0].slice(0,4))],h:H[SCT.c+'_'+r[0].slice(0,4)]||[]})),q=SCT.q.toLowerCase();
   const rows=L.filter(x=>!q||(x.c+' '+x.st+' '+(x.u&&x.u.email||'')).toLowerCase().includes(q.replace(/-/g,'')));
   const free=L.filter(x=>!x.u&&x.n>2).length;
   el.innerHTML=`<section class="card"><details ${SCT.open?'open':''} id="scD"><summary><b>🎟 Student codes · ${NM[SCT.c]} (${free} not used)</b></summary>
-  <p class="muted" style="font-size:12px;margin:6px 0">Give one unused code to a student. After they sign in and type it, everything of that course opens on their account for 6 months (ALL = N3, N4 and N5 together). One code = one account, max 3 devices.</p>
+  <p class="muted" style="font-size:12px;margin:6px 0">Used = which account (ID) has it, from → until. After 6 months the code ends for that ID and becomes Not used again automatically, so you can give it to a new student (that old ID cannot use it again). Give one unused code to a student. After they sign in and type it, everything of that course opens on their account for 6 months (ALL = N3, N4 and N5 together). One code = one account, max 3 devices.</p>
   <div class="erow" style="flex-wrap:wrap;gap:6px">${Object.keys(NM).map(k=>`<button class="chip ${k===SCT.c?'on':''}" data-scc="${k}">${NM[k]}</button>`).join('')}</div>
   <button class="btn ghost" id="scX" style="margin:8px 0 0">⬇ Download Excel (who used each code)</button>
   <input id="scQ" placeholder="Search code / student / email" value="${esc(SCT.q)}" style="margin:8px 0;width:100%">
   <div style="max-height:420px;overflow:auto"><table class="ptbl" style="width:100%;font-size:13px;border-collapse:collapse"><tr><th>#</th><th>Code</th><th>Status</th><th></th></tr>
   ${rows.map(x=>{const tk=SCT.c!=='all'&&x.n===2,own=SCT.c!=='all'&&x.n===1,exp=x.u&&x.u.at&&Date.now()>x.u.at+SIXM();
-    return `<tr style="border-top:1px solid #e3e8f2${x.u||tk?';opacity:.6':''}"><td>${x.n}</td><td style="font-family:monospace;white-space:nowrap">${fm(x.c)}</td><td>${tk?'🔑 Teacher key, do not give':own?'Your own code':x.u?`${exp?'⛔ ended':'✅ used'} · ${esc(x.u.email||'')}<br><small>until ${x.u.at?fdate(x.u.at+SIXM()):'—'}</small>`:esc(x.st||x.note||'Not used')}</td><td>${tk?'':`<button class="chip" data-scp="${x.c}">📋 Copy</button>`}</td></tr>`}).join('')}</table></div></details></section>`;
+    return `<tr style="border-top:1px solid #e3e8f2${x.u||tk?';opacity:.6':''}"><td>${x.n}</td><td style="font-family:monospace;white-space:nowrap">${fm(x.c)}</td><td>${tk?'🔑 Teacher key, do not give':own?'Your own code':x.u?`<b style="color:#e5193f">${exp?'Ended':'Used'}</b> · ${esc(x.u.email||'')}<br><small>${x.u.at?fdate(x.u.at)+' → '+fdate(x.u.at+SIXM()):'—'} · ${(x.u.dev||[]).length}/3 devices</small>`:`<b style="color:#12a150">Not used</b>${x.st||x.note?' · '+esc(x.st||x.note):''}`}${x.h.length?`<br><small class="muted">Earlier: ${x.h.map(h=>esc(h[0])+' ('+fdate(h[1])+' → '+fdate(h[2])+')').join(', ')}</small>`:''}</td><td>${tk?'':`<button class="chip" data-scp="${x.c}">📋 Copy</button>`}</td></tr>`}).join('')}</table></div></details></section>`;
   $('#scD').ontoggle=e=>SCT.open=e.target.open;
   $('#scX').onclick=()=>{const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"',out=[['Course','#','Code','Status','Used by (email)','First used','Open until','Devices','Note'].map(q).join(',')];
-    for(const k of Object.keys(NM))(C[k]||[]).forEach((r,i)=>{const u=U[k+'_'+r[0].slice(0,4)],tk=k!=='all'&&i===1,own=k!=='all'&&i===0,exp=u&&u.at&&Date.now()>u.at+SIXM();
+    for(const k of Object.keys(NM))(C[k]||[]).forEach((r,i)=>{const u=U[cid(k,r[0].slice(0,4))],tk=k!=='all'&&i===1,own=k!=='all'&&i===0,exp=u&&u.at&&Date.now()>u.at+SIXM();
       out.push([NM[k],i+1,fm(r[0]),tk?'Teacher key (do not give)':own?'Your own code':u?(exp?'Ended':'Used'):'Not used',u?u.email||u.uid:'',u&&u.at?fdate(u.at):'',u&&u.at?fdate(u.at+SIXM()):'',u?(u.dev||[]).length+'/3':'',r[1]||r[2]||''].map(q).join(','))});
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+out.join('\r\n')],{type:'text/csv'}));a.download='bp-student-codes-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove()};
   $$('[data-scc]').forEach(b=>b.onclick=()=>{SCT.c=b.dataset.scc;SCT.open=true;stCodesBox()});
   $('#scQ').onchange=e=>{SCT.q=e.target.value.trim();SCT.open=true;stCodesBox()};
   $$('[data-scp]').forEach(b=>b.onclick=()=>{const t=fm(b.dataset.scp);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Copied: '+t)).catch(()=>prompt('Copy',t))})}
+
+async function codeAutoFree(){if(!BE.admin||!BE.api||!BE.api.codes||!BE.api.cfgSet)return;if(LS.get('cafT',0)>Date.now()-3*3600e3)return;LS.set('cafT',Date.now());
+  try{const C=await BE.api.codes(),ex=C.filter(c=>c.at&&Date.now()>c.at+SIXM());if(!ex.length)return;
+    let H={};try{const d=await BE.api.cfgGet('codehist');H=d&&d.d?JSON.parse(d.d):{}}catch(e){}
+    const g=await BE.api.codeGen().catch(()=>({}));
+    for(const c of ex){const base=c.id.split('~')[0],k4=base.split('_')[1];(H[base]=H[base]||[]).push([c.email||c.uid||'',c.at,c.at+SIXM()]);g[k4]=Math.max(g[k4]||0,+(c.id.split('~')[1]||0))+1;try{await BE.api.codeDel(c.id)}catch(e){}}
+    await BE.api.setCodeGen(g);await BE.api.cfgSet('codehist',{d:JSON.stringify(H),at:Date.now()})}catch(e){}}
 async function codesBox(){const el=$('#tCodes');if(!el||!BE.api.codes)return;let C;try{C=await BE.api.codes()}catch(e){el.innerHTML='<section class="card"><b>🔑 Used codes</b><p class="muted">Not available yet. Paste the new Firebase rules (to-do list).</p></section>';return}
   C.sort((a,b)=>(b.at||0)-(a.at||0));
   el.innerHTML=`<section class="card"><details><summary><b>🔑 Used codes (${C.length})</b> · one code = one account, max 3 devices, 6 months from first use</summary>
