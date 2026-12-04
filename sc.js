@@ -21,7 +21,9 @@ async function unwrap(id,code){code=(code||'').toUpperCase().replace(/[^0-9A-Z]/
     return await crypto.subtle.importKey('raw',await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(w[1])},k,b64d(w[2])),'AES-GCM',false,['decrypt'])}catch(e){return null}}
 async function getKey(I){const id=I.id;if(KY[id]||!I.units.some(u=>u.enc))return KY[id];const S=P(),B=S&&S.be&&S.be();
   if(B&&B.user&&B.api&&S.canKey&&S.canKey(id)){try{const c=await B.api.key(id);if(c){const k=await unwrap(id,c);if(k)return KY[id]=k}}catch(e){}}
-  const c=ST(id,'code','');if(c){const k=await unwrap(id,c);if(k)return KY[id]=k;SS(id,'code','')}return null}
+  const c=ST(id,'code','');if(c){const k=await unwrap(id,c);if(k)return KY[id]=k;SS(id,'code','')}
+  for(const lk of ['rk_code','rk_code_n4','rk_code_n5']){let x='';try{x=JSON.parse(localStorage.getItem(lk)||'""')}catch(e){}if(x){const k=await unwrap(id,x);if(k){SS(id,'code',x);return KY[id]=k}}}/* one ALL-courses code (entered on N3/N4/N5) also opens this course */
+  return null}
 async function dec(id,url){const b=new Uint8Array(await fetch(url).then(r=>r.arrayBuffer()));return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},KY[id],b.slice(12))}
 async function idx(id){if(!IX[id])IX[id]=await fetch('sc/'+id+'/index.json',{cache:'no-cache'}).then(r=>r.json());return IX[id]}
 async function unit(id,n){const k=id+n;if(!UX[k]){const f='sc/'+id+'/u'+String(n).padStart(2,'0'),u=(IX[id]&&IX[id].units||[]).find(x=>x.n===n);
@@ -74,11 +76,11 @@ let CSS=false;function css(){if(CSS)return;CSS=true;const s=document.createEleme
 .scx .muted{color:var(--muted)}
 .scx .mcx{display:grid;grid-template-columns:1fr;gap:8px}.scx .mcx .opt{justify-content:flex-start;text-align:left;gap:10px;font:500 15.5px/1.9 var(--f-jp);padding:8px 12px}.scx .mcx .opt rt{font-size:9px}.scx .mcx .opt b.on{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--line);display:inline-flex;align-items:center;justify-content:center;font:800 13px var(--f-body)}
 .scx .scdoc{border:1.5px solid #c99a2e;background:rgba(227,162,0,.08);border-radius:10px;padding:8px 12px;margin-bottom:8px;font-size:15.5px;white-space:pre-line}`;document.head.appendChild(s)}
-const tabs=(id,on)=>`<nav class="tabsx" aria-label="Course sections">${TABS.map(([v,k,l])=>`<a href="#sc/${id}/${v}" class="${v===on?'on':''}"><i>${k}</i>${l}</a>`).join('')}</nav>`;
+const tabs=(id,on)=>`<nav class="tabsx" aria-label="Course sections">${TABS.filter(([v])=>!((IX[id]||{}).noTerms&&(v==='cards'||v==='dict'))).map(([v,k,l])=>`<a href="#sc/${id}/${v}" class="${v===on?'on':''}"><i>${k}</i>${l}</a>`).join('')}</nav>`;
 const lockCard=(I)=>{I=I||QS.I||{};return `<section class="card" style="padding:22px;text-align:center"><div style="font-size:34px">🔒</div><h2 style="margin:6px 0">Unit 1 is free</h2><p class="muted">The other units open with the subscription${I.price?` · <b>¥${Number(I.price).toLocaleString('en')}</b> / 6 months`:''}.</p><a class="btn grad" href="#pay" data-subgo="1" data-subc="${esc(I.id||'')}">Subscription</a>${I.units&&I.units.some(u=>u.enc)?`<form class="sccode" data-id="${esc(I.id)}" style="display:flex;gap:8px;max-width:420px;margin:14px auto 0"><input placeholder="Code XXXX-XXXXXXXX" autocomplete="off" aria-label="Unlock code" style="flex:1;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:inherit"><button class="btn">Unlock</button></form><p class="muted scerr" style="min-height:1em"></p>`:''}</section>`};
 document.addEventListener('submit',async e=>{const f=e.target.closest&&e.target.closest('form.sccode');if(!f)return;e.preventDefault();const id=f.dataset.id,code=f.querySelector('input').value,er=f.parentNode.querySelector('.scerr'),b=f.querySelector('button');b.disabled=true;
   const k=await unwrap(id,code);if(!k){er.textContent='This code is not correct.';b.disabled=false;return}
-  const S=P();let r=true;if(S&&S.bind){try{r=await S.bind(id,code.toUpperCase().replace(/[^0-9A-Z]/g,''))}catch(x){r=true}}
+  const S=P();let r=true;if(S&&S.bind){try{{const cc=code.toUpperCase().replace(/[^0-9A-Z]/g,'');let all=false;try{const K=await fetch('sc/'+id+'/keys.json').then(r=>r.json());all=!!(K.a&&K.a.includes(cc.slice(0,4)))}catch(e){}r=await S.bind(id,cc,all)}}catch(x){r=true}}
   if(r!==true){er.textContent=r==='signin'?'Please sign in first (Account), then enter the code again.':r==='other'?'This code is already used by another account.':r==='dev3'?'This code is already used on 3 devices.':r==='expired'?'This code has expired (6 months).':'Your account is locked. Please contact the teacher.';b.disabled=false;return}
   KY[id]=k;SS(id,'code',code);render(location.hash.slice(1))});
 function page(id,on,inner){css();const I=IX[id]||{};shell('sc',`<div class="scx" style="--scmark:'${String(I.mark==null?'運':I.mark).replace(/[^\p{L}\p{N} ]/gu,'')}'">${tabs(id,on)}${inner}</div>`);window.scrollTo(0,0)}
@@ -104,7 +106,7 @@ async function unitView(I,n){const u=I.units.find(x=>x.n===n);if(!u||!u.ready)re
   <div class="acts"><a class="btn grad" href="#sc/${I.id}/practice/${n}">Practice · 10 at a time</a><a class="btn" href="#sc/${I.id}/test/${n}">Unit test · ${U.q.length} questions</a><a class="btn" href="#sc/${I.id}/books/${n}">Book pages</a></div>
   <section class="card goal"><b>${I.qlang==='ne'?'यो पाठमा सिक्ने कुरा':'What you learn · यो पाठमा सिक्ने कुरा'}</b><ul>${U.goal.map(g=>`<li>${esc(g)}</li>`).join('')}</ul></section>
   <section class="card note">${U.notes.map(([ja,jr,ne,bl])=>`<h2>${jr||esc(ne)}${jr?`<small>${esc(ne)}</small>`:''}</h2>${blocks(bl)}`).join('')}
-  <h2>${I.qlang==='ne'?'Key words':'重要語句'}<small>${I.qlang==='ne'?'':'Key words · महत्त्वपूर्ण शब्द'}</small></h2><div class="tblw"><table>${termHead(U.terms)}${U.terms.map((t,i)=>`<tr><td>${i+1}</td>${t.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div></section>
+  ${I.noTerms?'':`<h2>${I.qlang==='ne'?'Key words':'重要語句'}<small>${I.qlang==='ne'?'':'Key words · महत्त्वपूर्ण शब्द'}</small></h2><div class="tblw"><table>${termHead(U.terms)}${U.terms.map((t,i)=>`<tr><td>${i+1}</td>${t.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>`}</section>
   <div class="acts"><a class="btn grad" href="#sc/${I.id}/practice/${n}">Start practice</a><a class="btn" href="#sc/${I.id}/cards/${n}">Flashcards</a></div>`)}
 /* ---- quiz (practice 10/page, unit test all, mock timed, mistakes) ---- */
 const termHead=T=>T.length&&T[0].length===2?'<tr><th>#</th><th>नेपाली</th><th>English</th></tr>':'<tr><th>#</th><th>言葉</th><th>読み方</th><th>नेपाली</th><th>English</th></tr>';

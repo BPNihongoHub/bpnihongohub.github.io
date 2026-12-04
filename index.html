@@ -2608,7 +2608,7 @@ function renderAdmin(){
     catch(err){$('#aerr').textContent=(err&&err.code==='capability_disabled')?'लिंक public भएकाले यहाँबाट सेभ हुँदैन। Claude लाई code को पहिलो ४ अक्षर भन्नुहोस्।':'सेभ भएन ('+(err&&err.code||'error')+')।'}};
 }
 window.PSH={shell:(a,b)=>shell(a,b),be:()=>BE,toast:m=>toast(m),
-  canKey:c=>!!(BE.user&&!LOCKED&&(BE.admin||isTrialP(BE.prof)||isPaidP(BE.prof,c))),bind:(c,code)=>codeBind(c,code,false),
+  canKey:c=>!!(BE.user&&!LOCKED&&(BE.admin||isTrialP(BE.prof)||isPaidP(BE.prof,c))),bind:(c,code,all)=>codeBind(c,code,!!all),
   /* lock rule (Binod): only the first unit is free; the rest needs the subscription (paid, code, 3-day trial or teacher) */
   open:lv=>{const p=BE.prof;if(BE.admin)return true;if(LOCKED)return false;if(p&&isTrialP(p))return true;
     if(['n3','n4','n5'].includes(lv))return !!(MKC[lv]||(p&&isPaidP(p,lv))||LS.get(codeKey(lv),''));
