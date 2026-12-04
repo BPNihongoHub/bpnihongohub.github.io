@@ -11,6 +11,9 @@ const {chromium}=require('playwright');
       const n=await pg.evaluate(()=>document.querySelector('main')?document.querySelector('main').innerText.length:0);
       if(n<20)errs.push(ex+' '+h+': page is empty')}
   }
+  for(const h of ['#sc/drive','#sc/drive/units','#sc/drive/unit/1','#sc/drive/practice','#sc/drive/practice/1','#sc/drive/test/1','#sc/drive/mock','#sc/drive/mock/kari','#sc/drive/cards','#sc/drive/mistakes','#sc/drive/dict','#sc/drive/books','#sc/drive/books/1']){await go(h);
+    const n=await pg.evaluate(()=>document.querySelector('.scx')?document.querySelector('.scx').innerText.length:0);
+    if(n<40)errs.push('driving '+h+': page is empty')}
   await pg.evaluate(()=>localStorage.setItem('rk_exam','"n3"'));await go('#home');
   await pg.evaluate(()=>document.querySelector('#splash')&&document.querySelector('#splash').remove());
   await pg.click('[data-go="kanji"]');await pg.waitForTimeout(1200);
