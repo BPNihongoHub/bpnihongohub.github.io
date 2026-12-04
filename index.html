@@ -2445,9 +2445,11 @@ async function renderVault(){
   const head=ph('蔵','My files · 自分のファイル','Only you can open these (teacher login). Students cannot see or download them.');
   if(!VK){shell('vault',`${head}<div class="card empty">${bt('loading')}</div>`);
     let ok=false;try{const d=await BE.api.cfgGet('vault');if(d&&d.k)ok=await vKeyLoad(b64d(d.k))}catch(e){}
-    if(!ok){shell('vault',`${head}<section class="card"><h2>🔑 One-time setup</h2><p class="muted">Paste the vault key from the file <b>private/vault-key.txt</b> (in your Claude project files). It is saved to your teacher account, so you only do this once.</p><input id="vkin" class="inp" placeholder="vault key" autocomplete="off" style="width:100%;margin:8px 0"><button class="btn" id="vkgo">Save key</button><p id="vkmsg" class="muted"></p></section>`);
-      $('#vkgo').onclick=async()=>{const v=$('#vkin').value.trim();$('#vkmsg').textContent='Checking…';let good=false;try{good=await vKeyLoad(b64d(v))}catch(e){}
-        if(!good){$('#vkmsg').textContent='❌ Wrong key (or files not uploaded yet).';return}
+    if(!ok){shell('vault',`${head}<section class="card"><h2>🔑 One-time setup</h2><p class="muted">Paste the vault key from the file <b>private/vault-key.txt</b> (in your Claude project files). It is saved to your teacher account, so you only do this once.</p><textarea id="vkin" class="inp" placeholder="Paste key here (44 letters, ends with =)" autocomplete="off" autocapitalize="off" spellcheck="false" rows="2" style="width:100%;margin:8px 0;font-family:monospace"></textarea><button class="btn" id="vkgo">Save key</button><p id="vkmsg" class="muted"></p></section>`);
+      $('#vkgo').onclick=async()=>{const raw=$('#vkin').value.replace(/\s+/g,'').replace(/-/g,'+').replace(/_/g,'/'),m=raw.match(/[A-Za-z0-9+/]{43}=/g),v=m?m[m.length-1]:'';$('#vkmsg').textContent='Checking…';
+        if(!v){$('#vkmsg').textContent='❌ This is not the key. Copy the LAST line of vault-key.txt (44 letters, ends with =).';return}
+        let good=false;try{good=await vKeyLoad(b64d(v))}catch(e){}
+        if(!good){$('#vkmsg').textContent='❌ Key does not match. Check you copied the whole last line (ends with =).';return}
         try{await BE.api.cfgSet('vault',{k:v,at:Date.now()})}catch(e){}renderVault()};return}}
   const VO=['Kanji','Meaning · Vocabulary','Grammar','Questions · Tests · Homework','Teaching plan · Day files','Uploaded by you','Covers & photos','Logo · Social · Ads','Other'],vo=c=>(VO.indexOf(c)+1||99);const C=[...new Set(VIDX.map(x=>x[0]))].sort((a,b)=>vo(a)-vo(b)),Lv=['N5','N4','N3','N2','N1','General','—'].filter(l=>VIDX.some(x=>x[1]===l));
   const q=VS.q.toLowerCase(),L=VIDX.filter(x=>(!VS.c||x[0]===VS.c)&&(!VS.l||x[1]===VS.l)&&(!q||(x[2]+' '+x[3]).toLowerCase().includes(q)));
