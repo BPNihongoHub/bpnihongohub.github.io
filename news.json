@@ -1,7 +1,97 @@
 {
- "updated": "2026-12-03 21:00",
+ "updated": "2026-12-04 09:00",
  "note": "Short summaries in our own easy Japanese, based on NHK headlines. Each item disappears 7 days after its date. Full story: NHK link.",
  "items": [
+  {
+   "d": "2026-12-04",
+   "cat": "foreigners",
+   "lv": "important",
+   "ja": "職場でのトラブルについて、外国人労働者から全国で300件以上の相談がありました。困ったときは相談窓口に連絡しましょう。",
+   "ne": "कार्यस्थलका समस्याबारे विदेशी कामदारबाट देशभर ३०० भन्दा बढी उजुरी आए। समस्या परे परामर्श केन्द्रमा सम्पर्क गर्नुहोस्।",
+   "en": "Foreign workers filed over 300 complaints nationwide about workplace trouble. Contact a consultation desk if you need help.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261203de85512",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-04",
+   "cat": "weather",
+   "lv": "safety",
+   "ja": "北海道では雪が多く積もりました。4日はふぶきにも気をつけてください。",
+   "ne": "होक्काइडोमा धेरै हिउँ थुप्रियो। ४ गते हिउँ आँधी (ふぶき) बाट पनि सावधान रहनुहोस्।",
+   "en": "Snow has piled up across Hokkaido; watch for blizzards on the 4th.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261204de86045",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-04",
+   "cat": "accident",
+   "lv": "safety",
+   "ja": "千葉県市川市で家が火事になり、遺体が見つかりました。8歳の男の子と連絡がとれていません。",
+   "ne": "चिबाको इचिकावामा घरमा आगलागी भई शव भेटियो। ८ वर्षका एक बालकसँग सम्पर्क हुन सकेको छैन।",
+   "en": "Ichikawa, Chiba: a body was found after a house fire; an 8-year-old boy cannot be reached.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261204de86049",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-04",
+   "cat": "transport",
+   "lv": "important",
+   "ja": "広島自動車道の広島北ICから広島西風新都ICまでが通行止めになりました。",
+   "ne": "हिरोसिमा एक्सप्रेसवेको हिरोसिमा-किता IC देखि हिरोसिमा-निसिफुसिन्तो IC सम्म बाटो बन्द भयो।",
+   "en": "Hiroshima Expressway closed between Hiroshima-Kita IC and Hiroshima-Nishi-Fushinto IC.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261204de86050",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-04",
+   "cat": "society",
+   "lv": "info",
+   "ja": "兵庫県尼崎市が、外国で結婚した同性のカップルの結婚を認める判断をしました。国内で初めてとみられます。",
+   "ne": "ह्योगोको आमागासाकी सहरले विदेशमा विवाह गरेका समलिङ्गी जोडीको विवाह मान्यता दिने निर्णय गर्‍यो, जुन जापानमा पहिलो हुन सक्छ।",
+   "en": "Amagasaki City recognized a same-sex couple married abroad — possibly a first in Japan.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261203de85999",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-04",
+   "cat": "health",
+   "lv": "info",
+   "ja": "遺伝で乳がんになりやすい女性が、受精卵を調べる検査（着床前診断）を申し込み、学会が審査します。",
+   "ne": "वंशाणुगत स्तन क्यान्सरको जोखिम भएकी महिलाले भ्रूण जाँच (着床前診断) को निवेदन दिइन्, विशेषज्ञ संघले जाँच गर्नेछ।",
+   "en": "A woman with hereditary breast-cancer risk applied for pre-implantation genetic testing; a medical society will review it.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261203de86000",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-04",
+   "cat": "politics",
+   "lv": "info",
+   "ja": "立憲民主党ともう一つの党の代表たちが会い、これからの協力について話し合いました。",
+   "ne": "CDP र अर्को दलका नेताहरूले भेटेर अबको सहकार्यबारे छलफल गरे।",
+   "en": "Leaders of the CDP and another opposition party met to discuss future cooperation.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261204de86012",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-04",
+   "cat": "economy",
+   "lv": "info",
+   "ja": "エヌビディアのCEOは、半導体がほかの国を通って輸出されている可能性を認めました。",
+   "ne": "एनभिडियाका CEO ले सेमिकन्डक्टर अर्को देश हुँदै निर्यात भइरहेको हुन सक्ने स्वीकार गरे।",
+   "en": "Nvidia's CEO acknowledged chips may be re-exported via other countries.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261204de86031",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-04",
+   "cat": "world",
+   "lv": "info",
+   "ja": "韓国の高官は、中国と北朝鮮の首脳会談について、日本と話し合って対応するべきだと言いました。",
+   "ne": "दक्षिण कोरियाका उच्च अधिकारीले चीन-उत्तर कोरिया शिखर वार्ताबारे जापानसँग छलफल गरेर कदम चाल्नुपर्ने बताए।",
+   "en": "A senior South Korean official said Seoul should consult Japan on the China–North Korea summit.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261204de86025",
+   "src": "NHK"
+  },
   {
    "d": "2026-12-03",
    "cat": "weather",
@@ -620,66 +710,6 @@
    "ne": "सरकारले डाटा सेन्टर बनाउँदा पालना गर्ने निर्देशिका बनाउने भयो।",
    "en": "The government will draw up guidelines for building data centers.",
    "u": "https://news.web.nhk/newsweb/na/nd-20261128de82863",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-11-27",
-   "cat": "weather",
-   "lv": "safety",
-   "ja": "沖縄本島の北部で線状降水帯が発生し、とても強い雨が続いています。名護市などにレベル4の危険警報が出ています。がけの近くには行かないで、避難の情報を確認してください。",
-   "ne": "ओकिनावा मुख्य टापुको उत्तरी भागमा लगातार भारी वर्षा (線状降水帯) भइरहेको छ। नागो सहर लगायत ठाउँमा लेभल ४ खतराको चेतावनी छ। पहिरो जाने ठाउँ नजिक नजानुहोस् र सुरक्षित ठाउँमा जाने सूचना हेर्नुहोस्।",
-   "en": "Northern Okinawa Island: a \"linear rain band\" is bringing very heavy rain. Level 4 danger warnings for Nago and nearby. Stay away from slopes and check evacuation info.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261127de82190",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-11-27",
-   "cat": "weather",
-   "lv": "safety",
-   "ja": "沖縄の国頭村と大宜味村の一部に避難指示が出ました。安全な場所に逃げてください。",
-   "ne": "ओकिनावाको कुनिगामी र ओगिमी गाउँका केही भागमा सुरक्षित ठाउँ जान आदेश (避難指示) जारी भयो। सुरक्षित ठाउँमा जानुहोस्।",
-   "en": "Evacuation orders issued for parts of Kunigami and Ogimi villages, Okinawa. Move to a safe place.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261127de82185",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-11-27",
-   "cat": "weather",
-   "lv": "important",
-   "ja": "岐阜県で大雪から1週間たちましたが、郡上市などで約1500の家はまだ電気が止まっています。",
-   "ne": "गिफुमा भारी हिउँ परेको एक हप्ता भइसक्यो, तर गुजो सहर लगायत करिब १५०० घरमा अझै बत्ती छैन।",
-   "en": "One week after heavy snow in Gifu, about 1,500 homes in Gujo and nearby still have no power.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261127de82200",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-11-27",
-   "cat": "accident",
-   "lv": "safety",
-   "ja": "大阪府堺市の道で女性が亡くなっているのが見つかりました。車でひいて逃げた可能性があります。",
-   "ne": "ओसाकाको साकाई सहरको सडकमा एक महिलाको मृत्यु भएको भेटियो। गाडीले ठक्कर दिएर भागेको हुन सक्छ।",
-   "en": "Sakai, Osaka: a woman was found dead on a road, possibly a hit-and-run.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261127de82196",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-11-27",
-   "cat": "society",
-   "lv": "info",
-   "ja": "福岡の駐輪場で男性が刺されて亡くなった事件で、男は服を買ってから逃げた可能性があると調べられています。",
-   "ne": "फुकुओकाको साइकल पार्किङमा एक पुरुषलाई छुरा प्रहार गरी मारिएको घटनामा, आरोपीले लुगा किनेर भागेको हुन सक्ने भनी अनुसन्धान भइरहेको छ।",
-   "en": "Fukuoka bicycle-parking stabbing: police think the suspect bought a cardigan and then fled.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261127de82142",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-11-27",
-   "cat": "world",
-   "lv": "info",
-   "ja": "アジアで2000人以上が亡くなった記録的な大雨から1年です。生活を元にもどすことが課題です。",
-   "ne": "एसियामा २००० भन्दा बढीको ज्यान लिने रेकर्ड भारी वर्षा भएको एक वर्ष भयो। जीवन पहिलेजस्तै बनाउनु चुनौती छ।",
-   "en": "One year since record rains in Asia killed over 2,000 people; rebuilding lives remains a challenge.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261127de82141",
    "src": "NHK"
   }
  ]
