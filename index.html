@@ -2451,7 +2451,7 @@ async function renderVault(){
         let good=false;try{good=await vKeyLoad(b64d(v))}catch(e){}
         if(!good){$('#vkmsg').textContent='❌ Key does not match. Check you copied the whole last line (ends with =).';return}
         try{await BE.api.cfgSet('vault',{k:v,at:Date.now()})}catch(e){}renderVault()};return}}
-  const VO=['Uploaded · Books (PDF)','Uploaded · Word','Uploaded · Text','Uploaded · Photos','Kanji','Meaning · Vocabulary','Grammar','Questions · Tests · Homework','Teaching plan · Day files','Uploaded by you','Covers & photos','Logo · Social · Ads','Other'],vo=c=>(VO.indexOf(c)+1||99);const SX=VIDX.filter(x=>(x[10]||(/^Upload/.test(x[0])?'u':'m'))===VS.s);const C=[...new Set(SX.map(x=>x[0]))].sort((a,b)=>vo(a)-vo(b)),Lv=['N5','N4','N3','N2','N1','General','—'].filter(l=>SX.some(x=>x[1]===l));
+  const VO=['Nursing 介護','Driving 運転','Uploaded · Books (PDF)','Uploaded · Word','Uploaded · Text','Uploaded · Photos','Kanji','Meaning · Vocabulary','Grammar','Questions · Tests · Homework','Teaching plan · Day files','Uploaded by you','Covers & photos','Logo · Social · Ads','Other'],vo=c=>(VO.indexOf(c)+1||99);const SX=VIDX.filter(x=>(x[10]||(/^Upload/.test(x[0])?'u':'m'))===VS.s);const C=[...new Set(SX.map(x=>x[0]))].sort((a,b)=>vo(a)-vo(b)),Lv=['N5','N4','N3','N2','N1','General','—'].filter(l=>SX.some(x=>x[1]===l));
   const q=VS.q.toLowerCase(),L=SX.filter(x=>(!VS.c||x[0]===VS.c)&&(!VS.l||x[1]===VS.l)&&(!q||(x[2]+' '+x[3]).toLowerCase().includes(q)));
   const grp={};L.forEach(x=>(grp[x[0]]=grp[x[0]]||[]).push(x));
   const tot=VIDX.reduce((a,x)=>a+x[4],0);
