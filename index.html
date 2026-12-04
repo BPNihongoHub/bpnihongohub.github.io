@@ -1221,7 +1221,7 @@ async function unlock0(code,silent,nosave){const cx=DX,K=KEYS;
     mk=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt'])}
   catch(e){if(silent)LS.set(codeKey(cx),'');return false}
   UERR='';const allc=isAllCode(K,code);if(!nosave){const r=await codeBind(cx,code,allc);if(r!==true){UERR=r;if(r!=='signin'&&silent)LS.set(codeKey(cx),'');return false}}/* a typed code belongs to the first account that uses it, max 3 devices */
-  MKC[cx]=mk;if(DX===cx)window.MK=mk;if(allc&&!nosave)['n3','n4','n5'].forEach(c=>{if(!LS.get(codeKey(c),''))LS.set(codeKey(c),code)});if(allc&&!nosave)['care','drive'].forEach(id=>{try{if(!localStorage.getItem('rk_sc_'+id+'_code'))localStorage.setItem('rk_sc_'+id+'_code',JSON.stringify(code))}catch(e){}});/* ALL code also opens Nursing + Driving */
+  MKC[cx]=mk;if(DX===cx)window.MK=mk;if(allc&&!nosave)['n3','n4','n5'].forEach(c=>LS.set(codeKey(c),code));if(allc&&!nosave)['care','drive'].forEach(id=>{try{localStorage.setItem('rk_sc_'+id+'_code',JSON.stringify(code));localStorage.setItem('rk_sc3_'+id+'_code',JSON.stringify(code))}catch(e){}});/* ALL code also opens Nursing + Driving */
   try{const L=await fetch(cx==='n3'?'locked.json':'locked-'+cx+'.json').then(r=>r.json());
     const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(L.iv)},mk,b64d(L.ct));
     const B=JSON.parse(new TextDecoder().decode(raw));
@@ -2029,7 +2029,7 @@ async function beInit(){
     BE.ready=true;if(u)setTimeout(()=>{ACTP.h=(location.hash||'#home').slice(1)||'home';ACTP.t=Date.now();actSend(true)},1500);if(u&&!BE.admin&&SS.get('after')==='pay'){SS.set('after','');if(location.hash!=='#pay'){location.hash='#pay';return}}render()});
 }
 async function beBlk(){/* teacher: publish the ids of the account keys so they cannot be typed in or saved on a phone */
-  if(!BE.api.setBlk)return;try{const ids=[];for(const cx of ['n3','n5','n4','n2','n1']){try{const c=await BE.api.key(cx);if(c)ids.push(c.toUpperCase().replace(/[^0-9A-Z]/g,'').slice(0,4))}catch(e){}}
+  if(!BE.api.setBlk)return;try{const ids=[];for(const cx of ['n3','n5','n4','n2','n1']){try{const c=(await BE.api.hasKey(cx))&&await BE.api.key(cx);if(c)ids.push(c.toUpperCase().replace(/[^0-9A-Z]/g,'').slice(0,4))}catch(e){}}
     const old=(await BE.api.blk())||[];const all=[...new Set(old.concat(ids))];if(all.length!==old.length)await BE.api.setBlk(all)}catch(e){}}
 async function beKey(){/* paid account: fetch the course unlock code (readable only by paid users) and open locked sets */
   const cx=DX;if(MKC[cx]||LOCKED)return;try{const c=await BE.api.key(cx);if(c&&DX===cx)await unlock(c,true,true)}catch(e){}}/* not saved locally: access ends when the 6 months end */
@@ -2088,7 +2088,7 @@ function fbApi(){
     stPut:(uid,v)=>F.doc('users/'+uid+'/st/main').set({v,t:Date.now()}),
     async isAdmin(){try{await F.doc('config/admin').get();return true}catch(e){BE.aerr=(e&&(e.code||e.message))||String(e);try{const r=await A.currentUser.getIdTokenResult();BE.aerr+=' · '+r.signInProvider+' · v='+r.claims.email_verified}catch(x){}return false}},/* rules let only the teacher read config/* */
     async hasKey(cx){const s=await F.doc('secret/'+(cx||'n3')).get();return s.exists},setKey:(cx,c)=>F.doc('secret/'+(cx||'n3')).set({code:c}),
-    async key(cx){const s=await F.doc('secret/'+(cx||'n3')).get();return s.exists?s.data().code:null},
+    async key(cx){const s=await F.doc('secret/'+(cx||'n3')).get();if(s.exists)return s.data().code;if(BE.admin&&cx!=='all'){try{const a=await F.doc('secret/all').get();if(a.exists)return a.data().code}catch(e){}}return null},/* teacher: ALL code opens every course */
     pay:(uid,o)=>F.collection('pay').add(Object.assign({uid,status:'pending',created:TS()},o)),
     async myPay(uid){const q=await F.collection('pay').where('uid','==',uid).get();return q.docs.map(norm).sort((a,b)=>b.created-a.created)},
     review:(uid,o)=>F.doc('reviews/'+uid).set(Object.assign({uid,show:false,created:TS()},o)),
@@ -2486,6 +2486,7 @@ async function renderTeacher(){
     .sort((a,b)=>TD.sort==='name'?String(a.name).localeCompare(b.name):TD.sort==='done'?((b.prog||{}).done||0)-((a.prog||{}).done||0):TD.sort==='joined'?(b.created||0)-(a.created||0):(b.last||0)-(a.last||0));
   const pr=u=>{const g=u.prog||{};return{d:g.done||0,a:g.done?Math.round((g.ok||0)*100/g.done):0,h:Object.values(g.hw||{}).filter(v=>v>=35).length}};
   let hk=true;try{hk=await BE.api.hasKey(tc)}catch(e){}
+  let hka=true;try{hka=await BE.api.hasKey('all')}catch(e){}
   TLK=[];try{TLK=BE.api.locks?await BE.api.locks():[]}catch(e){}
   let HW=null;try{HW=await BE.api.allHw()}catch(e){HW=null}
   let RP=null;try{RP=await BE.api.allRep()}catch(e){RP=null}
@@ -2498,6 +2499,7 @@ async function renderTeacher(){
     return `<section class="card money"><div class="mtop"><div><small>💰 Total received · 合計</small><b>${yen(sum(ok))}</b><span>${ok.length} approved payment(s)</span></div><div><small>📅 This month (${mo})</small><b>${yen(sum(tm))}</b><span>${tm.length} payment(s)</span></div><div><small>⏳ Waiting to check</small><b>${PY.length}</b><span>🎁 On free trial: ${tr}</span></div></div>
     <div class="mgrid">${['n5','n4','n3','n2','n1','care','drive'].map(c=>{const a=ok.filter(p=>(p.course||'n3')===c);return `<div class="mc"><b>${PAYC(c)}</b><i>${yen(sum(a))}</i><span>${a.length} student(s)</span></div>`}).join('')}</div></section>`})()}
   ${hk?'':`<section class="card accbox"><b>🔑 ${at('keyT')} · ${PAYC(tc)}</b><p class="muted" style="margin:0">${at('keyS')}</p><form id="kF" class="erow"><input id="kC" placeholder="XXXX-XXXXXXXX" autocomplete="off" style="flex:2"><button class="btn grad">${at('save')}</button></form></section>`}
+  ${hka?'':`<section class="card accbox"><b>🔑 ALL code · every course</b><p class="muted" style="margin:0">Save one ALL code here (row 2 of all-courses-codes.xlsx). Then your teacher account opens every course: JLPT N5–N1, Nursing and Driving.</p><form id="kFA" class="erow"><input id="kCA" placeholder="XXXX-XXXX-XXXX" autocomplete="off" style="flex:2"><button class="btn grad">${at('save')}</button></form></section>`}
   ${todoBox(TDN)}<div id="tSCodes"></div><div id="tCodes"></div>
   ${(()=>{const d0=new Date();d0.setHours(0,0,0,0);const T0=d0.getTime(),W0=T0-6*864e5,ms=v=>tms(v)||+v||0;
     const nT=U.filter(u=>ms(u.created)>=T0).length,nW=U.filter(u=>ms(u.created)>=W0).length,aT=U.filter(u=>ms(u.last)>=T0).length,tr=U.filter(u=>!isPaidP(u,tc)&&isTrialP(u)).length;
@@ -2545,6 +2547,7 @@ async function renderTeacher(){
   $$('[data-rpf]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{await BE.api.repMark(b.dataset.rpf,{status:'fixed'});toast('✓')}catch(e){toast(at('err'))}renderTeacher()});
   $$('[data-hw]').forEach(b=>b.onclick=async()=>{const c=($(`[data-hwc="${b.dataset.hw}"]`)||{}).value||'';b.disabled=true;try{await BE.api.hwMark(b.dataset.hw,{status:'checked',comment:c});toast('✓')}catch(e){toast(at('err'))}renderTeacher()});
   $('#tq').oninput=e=>{TD.q=e.target.value;clearTimeout(TD.t);TD.t=setTimeout(()=>{renderTeacher().then(()=>{const i=$('#tq');i.focus();i.setSelectionRange(i.value.length,i.value.length)})},350)};
+  const kfa=$('#kFA');if(kfa)kfa.onsubmit=async e=>{e.preventDefault();const c=$('#kCA').value.toUpperCase().replace(/[^0-9A-Z]/g,'');if(c.length!==12){toast(at('err'));return}try{await BE.api.setKey('all',c);toast('✓');renderTeacher()}catch(x){toast(at('err'))}};
   const kf=$('#kF');if(kf)kf.onsubmit=async e=>{e.preventDefault();const c=$('#kC').value.toUpperCase().replace(/[^0-9A-Z]/g,'');if(c.length!==12){toast(at('err'));return}try{await BE.api.setKey(tc,c);toast('✓');renderTeacher()}catch(x){toast(at('err'))}};
   $('#tsort').onchange=e=>{TD.sort=e.target.value;renderTeacher()};
   $$('[data-tc]').forEach(b=>b.onclick=()=>{TD.c=b.dataset.tc;renderTeacher()});

@@ -10,7 +10,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const P=()=>window.PSH;const shell=(a,b)=>P().shell(a,b);
 const ST=(k,d)=>{try{const v=localStorage.getItem('rk_sc3_'+ID+'_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}};
 const SS=(k,v)=>{try{localStorage.setItem('rk_sc3_'+ID+'_'+k,JSON.stringify(v))}catch(e){}};
-const OLD=()=>{try{const v=localStorage.getItem('rk_sc2_'+ID+'_code')||localStorage.getItem('rk_sc_'+ID+'_code');return v?JSON.parse(v):''}catch(e){return ''}};
+const OLD=()=>['rk_sc_','rk_sc2_'].map(x=>{try{const v=localStorage.getItem(x+ID+'_code');return v?JSON.parse(v):''}catch(e){return ''}}).filter(Boolean);
 let I=null,KEY=null,QP=null;const PX={};
 const b64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const pad=n=>String(n).padStart(2,'0');
@@ -19,7 +19,7 @@ async function unwrap(code){code=(code||'').toUpperCase().replace(/[^0-9A-Z]/g,'
     return await crypto.subtle.importKey('raw',await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(w[1])},k,b64d(w[2])),'AES-GCM',false,['decrypt'])}catch(e){return null}}
 async function getKey(){if(KEY)return KEY;const S=P(),B=S&&S.be&&S.be();
   if(B&&B.user&&B.api&&S.canKey&&S.canKey(ID)){try{const c=await B.api.key(ID);if(c){const k=await unwrap(c);if(k)return KEY=k}}catch(e){}}
-  const c=ST('code','')||OLD();if(c){const k=await unwrap(c);if(k){SS('code',c);return KEY=k}SS('code','')}return null}
+  for(const c of [ST('code','')].concat(OLD()).filter(Boolean)){const k=await unwrap(c);if(k){SS('code',c);return KEY=k}}return null}
 async function dec(url){const b=new Uint8Array(await fetch(url).then(r=>r.arrayBuffer()));return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},KEY,b.slice(12))}
 const decJ=async url=>JSON.parse(new TextDecoder().decode(await dec(url)));
 async function idx(){if(!I)I=await fetch('sc/'+ID+'/index.json',{cache:'no-cache'}).then(r=>r.json());return I}
