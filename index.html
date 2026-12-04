@@ -1252,7 +1252,7 @@ function render(){
   (views[r]||renderHome)();
 }
 window.addEventListener('hashchange',()=>{Q.inPage=false;window.scrollTo(0,0);render()});
-document.addEventListener('click',e=>{const a=e.target.closest('[data-subgo]');if(a)SS.set('after','pay')},true);
+document.addEventListener('click',e=>{const a=e.target.closest('[data-subgo]');if(a){SS.set('after','pay');SS.set('paycourse',a.dataset.subc||'')}},true);
 
 const MORE={ja:'その他',en:'More',ne:'अरू',vi:'Thêm',id:'Lainnya',my:'နောက်ထပ်',zh:'更多',tl:'Iba pa'};
 const ph=(g,ti,sub)=>`<section class="phead"><i>${g}</i><div><h1>${ti}</h1>${sub?`<p>${sub}</p>`:''}</div></section>`;
@@ -1323,7 +1323,7 @@ function renderUnlock(){
     const ok=await unlock($('#ucode').value,false);if(!ok){b.disabled=false;b.textContent='🔓 '+t('unlockBtn');$('#uerr').innerHTML=uerrMsg()}else{toast(t('unlocked')+(CODEUNTIL?' · Open until '+fdate(CODEUNTIL):''))}};
 }
 /* ---------- home ---------- */
-const COURSES=[['n5','JLPT N5','入門',1],['n4','JLPT N4','初級',1],['n3','JLPT N3','中級',1],['n2','JLPT N2','中上級',0],['n1','JLPT N1','上級',0],['jft','JFT-Basic','A2',0],['bjt','BJT','Business',0],['ssw','SSW 特定技能','Skills',0],['food','Food 外食','SSW',0],['care','Nursing 介護','SSW',0],['drive','Driving licence','運転免許',0]];
+const COURSES=[['n5','JLPT N5','入門',1],['n4','JLPT N4','初級',1],['n3','JLPT N3','中級',1],['n2','JLPT N2','中上級',0],['n1','JLPT N1','上級',0],['jft','JFT-Basic','A2',0],['bjt','BJT','Business',0],['ssw','SSW 特定技能','Skills',0],['food','Food 外食','SSW',0],['care','Nursing 介護','SSW',1],['drive','Driving licence','運転免許',0]];
 const exam=()=>LS.get('exam','n3');
 function typeStats(ty){const qs=D.q.filter(q=>q.t===ty);let done=0,ok=0;qs.forEach(q=>{const v=P.res[qid(q)];if(v!=null){done++;ok+=v}});return{total:qs.length,done,ok}}
 function secStats(types){return types.map(typeStats).reduce((a,b)=>({total:a.total+b.total,done:a.done+b.done,ok:a.ok+b.ok}),{total:0,done:0,ok:0})}
@@ -1390,6 +1390,8 @@ function planCard(done){if(!/^n[1-5]$/.test(exam()))return '';
 
 /* ---------- 2026-12 clear navigation: level → section → item ---------- */
 const LVL=['n5','n4','n3','n2','n1'];
+const SCX=['care','drive'],SCN={care:'Nursing 介護',drive:'Driving licence'};/* special courses run by sc.js (#sc/<id>), own lock key, paid flag users.pu.<id> */
+const scGo=x=>{if(SCX.includes(x)&&(COURSES.find(c=>c[0]===x)||[])[3]){location.hash='#sc/'+x;return true}return false};
 const SECL={home:['家','ホーム','Home'],pass:['合','実力チェック','Pass? Try it'],books:['本','教材','Books'],read:['本','教材','Books'],units:['課','宿題','Homework'],uquiz:['課','宿題','Homework'],quiz:['練','練習','Practice'],mock:['試','模試','Mock test'],srs:['札','単語カード','Flashcards'],review:['誤','間違い','Mistakes'],words:['辞','単語帳','Dictionary'],updates:['🔔','お知らせ','Updates'],acc:['人','アカウント','Account'],pay:['¥','お支払い','Payment'],unlock:['✦','サブスクリプション','Subscription'],class:['教','オンライン授業','Online class'],teacher:['師','先生','Teacher']};
 const lvName=()=>(COURSES.find(c=>c[0]===exam())||[0,'JLPT'])[1];
 
@@ -1488,7 +1490,7 @@ function renderHome(){
   <section class="card chart"><div class="eyebrow">${t('chartT')}</div>${bars}
    <p style="margin:10px 0 0;font-size:14px">${weakest?`${t('weak')} <b style="color:var(--shu)">${TL[weakest.ty]}${TN(weakest.ty)?' ('+TN(weakest.ty)+')':''}</b> · <button class="linkbtn" data-type-go="${weakest.ty}">${t('practiceThis')}</button>`:t('weakHint')}</p></section>
   <section class="card badges"><div class="eyebrow">${t('badgesT')}</div>${(k.done>=k.total&&k.ok/k.total>=.7)?`<button class="btn red" data-cert="kanji" style="margin:10px 8px 0 0">${t('certK')}</button>`:''}${(m.done>=m.total&&m.ok/m.total>=.7)?`<button class="btn red" data-cert="mean" style="margin:10px 0 0">${t('certM')}</button>`:''}<p class="note" style="margin:8px 0 0">${t('certRule')}</p><div class="bgrid">${badges().map(([i,s,on])=>`<div class="badge ${on?'on':''}" title="${esc(s)}"><span>${i}</span><small>${s}</small></div>`).join('')}</div></section>`;HJ=false;shell('home',HH);
-  $$('[data-exam]').forEach(b=>b.onclick=()=>{LS.set('exam',b.dataset.exam);render()});
+  $$('[data-exam]').forEach(b=>b.onclick=()=>{if(scGo(b.dataset.exam))return;LS.set('exam',b.dataset.exam);render()});
   if(window.updCount)updCount().then(n=>{const e=$('#updN');if(e&&n){e.textContent=n;e.hidden=false}}).catch(()=>{});
   $$('[data-go]').forEach(b=>b.onclick=()=>{Object.assign(Q.sel,{sec:b.dataset.go,set:'all',type:'all'});Q.auto=true;if(location.hash==='#quiz')render();else location.hash='#quiz'});
   $$('[data-type-go]').forEach(b=>b.onclick=()=>{const ty=b.dataset.typeGo;Object.assign(Q.sel,{sec:secOf(ty),set:'all',type:ty,order:'shuffle'});Q.auto=true;location.hash='#quiz'});
@@ -1734,7 +1736,7 @@ function dHome(focusUnlock){const res=LS.get(XID+'res',{});
   shell('home',`${courseStrip()}<section class="card dhero">${hanko('hk')}<div><div class="eyebrow">${XT[XID].eb}</div><h2>${dt('title')}</h2><p class="muted">${dt('sub')}</p></div></section>
   <section class="dsets">${DD.sets.map(card).join('')}</section>
   ${DUNL?'':`<section class="card unlockpage" id="dunl"><h2>🔒 ${dt('lockT')}</h2><p class="muted">${dt('codeNote')}</p><form id="duf"><input id="dcode" placeholder="XXXX-XXXXXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" required aria-label="code"><div class="err" id="duerr" role="alert"></div><button class="btn grad" id="dubtn">🔓 ${t('unlockBtn')}</button></form><p class="note">${t('buyNote')}</p></section>`}`);
-  $$('[data-exam]').forEach(b=>b.onclick=()=>{LS.set('exam',b.dataset.exam);DS.inPage=false;render()});
+  $$('[data-exam]').forEach(b=>b.onclick=()=>{if(scGo(b.dataset.exam))return;LS.set('exam',b.dataset.exam);DS.inPage=false;render()});
   $$('[data-ds]').forEach(b=>b.onclick=()=>{const n=+b.dataset.ds;if(dLocked(n))return $('#dcode').focus();dStart(n,false)});
   $$('[data-dm]').forEach(b=>b.onclick=()=>{const n=+b.dataset.dm;if(dLocked(n))return $('#dcode').focus();dStart(n,true)});
   const f=$('#duf');if(f){if(focusUnlock)setTimeout(()=>{$('#dunl').scrollIntoView();$('#dcode').focus()},50);
@@ -1836,7 +1838,7 @@ function renderN5Home(){const res=LS.get('ures',{});
   shell('home',`${courseStrip()}<section class="card dhero">${hanko('hk')}<div><div class="eyebrow">JLPT N5 · BP NIHONGO HUB</div><h2>${ut('h5')}</h2><p class="muted">${ut('h5s')}</p><p class="note" style="margin:6px 0 0">${ut('rule')}</p></div></section>
   <section class="hwsec"><h2 class="hsech"><i>課</i>${ut('hwH')}</h2><div class="hwgrid">${it('k',10,'漢')}${it('v',25,'語')}${it('g',25,'文')}<div class="card hwc off"><i>試</i><b>${ut('setsH')}</b><span>${ut('ld')}</span></div></div></section>
   <p class="muted" style="margin:14px 4px">${ut('n5note')}</p>`);
-  $$('[data-exam]').forEach(b=>b.onclick=()=>{LS.set('exam',b.dataset.exam);location.hash='#home';render()});
+  $$('[data-exam]').forEach(b=>b.onclick=()=>{if(scGo(b.dataset.exam))return;LS.set('exam',b.dataset.exam);location.hash='#home';render()});
   $$('[data-hsec]').forEach(b=>b.onclick=()=>{US.sec=b.dataset.hsec;US.inPage=false});
 }
 function hwHome(){const res=LS.get('ures',{}),n5=['n4','n5'].includes(exam()),NU=n5?[10,25,25]:[12,24,24];
@@ -1962,7 +1964,8 @@ const verOK=()=>!BE.user||BE.user.emailVerified!==false;/* email sign-ups must v
 const isTrialP=p=>trialEnd(p)>Date.now()&&verOK();
 const trialLeft=p=>Math.max(0,Math.ceil((trialEnd(p)-Date.now())/864e5));
 const isPaidP=(p,c)=>{c=c||dxOf();if(!p)return false;return c==='n3'?!!(p.paid&&untilOf(p,c)>Date.now()):untilOf(p,c)>Date.now()};
-const PAYC=c=>'JLPT '+(c||dxOf()).toUpperCase();
+const PAYC=c=>{c=c||dxOf();return SCN[c]||'JLPT '+c.toUpperCase()};
+const PAYX=()=>{const c=SS.get('paycourse');return c&&SCX.includes(c)?c:dxOf()};/* course being paid: special course chosen on its Subscription button, else current JLPT level */
 const FBV='10.12.5';
 const AT={
  acc:['アカウント','Account','मेरो खाता'],
@@ -2244,8 +2247,8 @@ function renderPay(){
   if(!BE.ok){location.hash='#acc';return}
   if(!BE.ready){shell('acc',`<div class="card empty">…</div>`);return}
   if(!BE.user){shell('acc',`${ph('¥',at('payT'),'')}${inAppBox()}${subCard()}<section class="card accbox signbox"><p style="margin:0">🔒 The PayPay QR shows after you sign in, so your payment is saved to your own account.</p><a class="btn grad" href="#acc" data-subgo="1">👤 Sign in first →</a></section>`);inAppWire();return}
-  shell('acc',`${ph('¥',at('payT'),PAYC()+' · '+PAY.cur+cPrice().toLocaleString('en')+' · '+at('per6'))}
-  <section class="card payid"><div class="pi-l"><small>YOUR PAYMENT ID · 支払いID</small><b>${payCode(BE.user.uid)}</b><span>Signed in as <b>${esc((BE.prof&&BE.prof.name)||BE.user.displayName||'')}</b> ${esc(BE.user.email||'')}</span></div><ol><li>Scan the QR with <b>any phone or tablet</b> and pay ${PAY.cur}${cPrice().toLocaleString('en')}.</li><li>In PayPay, write <b>${payCode(BE.user.uid)}</b> in the message (メッセージ).</li><li>Send the screenshot below <b>from this same account</b>. The teacher sees your name and ID, checks it, and everything opens.</li></ol></section>
+  shell('acc',`${ph('¥',at('payT'),PAYC(PAYX())+' · '+PAY.cur+cPrice(PAYX()).toLocaleString('en')+' · '+at('per6'))}
+  <section class="card payid"><div class="pi-l"><small>YOUR PAYMENT ID · 支払いID</small><b>${payCode(BE.user.uid)}</b><span>Signed in as <b>${esc((BE.prof&&BE.prof.name)||BE.user.displayName||'')}</b> ${esc(BE.user.email||'')}</span></div><ol><li>Scan the QR with <b>any phone or tablet</b> and pay ${PAY.cur}${cPrice(PAYX()).toLocaleString('en')}.</li><li>In PayPay, write <b>${payCode(BE.user.uid)}</b> in the message (メッセージ).</li><li>Send the screenshot below <b>from this same account</b>. The teacher sees your name and ID, checks it, and everything opens.</li></ol></section>
   ${PAY.link&&/^https:\/\/buy\.stripe\.com\//.test(PAY.link)?`<section class="card accbox"><b>💳 ${at('cardT')}</b><p class="muted" style="margin:0">${at('cardS')}</p><a class="btn grad" target="_blank" rel="noopener" href="${PAY.link}?client_reference_id=${encodeURIComponent(BE.user.uid)}${BE.user.email?'&prefilled_email='+encodeURIComponent(BE.user.email):''}">💳 ${at('cardB')}</a></section>`:''}
   <section class="card accbox"><b>📱 PayPay</b><p>${at('payS')}</p><div class="qrbox"><a href="${PAY.pp||PAY.qr}" target="_blank" rel="noopener" title="PayPay"><img src="${PAY.qr}" alt="QR" onerror="this.replaceWith(Object.assign(document.createElement('p'),{className:'muted',textContent:'${at('noqr')}'}))"></a></div>${PAY.pp?`<a class="btn grad" style="display:block;text-align:center;margin:10px auto 0;max-width:320px;background:#ff0033" target="_blank" rel="noopener" href="${PAY.pp}">📱 PayPay で払う · Pay with PayPay</a>`:''}${PAY.ppid?`<p style="text-align:center;margin:10px 0 0">PayPay ID: <b style="font-size:17px;letter-spacing:.5px">${PAY.ppid}</b> <button class="chip" onclick="navigator.clipboard&&navigator.clipboard.writeText('${PAY.ppid}').then(()=>toast('Copied: ${PAY.ppid}'))">📋 Copy</button></p>`:''}
   <form id="payF" class="eform"><label>${at('method')}<select id="pyM"><option>PayPay</option><option>Bank transfer</option><option>eSewa / Khalti</option><option>Cash</option></select></label>
@@ -2253,7 +2256,7 @@ function renderPay(){
   <label>${at('note')}<input id="pyN" maxlength="200"></label><div class="err" id="pyE" role="alert"></div><button class="btn grad" id="pyB">${at('send')}</button></form><p class="muted" style="font-size:12px;margin:8px 0 0">By paying you agree to our <a href="legal.html" target="_blank">terms · 特定商取引法に基づく表記</a>.</p></section>`);
   let img='';$('#pyS').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{img=await shrinkImg(f);const pv=$('#pyPrev');pv.src=img;pv.hidden=false}catch(x){img=''}};
   $('#payF').onsubmit=async e=>{e.preventDefault();const txn=$('#pyT').value.trim();if(!img&&!txn){$('#pyE').textContent=at('needShot');return}
-    const b=$('#pyB');b.disabled=true;try{await BE.api.pay(BE.user.uid,{name:(BE.prof&&BE.prof.name)||'',email:BE.user.email||'',method:$('#pyM').value,txn,note:$('#pyN').value.trim(),img,amount:cPrice(dxOf()),course:dxOf(),pcode:payCode(BE.user.uid)});toast(at('sent'));try{fetch('https://ntfy.sh/'+NTFY,{method:'POST',body:'New payment report: '+PAYC()+' '+PAY.cur+PAY.price.toLocaleString('en')+' ('+$('#pyM').value+'). Open Teacher page to approve.',headers:{Title:'BP Nihongo Hub - payment',Tags:'moneybag',Click:'https://bpnihongohub.github.io/#teacher'}}).catch(()=>{})}catch(e){}location.hash='#acc'}
+    const b=$('#pyB');b.disabled=true;try{await BE.api.pay(BE.user.uid,{name:(BE.prof&&BE.prof.name)||'',email:BE.user.email||'',method:$('#pyM').value,txn,note:$('#pyN').value.trim(),img,amount:cPrice(PAYX()),course:PAYX(),pcode:payCode(BE.user.uid)});toast(at('sent'));try{fetch('https://ntfy.sh/'+NTFY,{method:'POST',body:'New payment report: '+PAYC(PAYX())+' '+PAY.cur+cPrice(PAYX()).toLocaleString('en')+' ('+$('#pyM').value+'). Open Teacher page to approve.',headers:{Title:'BP Nihongo Hub - payment',Tags:'moneybag',Click:'https://bpnihongohub.github.io/#teacher'}}).catch(()=>{})}catch(e){}location.hash='#acc'}
     catch(x){b.disabled=false;$('#pyE').textContent=at('err')}};
 }
 
@@ -2338,7 +2341,7 @@ function renderBills(ALL,U){const box=$('#billBox');if(!box)return;
   const draw=()=>{const q=BF.q.toLowerCase();
     const R=ALL.filter(x=>(!BF.c||(x.course||'n3')===BF.c)&&(!BF.m||mon(x)===BF.m)&&(!BF.s||st(x)===BF.s)&&(!q||[x.name,x.email,x.txn,uOf(x).phone,rcNo(x)].join(' ').toLowerCase().includes(q))).sort((a,b)=>(b.created||0)-(a.created||0));
     const ok=R.filter(x=>st(x)==='approved'),tot=ok.reduce((a,x)=>a+(+x.amount||0),0);
-    const byC=['n5','n4','n3','n2','n1'].map(c=>[c,ok.filter(x=>(x.course||'n3')===c)]).filter(([,a])=>a.length);
+    const byC=['n5','n4','n3','n2','n1','care'].map(c=>[c,ok.filter(x=>(x.course||'n3')===c)]).filter(([,a])=>a.length);
     const yen=n=>PAY.cur+(+n||0).toLocaleString('en');
     box.querySelector('#bfSum').innerHTML=`<div class="astats"><div><b>${R.length}</b><span>Bills</span></div><div><b>${ok.length}</b><span>✅ Approved</span></div><div><b>${yen(tot)}</b><span>Total received</span></div></div>
       <p class="muted" style="font-size:12px;margin:8px 4px 0">${byC.map(([c,a])=>PAYC(c)+': '+a.length+' · '+yen(a.reduce((s,x)=>s+(+x.amount||0),0))).join(' &nbsp;|&nbsp; ')||'—'}</p>`;
@@ -2488,10 +2491,10 @@ async function renderTeacher(){
   let CR=null;try{CR=(await BE.api.classReqs()).sort((a,b)=>(b.created||0)-(a.created||0))}catch(e){CR=null}
   let TDN=LS.get('todo',{});try{TDN=Object.assign({},TDN,await BE.api.todoGet())}catch(e){}
   shell('teacher',`${ph('師',at('tT'),new Date().toISOString().slice(0,10))}
-  <div class="erow" style="margin:0 0 12px">${['n5','n4','n3'].map(c=>`<button class="chip ${c===tc?'on':''}" data-tc="${c}">${PAYC(c)}</button>`).join('')}</div>
+  <div class="erow" style="margin:0 0 12px">${['n5','n4','n3','care'].map(c=>`<button class="chip ${c===tc?'on':''}" data-tc="${c}">${PAYC(c)}</button>`).join('')}</div>
   ${(()=>{const ok=PH.filter(p=>p.status==='approved'),sum=a=>a.reduce((t,p)=>t+(+p.amount||0),0),yen=n=>PAY.cur+n.toLocaleString('en'),mo=new Date().toISOString().slice(0,7),tm=ok.filter(p=>fdate(p.decided||p.created).startsWith(mo)),tr=U.filter(u=>isTrialP(u)&&!['n5','n4','n3','n2','n1'].some(c=>isPaidP(u,c))).length;
     return `<section class="card money"><div class="mtop"><div><small>💰 Total received · 合計</small><b>${yen(sum(ok))}</b><span>${ok.length} approved payment(s)</span></div><div><small>📅 This month (${mo})</small><b>${yen(sum(tm))}</b><span>${tm.length} payment(s)</span></div><div><small>⏳ Waiting to check</small><b>${PY.length}</b><span>🎁 On free trial: ${tr}</span></div></div>
-    <div class="mgrid">${['n5','n4','n3','n2','n1'].map(c=>{const a=ok.filter(p=>(p.course||'n3')===c);return `<div class="mc"><b>${PAYC(c)}</b><i>${yen(sum(a))}</i><span>${a.length} student(s)</span></div>`}).join('')}</div></section>`})()}
+    <div class="mgrid">${['n5','n4','n3','n2','n1','care'].map(c=>{const a=ok.filter(p=>(p.course||'n3')===c);return `<div class="mc"><b>${PAYC(c)}</b><i>${yen(sum(a))}</i><span>${a.length} student(s)</span></div>`}).join('')}</div></section>`})()}
   ${hk?'':`<section class="card accbox"><b>🔑 ${at('keyT')} · ${PAYC(tc)}</b><p class="muted" style="margin:0">${at('keyS')}</p><form id="kF" class="erow"><input id="kC" placeholder="XXXX-XXXXXXXX" autocomplete="off" style="flex:2"><button class="btn grad">${at('save')}</button></form></section>`}
   ${todoBox(TDN)}<div id="tSCodes"></div><div id="tCodes"></div>
   ${(()=>{const d0=new Date();d0.setHours(0,0,0,0);const T0=d0.getTime(),W0=T0-6*864e5,ms=v=>tms(v)||+v||0;
@@ -2604,6 +2607,7 @@ function renderAdmin(){
     catch(err){$('#aerr').textContent=(err&&err.code==='capability_disabled')?'लिंक public भएकाले यहाँबाट सेभ हुँदैन। Claude लाई code को पहिलो ४ अक्षर भन्नुहोस्।':'सेभ भएन ('+(err&&err.code||'error')+')।'}};
 }
 window.PSH={shell:(a,b)=>shell(a,b),be:()=>BE,toast:m=>toast(m),
+  canKey:c=>!!(BE.user&&!LOCKED&&(BE.admin||isTrialP(BE.prof)||isPaidP(BE.prof,c))),bind:(c,code)=>codeBind(c,code,false),
   /* lock rule (Binod): only the first unit is free; the rest needs the subscription (paid, code, 3-day trial or teacher) */
   open:lv=>{const p=BE.prof;if(BE.admin)return true;if(LOCKED)return false;if(p&&isTrialP(p))return true;
     if(['n3','n4','n5'].includes(lv))return !!(MKC[lv]||(p&&isPaidP(p,lv))||LS.get(codeKey(lv),''));

@@ -14,6 +14,9 @@ const {chromium}=require('playwright');
   for(const h of ['#sc/drive','#sc/drive/units','#sc/drive/unit/1','#sc/drive/practice','#sc/drive/practice/1','#sc/drive/test/1','#sc/drive/mock','#sc/drive/mock/kari','#sc/drive/cards','#sc/drive/mistakes','#sc/drive/dict','#sc/drive/books','#sc/drive/books/1']){await go(h);
     const n=await pg.evaluate(()=>document.querySelector('.scx')?document.querySelector('.scx').innerText.length:0);
     if(n<40)errs.push('driving '+h+': page is empty')}
+  for(const h of ['#sc/care','#sc/care/units','#sc/care/unit/1','#sc/care/practice/1','#sc/care/test/1','#sc/care/mock','#sc/care/mock/jp','#sc/care/cards','#sc/care/dict','#sc/care/books','#sc/care/books/1','#sc/care/unit/2']){await go(h);
+    const n=await pg.evaluate(()=>document.querySelector('.scx')?document.querySelector('.scx').innerText.length:0);
+    if(n<40)errs.push('nursing '+h+': page is empty')}
   await pg.evaluate(()=>localStorage.setItem('rk_exam','"n3"'));await go('#home');
   await pg.evaluate(()=>document.querySelector('#splash')&&document.querySelector('#splash').remove());
   await pg.click('[data-go="kanji"]');await pg.waitForTimeout(1200);
