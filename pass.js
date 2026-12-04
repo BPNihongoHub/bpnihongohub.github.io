@@ -6,6 +6,7 @@ const $=s=>document.querySelector(s);const shell=(a,b)=>window.PSH.shell(a,b);
 const LV=['n5','n4','n3','n2','n1'];
 const KIND={k:['漢字','Kanji'],v:['語彙','Vocabulary'],g:['文法','Grammar']};
 const PER=100;
+const OPEN=lv=>!window.PSH||!window.PSH.open||window.PSH.open(lv);
 const PD={},SD={};
 const PS={lv:'n5',kind:'k',page:0};
 try{Object.assign(PS,JSON.parse(localStorage.getItem('rk_passui')||'{}'))}catch(e){}
@@ -131,8 +132,9 @@ window.renderPass=async function(){
   const L=itemsOf(d,PS.kind),S=getSet(PS.lv,PS.kind),UN=d[PS.kind+'u'],pages=UN?UN.length:Math.ceil(L.length/PER);
   if(PS.page>=pages)PS.page=0;
   const a=UN?UN[PS.page][1]:PS.page*PER,b=UN?UN[PS.page][2]:Math.min(L.length,a+PER);
-  const pager=UN?`<div class="ps-pager ps-units"><span class="ps-note" style="margin:0 6px 0 0">Unit:</span>${UN.map((u,i)=>`<button data-pg="${i}" class="${i===PS.page?'on':''}">${E(u[0].replace('Unit ',''))}<small>${u[2]-u[1]}</small></button>`).join('')}</div><h3 class="ps-uh">${E(UN[PS.page][0])} <small>(${b-a})</small></h3>`:pages>1?`<div class="ps-pager"><span class="ps-note" style="margin:0 6px 0 0">Page:</span>${Array.from({length:pages},(_,i)=>`<button data-pg="${i}" class="${i===PS.page?'on':''}">${i*PER+1}–${Math.min(L.length,(i+1)*PER)}</button>`).join('')}</div>`:'';
+  const pager=UN?`<div class="ps-pager ps-units"><span class="ps-note" style="margin:0 6px 0 0">Unit:</span>${UN.map((u,i)=>`<button data-pg="${i}" class="${i===PS.page?'on':''}">${i>0&&!OPEN(PS.lv)?'🔒':''}${E(u[0].replace('Unit ',''))}<small>${u[2]-u[1]}</small></button>`).join('')}</div><h3 class="ps-uh">${E(UN[PS.page][0])} <small>(${b-a})</small></h3>`:pages>1?`<div class="ps-pager"><span class="ps-note" style="margin:0 6px 0 0">Page:</span>${Array.from({length:pages},(_,i)=>`<button data-pg="${i}" class="${i===PS.page?'on':''}">${i*PER+1}–${Math.min(L.length,(i+1)*PER)}</button>`).join('')}</div>`:'';
   let body;
+  if(PS.page>0&&!OPEN(PS.lv)){$('#psBody').innerHTML=pager+window.PSH.lockCard(PS.lv)+(UN?nextU(UN,PS.page):pager);document.querySelectorAll('[data-pg]').forEach(x=>x.onclick=()=>{PS.page=+x.dataset.pg;saveUI();renderPass();window.scrollTo(0,0)});return}
   if(PS.kind==='g'){
     body=`<p class="ps-note">Tick ✓ the grammar you know. Tap a name to open its meaning and examples.</p><div class="ps-gl">${L.slice(a,b).map((x,j)=>{const i=a+j;return `<div class="ps-gr ${S.has(i)?'on':''}"><label><input type="checkbox" data-i="${i}" ${S.has(i)?'checked':''} aria-label="${E(x[0])}"></label><a href="#pass/g/${PS.lv}/${i}"><b>${i-a+1}. ${E(x[0])}</b><span>${E(x[1])}</span></a></div>`}).join('')}</div>`;
   }else{
@@ -265,6 +267,7 @@ async function grammarPage(lv,i){
   shell('pass','<div id="psBody"><div class="bp-inl"><span class="bp-spin"></span>Loading… please wait</div></div>');
   const [d,G]=await Promise.all([load(lv).catch(()=>null),gdata(lv)]);const x=d&&d.g[i];
   if(!x){$('#psBody').innerHTML='<p>Not found.</p>';return}
+  if(!OPEN(lv)){const U=d.gu;const inU1=U?(i>=U[0][1]&&i<U[0][2]):i<PER;if(!inU1){$('#psBody').innerHTML=window.PSH.lockCard(lv)+`<p style="text-align:center"><a class="chip" href="#pass">← Back</a></p>`;return}}
   const S=getSet(lv,'g'),g=G[i];
   const nav=`<div style="display:flex;gap:8px;justify-content:space-between;margin:12px 0">${i>0?`<a class="btn ghost" href="#pass/g/${lv}/${i-1}">← Previous</a>`:'<span></span>'}${i<d.g.length-1?`<a class="btn" href="#pass/g/${lv}/${i+1}">Next →</a>`:''}</div>`;
   const tl=j=>G[j]&&G[j].u&&G[j].u[0]?G[j].u[0][0]:'';

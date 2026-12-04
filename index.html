@@ -2472,7 +2472,12 @@ function renderAdmin(){
     try{await ART.publish({'keys.json':{content:JSON.stringify(nk),contentType:'application/json'}});KEYS=nk;toast('Code बन्द भयो।');renderAdmin()}
     catch(err){$('#aerr').textContent=(err&&err.code==='capability_disabled')?'लिंक public भएकाले यहाँबाट सेभ हुँदैन। Claude लाई code को पहिलो ४ अक्षर भन्नुहोस्।':'सेभ भएन ('+(err&&err.code||'error')+')।'}};
 }
-window.PSH={shell:(a,b)=>shell(a,b),be:()=>BE,toast:m=>toast(m)};
+window.PSH={shell:(a,b)=>shell(a,b),be:()=>BE,toast:m=>toast(m),
+  /* lock rule (Binod): only the first unit is free; the rest needs the subscription (paid, code, 3-day trial or teacher) */
+  open:lv=>{const p=BE.prof;if(BE.admin)return true;if(p&&isTrialP(p))return true;
+    if(['n3','n4','n5'].includes(lv))return !!(MKC[lv]||(p&&isPaidP(p,lv))||LS.get(codeKey(lv),''));
+    return !!(['n3','n4','n5'].some(c=>MKC[c]||(p&&isPaidP(p,c))||LS.get(codeKey(c),'')))},/* N2/N1 not sold yet: open for any subscriber */
+  lockCard:lv=>`<section class="card emptyx" style="text-align:center"><div class="ex-ic">🔒</div><h2>Unit 1 is free</h2><p class="muted">The other units open with the subscription.</p></section><a class="subprem" href="#pay" data-subgo="1"><span class="sc-glow" aria-hidden="true"></span><span class="sc-crown" aria-hidden="true">✦</span><div class="sc-txt"><b class="sc-t">Subscription</b><div class="sc-p">¥${['n2','n1'].includes(lv)?'3,000':'2,000'}</div></div><span class="sc-btn">Subscribe <em>→</em></span></a>`};
 boot();
 })();
 </script>
