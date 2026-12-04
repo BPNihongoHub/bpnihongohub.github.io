@@ -792,7 +792,7 @@ html{scroll-behavior:smooth}
 .livedot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#22c55e;margin-right:6px;box-shadow:0 0 0 0 rgba(34,197,94,.7);animation:livep 1.6s infinite}
 @keyframes livep{0%{box-shadow:0 0 0 0 rgba(34,197,94,.7)}70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
 .liveTx{color:#22c55e!important;font-weight:700}
-.turow{cursor:pointer}.turow:hover td{background:var(--ai-soft)}.tdet{color:var(--ai)!important;font-weight:700}
+.turow{cursor:pointer}.turow:hover td{background:var(--ai-soft)}.tdet{color:var(--ai)!important;font-weight:700}.lkrow{display:flex;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap}.lkrow .chip{padding:4px 10px;font-size:12px}
 .ttab td small{display:block}
 .udet{display:grid;gap:12px;padding:6px 2px 10px}
 .udg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
@@ -1173,12 +1173,12 @@ async function codeLogin(code,name,pw){code=(code||'').toUpperCase().replace(/[^
   for(let i=0;i<50&&!(BE.user&&BE.prof&&BE.user.email===em);i++)await new Promise(r=>setTimeout(r,150));
   if(name&&name.trim()&&BE.prof&&BE.prof.name!==name.trim().slice(0,60)){try{await BE.api.saveProf(BE.user.uid,{name:name.trim().slice(0,60),phone:BE.prof.phone||''});BE.prof.name=name.trim().slice(0,60)}catch(e){}}
   const ok=await unlock(code,false);return ok?true:uerrMsg()}
-const UMSG={signin:'Please sign in first (Google or email). A code works only on one account.',other:'This code is already used by another account. Ask Binod sensei.',dev3:'This code is already open on 3 devices. Ask Binod sensei to reset it.',expired:'This code\'s 6 months have ended. Please pay or ask Binod sensei for a new code.'};
+const UMSG={tlock:'Your account is locked by the teacher. Please contact Binod sensei.',signin:'Please sign in first (Google or email). A code works only on one account.',other:'This code is already used by another account. Ask Binod sensei.',dev3:'This code is already open on 3 devices. Ask Binod sensei to reset it.',expired:'This code\'s 6 months have ended. Please pay or ask Binod sensei for a new code.'};
 const uerrMsg=()=>UERR==='locked'?lockMsg():UMSG[UERR]?UMSG[UERR]+(UERR==='signin'?' <a href="#acc">Sign in →</a>':''):t('codeErr');
 function beWait(){return new Promise(r=>{if(BE.ready)return r();let n=0;const iv=setInterval(()=>{if(BE.ready||++n>100){clearInterval(iv);r()}},150)})}
 function devId(){let d=LS.get('devid','');if(!d){d=Math.random().toString(36).slice(2,10)+Date.now().toString(36);LS.set('devid',d)}return d}
 const isAllCode=(K,code)=>!!(K&&K.a&&K.a.includes(code.slice(0,4)));/* one code that opens N3+N4+N5 */
-async function codeBind(cx,code,all){await beWait();if(!BE.ok||!BE.api||!BE.api.codeGet)return true;if(!BE.user)return 'signin';if(BE.admin)return true;
+async function codeBind(cx,code,all){await beWait();if(!BE.ok||!BE.api||!BE.api.codeGet)return true;if(!BE.user)return 'signin';if(BE.admin)return true;if(LOCKED)return 'tlock';
   const k4=code.slice(0,4);let gen=0;try{gen=((BE.api.codeGen?await BE.api.codeGen():{})[k4])||0}catch(e){}
   const id=(all?'all':cx)+'_'+k4+(gen?'~'+gen:''),dv=devId(),uid=BE.user.uid;
   const was=Object.assign({},LS.get('cbl',{}),(BE.prof&&BE.prof.cb)||{});if(was[k4]!=null&&was[k4]<gen)return 'expired';/* this account/device already used the code's earlier 6 months */
@@ -1242,7 +1242,8 @@ const ph=(g,ti,sub)=>`<section class="phead"><i>${g}</i><div><h1>${ti}</h1>${sub
 function stBar(active){/* site-wide account notice: verify email / trial days left / renew before paid access ends */
   if(!BE.user||['pay','acc','teacher','admin'].includes(active))return '';const p=BE.prof||{},c=dxOf(),now=Date.now(),day=864e5;
   let m='',h='#pay',cls='';
-  if(BE.user.emailVerified===false&&!isCodeAcc(BE.user)){m='📧 Verify your email to start your 3-day free trial';h='#acc'}
+  if(LOCKED){m='⛔ Your account is locked by the teacher. Please contact Binod sensei';h='#acc';cls='warn'}
+  else if(BE.user.emailVerified===false&&!isCodeAcc(BE.user)){m='📧 Verify your email to start your 3-day free trial';h='#acc'}
   else if(isPaidP(p,c)){const d=Math.ceil((untilOf(p,c)-now)/day);if(d<=7){m=`⏰ Your ${PAYC(c)} access ends in ${d} day(s) · ${fdate(untilOf(p,c))}. Renew now`;cls='warn'}}
   else if(isTrialP(p)){const d=trialLeft(p);m=`🎁 Free trial: ${d} day(s) left. Pay for ${PAYC(c)} to keep everything open`;cls=d<=1?'warn':''}
   else if(untilOf(p,c)&&now-untilOf(p,c)<30*day){m=`🔒 Your ${PAYC(c)} access has ended. Renew to open everything again`;cls='warn'}
@@ -1927,7 +1928,7 @@ const AT={
 const at=k=>{const v=AT[k];if(!v)return k;const c=LANGS[LI][0];return c==='ja'?v[0]:v[1]};
 
 /* ---- backend wrapper: Firebase when configured; a local mock only on localhost for testing ---- */
-const BE={ok:false,user:null,prof:null,admin:false,ready:false,_l:[]};
+const BE={ok:false,user:null,prof:null,admin:false,ready:false,_l:[]};let LOCKED=false;/* teacher locked this account (pub/locks) */
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
 async function beInit(){
   const mock=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&new URLSearchParams(location.search).has('mock');
@@ -1940,14 +1941,16 @@ async function beInit(){
   BE.api.onAuth(async u=>{BE.user=u;BE.prof=null;BE.admin=false;
     if(u){BE.err='';try{BE.prof=await BE.api.touch(u)}catch(e){BE.err='profile: '+((e&&(e.code||e.message))||e)}try{BE.admin=await BE.api.isAdmin()}catch(e){}
       if(BE.admin)beBlk();
-      if(BE.admin||isTrialP(BE.prof)||isPaidP(BE.prof,DX))beKey();else if(!MKC[DX]){const cc=LS.get(codeKey(DX),'');if(cc)unlock(cc,true)}stPull()}
+      LOCKED=false;if(!BE.admin&&BE.api.locks){try{LOCKED=(await BE.api.locks()).includes(u.uid)}catch(e){}}
+      if(LOCKED){['n3','n4','n5','n2','n1'].forEach(c=>LS.set(codeKey(c),''));if(UNL||Object.keys(MKC).length){BE.ready=true;location.reload();return}}
+      else if(BE.admin||isTrialP(BE.prof)||isPaidP(BE.prof,DX))beKey();else if(!MKC[DX]){const cc=LS.get(codeKey(DX),'');if(cc)unlock(cc,true)}stPull()}
     BE.ready=true;if(u)setTimeout(()=>{ACTP.h=(location.hash||'#home').slice(1)||'home';ACTP.t=Date.now();actSend(true)},1500);if(u&&!BE.admin&&SS.get('after')==='pay'){SS.set('after','');if(location.hash!=='#pay'){location.hash='#pay';return}}render()});
 }
 async function beBlk(){/* teacher: publish the ids of the account keys so they cannot be typed in or saved on a phone */
   if(!BE.api.setBlk)return;try{const ids=[];for(const cx of ['n3','n5','n4','n2','n1']){try{const c=await BE.api.key(cx);if(c)ids.push(c.toUpperCase().replace(/[^0-9A-Z]/g,'').slice(0,4))}catch(e){}}
     const old=(await BE.api.blk())||[];const all=[...new Set(old.concat(ids))];if(all.length!==old.length)await BE.api.setBlk(all)}catch(e){}}
 async function beKey(){/* paid account: fetch the course unlock code (readable only by paid users) and open locked sets */
-  const cx=DX;if(MKC[cx])return;try{const c=await BE.api.key(cx);if(c&&DX===cx)await unlock(c,true,true)}catch(e){}}/* not saved locally: access ends when the 6 months end */
+  const cx=DX;if(MKC[cx]||LOCKED)return;try{const c=await BE.api.key(cx);if(c&&DX===cx)await unlock(c,true,true)}catch(e){}}/* not saved locally: access ends when the 6 months end */
 let _syncT=0,_stT=0,_stReady=false;
 /* full study progress backup in the account (users/{uid}/st/main), so a new phone gets the same results */
 const stSkip=k=>/^rk_(auth|bemock|blk|payseen|lang_ok|theme|splash|devid)$|code|key|^rk_stbar_/i.test(k);
@@ -1990,6 +1993,7 @@ function fbApi(){
     verify:()=>A.currentUser.sendEmailVerification(),
     reloadUser:async()=>{await A.currentUser.reload();return A.currentUser},
     async blk(){try{const s=await F.doc('pub/keys').get();return s.exists?(s.data().ids||[]):[]}catch(e){return null}},setBlk:ids=>F.doc('pub/keys').set({ids}),
+    async locks(){const s=await F.doc('pub/locks').get();return s.exists?(s.data().uids||[]):[]},setLocks:uids=>F.doc('pub/locks').set({uids}),
     out:()=>A.signOut(),
     async touch(u){const r=F.doc('users/'+u.uid),s=await r.get();
       if(!s.exists){const p={name:u.displayName||'',email:u.email||'',phone:'',created:TS(),last:TS(),lastDay:day(),paid:false,prog:{}};await r.set(p);return Object.assign(p,{created:Date.now(),last:Date.now()})}
@@ -2049,6 +2053,7 @@ function mockApi(){/* localhost test double with the same shape as fbApi */
     async touch(u){const d=db();d.users[u.uid].last=Date.now();put(d);return Object.assign({},d.users[u.uid])},
     async saveProf(uid,o){const d=db();Object.assign(d.users[uid],o);put(d)},
     async progress(uid,s){const d=db();d.users[uid].prog=s;d.users[uid].last=Date.now();put(d)},
+    async locks(){return db().locks||[]},async setLocks(u){const d=db();d.locks=u;put(d)},
     async cbSet(uid,k,g){const d=db();d.users[uid].cb=d.users[uid].cb||{};d.users[uid].cb[k]=g;put(d)},
     async act(uid,o){const d=db(),u=d.users[uid],a=u.act=u.act||{t:0,d:{},q:0};a.on=Date.now();a.pg=o.pg||'';if(o.min){a.t=(a.t||0)+o.min;a.d=a.d||{};a.d[o.day]=(a.d[o.day]||0)+o.min}if(o.q)a.q=(a.q||0)+o.q;if(o.ev)a.ev=o.ev;if(o.ss)a.ss=o.ss;if(o.nv){a.n=a.n||{};a.n[o.day]=(a.n[o.day]||0)+o.nv}u.last=Date.now();put(d)},
     async stGet(uid){return (db().st||{})[uid]||null},async stPut(uid,v){const d=db();d.st=d.st||{};d.st[uid]={v,t:Date.now()};put(d)},
@@ -2344,6 +2349,7 @@ async function codesBox(){const el=$('#tCodes');if(!el||!BE.api.codes)return;let
   <p class="muted" style="font-size:12px">Reset devices = same account can open it on 3 new devices. Free code = the next account that types it gets it.</p></details></section>`;
   $$('[data-cdv]').forEach(b=>b.onclick=async()=>{const c=C.find(x=>x.id===b.dataset.cdv);try{await BE.api.codeSet(c.id,{uid:c.uid,email:c.email||'',dev:[],at:c.at||Date.now()});toast('✓');codesBox()}catch(e){toast(at('err'))}});
   $$('[data-cdl]').forEach(b=>b.onclick=async()=>{if(!confirm('Free this code?'))return;try{await BE.api.codeDel(b.dataset.cdl);try{const id4=b.dataset.cdl.split('_')[1],g=await BE.api.codeGen();g[id4]=(g[id4]||0)+1;await BE.api.setCodeGen(g)}catch(e){}toast('✓');codesBox()}catch(e){toast(at('err'))}})}
+let TLK=[];
 async function renderTeacher(){
   if(!BE.ok||!BE.admin){location.hash='#acc';return}
   shell('teacher',`${ph('師',at('tT'),'')}<div class="card empty">…</div>`);
@@ -2354,6 +2360,7 @@ async function renderTeacher(){
     .sort((a,b)=>TD.sort==='name'?String(a.name).localeCompare(b.name):TD.sort==='done'?((b.prog||{}).done||0)-((a.prog||{}).done||0):TD.sort==='joined'?(b.created||0)-(a.created||0):(b.last||0)-(a.last||0));
   const pr=u=>{const g=u.prog||{};return{d:g.done||0,a:g.done?Math.round((g.ok||0)*100/g.done):0,h:Object.values(g.hw||{}).filter(v=>v>=35).length}};
   let hk=true;try{hk=await BE.api.hasKey(tc)}catch(e){}
+  TLK=[];try{TLK=BE.api.locks?await BE.api.locks():[]}catch(e){}
   let HW=null;try{HW=await BE.api.allHw()}catch(e){HW=null}
   let RP=null;try{RP=await BE.api.allRep()}catch(e){RP=null}
   let ST=null;try{ST=await BE.api.stories(true)}catch(e){ST=null}
@@ -2390,7 +2397,7 @@ async function renderTeacher(){
      <div class="tscroll"><table class="ttab"><thead><tr><th>Student</th><th>Answered</th><th>Accuracy</th><th>Weakest part</th><th>Homework ✓</th><th>Last seen</th></tr></thead><tbody>${M.map(u=>{const r=pr(u);return `<tr><td>${esc(u.name||u.email||'')}</td><td>${r.d}</td><td>${r.a}%</td><td>${weak(u)}</td><td>${r.h}</td><td>${ago(u.last)}</td></tr>`}).join('')}</tbody></table></div></section>`})():''}
   <div class="ttools"><input id="tq" placeholder="${at('search')}" value="${esc(TD.q)}"><select id="tsort">${[['last',at('last')],['joined',at('joined')],['done',at('done')],['name',at('name')]].map(([k,l])=>`<option value="${k}" ${TD.sort===k?'selected':''}>${l}</option>`).join('')}</select></div>
   <div class="tscroll"><table class="ttab"><thead><tr><th>${at('name')}</th><th>${at('last')}</th><th>⏱ Time on site</th><th>${at('done')}</th><th>${at('acc2')}</th><th>${at('hw')} ✓</th><th>${at('joined')}</th><th></th></tr></thead><tbody>
-  ${L.map(u=>{const x=pr(u),on=(u.last||0)>=wk,a=u.act||{},live=a.on&&Date.now()-a.on<4*60000,tdy=Math.round((a.d||{})[actDay()]||0),wkm=Math.round(Object.entries(a.d||{}).filter(([k])=>k>=ymd(new Date(Date.now()-6*864e5))).reduce((s,[,v])=>s+v,0));return `<tr class="turow" data-ud="${u.id}"><td><b>${live?'<span class="livedot" title="Online now"></span>':''}${esc(u.name||'—')}</b><small>${esc(u.email||'')}${u.phone?' · '+esc(u.phone):''}</small>${live?`<small class="liveTx">● Online now · ${esc(a.pg||'')}</small>`:''}<small class="tdet">▸ Details</small></td><td><span class="dot ${on?'on':''}"></span>${ago(u.last)}</td><td><b>${fmin(a.t)}</b><small>Today ${fmin(tdy)} · 7 days ${fmin(wkm)}</small></td><td>${x.d}${a.q?`<small>${a.q} answered (all)</small>`:''}</td><td>${x.a}%</td><td>${x.h}</td><td>${fdate(u.created)}</td><td>${!isPaidP(u,tc)&&isTrialP(u)?`<span class="paidtag" style="background:#e3a200">🎁 trial ${trialLeft(u)}d</span> `:''}${isPaidP(u,tc)?`<span class="paidtag">¥ ✓ ${fdate(untilOf(u,tc))}</span>`:(untilOf(u,tc)?'<span class="muted">⌛ '+fdate(untilOf(u,tc))+'</span> ':'')}<button class="chip" data-pd="${u.id}" data-v="${isPaidP(u,tc)?0:1}">${PAYC(tc)} ${isPaidP(u,tc)?at('takePaid'):at('givePaid')}</button></td></tr><tr class="tdrow" id="ud_${u.id}" hidden><td colspan="8">${actDetail(u)}</td></tr>`}).join('')||`<tr><td colspan="8" class="muted">${at('none')}</td></tr>`}
+  ${L.map(u=>{const x=pr(u),on=(u.last||0)>=wk,a=u.act||{},live=a.on&&Date.now()-a.on<4*60000,tdy=Math.round((a.d||{})[actDay()]||0),wkm=Math.round(Object.entries(a.d||{}).filter(([k])=>k>=ymd(new Date(Date.now()-6*864e5))).reduce((s,[,v])=>s+v,0));return `<tr class="turow" data-ud="${u.id}"><td><b>${live?'<span class="livedot" title="Online now"></span>':''}${esc(u.name||'—')}</b><small>${esc(u.email||'')}${u.phone?' · '+esc(u.phone):''}</small>${live?`<small class="liveTx">● Online now · ${esc(a.pg||'')}</small>`:''}<small class="tdet">▸ Details</small><div class="lkrow">${TLK.includes(u.id)?`<span class="paidtag" style="background:#e5193f">⛔ Locked</span> <button class="chip" data-lk="${u.id}" data-v="0">🔓 Unlock</button>`:`<button class="chip lkbtn" data-lk="${u.id}" data-v="1">🔒 Lock</button>`}</div></td><td><span class="dot ${on?'on':''}"></span>${ago(u.last)}</td><td><b>${fmin(a.t)}</b><small>Today ${fmin(tdy)} · 7 days ${fmin(wkm)}</small></td><td>${x.d}${a.q?`<small>${a.q} answered (all)</small>`:''}</td><td>${x.a}%</td><td>${x.h}</td><td>${fdate(u.created)}</td><td>${!isPaidP(u,tc)&&isTrialP(u)?`<span class="paidtag" style="background:#e3a200">🎁 trial ${trialLeft(u)}d</span> `:''}${isPaidP(u,tc)?`<span class="paidtag">¥ ✓ ${fdate(untilOf(u,tc))}</span>`:(untilOf(u,tc)?'<span class="muted">⌛ '+fdate(untilOf(u,tc))+'</span> ':'')}<button class="chip" data-pd="${u.id}" data-v="${isPaidP(u,tc)?0:1}">${PAYC(tc)} ${isPaidP(u,tc)?at('takePaid'):at('givePaid')}</button></td></tr><tr class="tdrow" id="ud_${u.id}" hidden><td colspan="8">${actDetail(u)}</td></tr>`}).join('')||`<tr><td colspan="8" class="muted">${at('none')}</td></tr>`}
   </tbody></table></div>
   <h2 class="hsech"><i>★</i>${at('revs')} (${RV.length})</h2>
   ${RV.map(r=>`<div class="card trev"><div><span class="st">${stars(r.stars||0)}</span> <b>${esc(r.name||'')}</b><p>${esc(r.text||'')}</p><small>${fdate(r.created)}</small></div><button class="chip ${r.show?'on':''}" data-rv="${r.id}" data-v="${r.show?0:1}">${r.show?at('hide'):at('show')}</button></div>`).join('')||`<p class="muted">${at('none')}</p>`}
@@ -2420,6 +2427,9 @@ async function renderTeacher(){
   $$('[data-ok]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{await BE.api.decide(byId(b.dataset.ok),true);toast('✓')}catch(e){toast(at('err'))}renderTeacher()});
   $$('[data-no]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{await BE.api.decide(byId(b.dataset.no),false)}catch(e){toast(at('err'))}renderTeacher()});
   $$('[data-ud]').forEach(r=>r.onclick=e=>{if(e.target.closest('button,a'))return;const d=$('#ud_'+r.dataset.ud);if(d){d.hidden=!d.hidden;const t=r.querySelector('.tdet');if(t)t.textContent=d.hidden?'▸ Details':'▾ Hide details'}});
+  $$('[data-lk]').forEach(b=>b.onclick=async e=>{e.stopPropagation();const on=b.dataset.v==='1',id=b.dataset.lk;
+    if(on&&!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to lock';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='🔒 Lock'}},4000);return}
+    b.disabled=true;try{let L=await BE.api.locks();L=on?[...new Set(L.concat(id))]:L.filter(x=>x!==id);await BE.api.setLocks(L);toast(on?'⛔ Locked: everything closes for this student (code and payment too)':'🔓 Unlocked')}catch(err){toast(at('err'))}renderTeacher()});
   $$('[data-pd]').forEach(b=>b.onclick=async()=>{try{await BE.api.setPaid(b.dataset.pd,b.dataset.v==='1',tc)}catch(e){toast(at('err'))}renderTeacher()});
   $$('[data-rv]').forEach(b=>b.onclick=async()=>{try{await BE.api.showReview(b.dataset.rv,b.dataset.v==='1')}catch(e){toast(at('err'))}renderTeacher()});
   $$('[data-img]').forEach(a=>a.onclick=e=>{e.preventDefault();const im=a.querySelector('img');const w=document.createElement('div');w.className='imgzoom';w.innerHTML=`<img src="${im.src}" alt="">`;w.onclick=()=>w.remove();document.body.appendChild(w)});
@@ -2474,7 +2484,7 @@ function renderAdmin(){
 }
 window.PSH={shell:(a,b)=>shell(a,b),be:()=>BE,toast:m=>toast(m),
   /* lock rule (Binod): only the first unit is free; the rest needs the subscription (paid, code, 3-day trial or teacher) */
-  open:lv=>{const p=BE.prof;if(BE.admin)return true;if(p&&isTrialP(p))return true;
+  open:lv=>{const p=BE.prof;if(BE.admin)return true;if(LOCKED)return false;if(p&&isTrialP(p))return true;
     if(['n3','n4','n5'].includes(lv))return !!(MKC[lv]||(p&&isPaidP(p,lv))||LS.get(codeKey(lv),''));
     return !!(['n3','n4','n5'].some(c=>MKC[c]||(p&&isPaidP(p,c))||LS.get(codeKey(c),'')))},/* N2/N1 not sold yet: open for any subscriber */
   lockCard:lv=>`<section class="card emptyx" style="text-align:center"><div class="ex-ic">🔒</div><h2>Unit 1 is free</h2><p class="muted">The other units open with the subscription.</p></section><a class="subprem" href="#pay" data-subgo="1"><span class="sc-glow" aria-hidden="true"></span><span class="sc-crown" aria-hidden="true">✦</span><div class="sc-txt"><b class="sc-t">Subscription</b><div class="sc-p">¥${['n2','n1'].includes(lv)?'3,000':'2,000'}</div></div><span class="sc-btn">Subscribe <em>→</em></span></a>`};
