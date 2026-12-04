@@ -1325,7 +1325,7 @@ function renderUnlock(){
     const ok=await unlock($('#ucode').value,false);if(!ok){b.disabled=false;b.textContent='🔓 '+t('unlockBtn');$('#uerr').innerHTML=uerrMsg()}else{toast(t('unlocked')+(CODEUNTIL?' · Open until '+fdate(CODEUNTIL):''))}};
 }
 /* ---------- home ---------- */
-const COURSES=[['n5','JLPT N5','入門',1],['n4','JLPT N4','初級',1],['n3','JLPT N3','中級',1],['n2','JLPT N2','中上級',0],['n1','JLPT N1','上級',0],['jft','JFT-Basic','A2',0],['bjt','BJT','Business',0],['ssw','SSW 特定技能','Skills',0],['food','Food 外食','SSW',0],['care','Nursing 介護','SSW',1],['drive','Driving licence','運転免許',1]];
+const COURSES=[['n5','JLPT N5','入門',1],['n4','JLPT N4','初級',1],['n3','JLPT N3','中級',1],['n2','JLPT N2','中上級',0],['n1','JLPT N1','上級',0],['jft','JFT-Basic','A2',0],['bjt','BJT','Business',0],['ssw','SSW 特定技能','Skills',0],['food','Food 外食','SSW',0],['care','Nursing Care','SSW',1],['drive','Driving licence','運転免許',1]];
 const exam=()=>LS.get('exam','n3');
 function typeStats(ty){const qs=D.q.filter(q=>q.t===ty);let done=0,ok=0;qs.forEach(q=>{const v=P.res[qid(q)];if(v!=null){done++;ok+=v}});return{total:qs.length,done,ok}}
 function secStats(types){return types.map(typeStats).reduce((a,b)=>({total:a.total+b.total,done:a.done+b.done,ok:a.ok+b.ok}),{total:0,done:0,ok:0})}
@@ -1392,7 +1392,7 @@ function planCard(done){if(!/^n[1-5]$/.test(exam()))return '';
 
 /* ---------- 2026-12 clear navigation: level → section → item ---------- */
 const LVL=['n5','n4','n3','n2','n1'];
-const SCX=['care','drive'],SCN={care:'Nursing 介護',drive:'Driving licence'};/* special courses run by sc.js (#sc/<id>), own lock key, paid flag users.pu.<id> */
+const SCX=['care','drive'],SCN={care:'Nursing Care',drive:'Driving licence'};/* special courses run by sc.js (#sc/<id>), own lock key, paid flag users.pu.<id> */
 const scGo=x=>{if(SCX.includes(x)&&(COURSES.find(c=>c[0]===x)||[])[3]){location.hash='#sc/'+x;return true}return false};
 const SECL={home:['家','ホーム','Home'],pass:['合','実力チェック','Pass? Try it'],books:['本','教材','Books'],read:['本','教材','Books'],units:['課','宿題','Homework'],uquiz:['課','宿題','Homework'],quiz:['練','練習','Practice'],mock:['試','模試','Mock test'],srs:['札','単語カード','Flashcards'],review:['誤','間違い','Mistakes'],words:['辞','単語帳','Dictionary'],updates:['🔔','お知らせ','Updates'],acc:['人','アカウント','Account'],pay:['¥','お支払い','Payment'],unlock:['✦','サブスクリプション','Subscription'],class:['教','オンライン授業','Online class'],teacher:['師','先生','Teacher']};
 const lvName=()=>(COURSES.find(c=>c[0]===exam())||[0,'JLPT'])[1];
