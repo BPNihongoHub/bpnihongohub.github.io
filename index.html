@@ -1191,7 +1191,8 @@ const UMSG={tlock:'Your account is locked by the teacher. Please contact Binod s
 const uerrMsg=()=>UERR==='locked'?lockMsg():UMSG[UERR]?UMSG[UERR]+(UERR==='signin'?' <a href="#acc">Sign in →</a>':''):t('codeErr');
 function beWait(){return new Promise(r=>{if(BE.ready)return r();let n=0;const iv=setInterval(()=>{if(BE.ready||++n>100){clearInterval(iv);r()}},150)})}
 function devId(){let d=LS.get('devid','');if(!d){d=Math.random().toString(36).slice(2,10)+Date.now().toString(36);LS.set('devid',d)}return d}
-const isAllCode=(K,code)=>!!(K&&K.a&&K.a.includes(code.slice(0,4)));/* one code that opens N3+N4+N5 */
+let ALLK=null;const allIds=async()=>ALLK||(ALLK=await fetch('keys.json').then(r=>r.json()).then(k=>({a:k.a||[]})).catch(()=>({a:[]})));
+const isAllCode=(K,code)=>!!(K&&K.a&&K.a.includes(code.slice(0,4)));/* one code that opens N3+N4+N5+Nursing+Driving */
 async function codeBind(cx,code,all){await beWait();if(!BE.ok||!BE.api||!BE.api.codeGet)return true;if(!BE.user)return 'signin';if(BE.admin)return true;if(LOCKED)return 'tlock';
   const k4=code.slice(0,4);let gen=0;try{gen=((BE.api.codeGen?await BE.api.codeGen():{})[k4])||0}catch(e){}
   const id=(all?'all':cx)+'_'+k4+(gen?'~'+gen:''),dv=devId(),uid=BE.user.uid;
@@ -1220,7 +1221,7 @@ async function unlock0(code,silent,nosave){const cx=DX,K=KEYS;
     mk=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt'])}
   catch(e){if(silent)LS.set(codeKey(cx),'');return false}
   UERR='';const allc=isAllCode(K,code);if(!nosave){const r=await codeBind(cx,code,allc);if(r!==true){UERR=r;if(r!=='signin'&&silent)LS.set(codeKey(cx),'');return false}}/* a typed code belongs to the first account that uses it, max 3 devices */
-  MKC[cx]=mk;if(DX===cx)window.MK=mk;if(allc&&!nosave)['n3','n4','n5'].forEach(c=>{if(!LS.get(codeKey(c),''))LS.set(codeKey(c),code)});
+  MKC[cx]=mk;if(DX===cx)window.MK=mk;if(allc&&!nosave)['n3','n4','n5'].forEach(c=>{if(!LS.get(codeKey(c),''))LS.set(codeKey(c),code)});if(allc&&!nosave)['care','drive'].forEach(id=>{try{if(!localStorage.getItem('rk_sc_'+id+'_code'))localStorage.setItem('rk_sc_'+id+'_code',JSON.stringify(code))}catch(e){}});/* ALL code also opens Nursing + Driving */
   try{const L=await fetch(cx==='n3'?'locked.json':'locked-'+cx+'.json').then(r=>r.json());
     const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(L.iv)},mk,b64d(L.ct));
     const B=JSON.parse(new TextDecoder().decode(raw));
@@ -2396,12 +2397,12 @@ async function stCodesBox(){const el=$('#tSCodes');if(!el||!BE.api.cfgGet)return
   await codeAutoFree();try{(await BE.api.codes()).forEach(x=>U[x.id]=x)}catch(e){}
   let G={},H={};try{G=await BE.api.codeGen()}catch(e){}try{const d=await BE.api.cfgGet('codehist');H=d&&d.d?JSON.parse(d.d):{}}catch(e){}
   const cid=(c,k4)=>c+'_'+k4+(G[k4]?'~'+G[k4]:'');
-  const NM={n5:'N5',n4:'N4',n3:'N3',all:'ALL (N3+N4+N5)'},fm=c=>c.slice(0,4)+'-'+c.slice(4,8)+'-'+c.slice(8);
+  const NM={n5:'N5',n4:'N4',n3:'N3',care:'Nursing 介護',drive:'Driving 運転',all:'ALL (every course)'},fm=c=>c.slice(0,4)+'-'+c.slice(4,8)+'-'+c.slice(8);
   const L=(C[SCT.c]||[]).map((r,i)=>({n:i+1,c:r[0],st:r[1],note:r[2],u:U[cid(SCT.c,r[0].slice(0,4))],h:H[SCT.c+'_'+r[0].slice(0,4)]||[]})),q=SCT.q.toLowerCase();
   const rows=L.filter(x=>!q||(x.c+' '+x.st+' '+(x.u&&x.u.email||'')).toLowerCase().includes(q.replace(/-/g,'')));
   const free=L.filter(x=>!x.u&&x.n>2).length;
   el.innerHTML=`<section class="card"><details ${SCT.open?'open':''} id="scD"><summary><b>🎟 Student codes · ${NM[SCT.c]} (${free} not used)</b></summary>
-  <p class="muted" style="font-size:12px;margin:6px 0">Used = which account (ID) has it, from → until. After 6 months the code ends for that ID and becomes Not used again automatically, so you can give it to a new student (that old ID cannot use it again). Give one unused code to a student. After they sign in and type it, everything of that course opens on their account for 6 months (ALL = N3, N4 and N5 together). One code = one account, max 3 devices.</p>
+  <p class="muted" style="font-size:12px;margin:6px 0">Used = which account (ID) has it, from → until. After 6 months the code ends for that ID and becomes Not used again automatically, so you can give it to a new student (that old ID cannot use it again). Give one unused code to a student. After they sign in and type it, everything of that course opens on their account for 6 months (ALL = N3, N4, N5, Nursing and Driving together). One code = one account, max 3 devices.</p>
   <div class="erow" style="flex-wrap:wrap;gap:6px">${Object.keys(NM).map(k=>`<button class="chip ${k===SCT.c?'on':''}" data-scc="${k}">${NM[k]}</button>`).join('')}</div>
   <button class="btn ghost" id="scX" style="margin:8px 0 0">⬇ Download Excel (who used each code)</button>
   <input id="scQ" placeholder="Search code / student / email" value="${esc(SCT.q)}" style="margin:8px 0;width:100%">
