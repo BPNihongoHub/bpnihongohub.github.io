@@ -670,6 +670,61 @@ details.codebox{margin-top:10px}details.codebox summary{cursor:pointer;color:var
 .storyc .st-lv{font-weight:800;color:var(--gold,#e3a200);margin-bottom:6px}#storyHome .btn{margin-top:10px}
 .clsl{margin:8px 0;padding-left:4px;list-style:none;display:grid;gap:6px}.clscard{display:flex;gap:14px;align-items:center;margin:14px 0;text-decoration:none;color:inherit;border:1.5px solid var(--ai,#2443e8)}.clscard i{font-style:normal;font-size:1.6rem;font-weight:900;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#2443e8,#e5193f);color:#fff}.clscard div{flex:1}.clscard span{display:block;opacity:.8;font-size:.88rem}.clscard em{font-style:normal;font-size:1.3rem}
 .updbar{display:flex;justify-content:flex-end;margin:0 0 6px}.updbtn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:99px;background:#fff;border:1px solid var(--line);font-weight:700;font-size:13px;color:#0a1440;text-decoration:none;box-shadow:0 2px 8px rgba(10,20,64,.08)}.updbtn b{font-size:18px;line-height:1}.updn{background:#e5193f;color:#fff;border-radius:99px;font-size:11px;min-width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;padding:0 5px}
+
+/* 2026-12 clear navigation: level bar, study path, tools, breadcrumb */
+.lvbar{margin:10px 0 12px}
+.lvbar .eyebrow{display:flex;align-items:center;gap:8px}
+.lvnum{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#3527c9,#e81f55);color:#fff;font:800 12px/1 var(--f-ui,inherit);letter-spacing:0}
+.lvrow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}
+.lvb{font:inherit;cursor:pointer;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:16px;padding:12px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:3px;transition:transform .15s,border-color .15s}
+.lvb b{font-size:19px;font-weight:900;letter-spacing:.5px}
+.lvb small{font-size:11px;color:var(--muted);font-weight:700}
+.lvb.sel{border-color:transparent;background:linear-gradient(135deg,#3527c9,#e81f55);color:#fff;box-shadow:0 8px 20px rgba(232,31,85,.28)}
+.lvb.sel small{color:rgba(255,255,255,.85)}
+.lvb.off{opacity:.55}
+.lvb:not(.sel):hover{transform:translateY(-2px);border-color:var(--ai)}
+.lvmore{margin-top:8px;font-size:13px}
+.lvmore summary{cursor:pointer;color:var(--muted);font-weight:700;list-style:none}
+.lvmore summary::-webkit-details-marker{display:none}
+.lvmore .crow{margin-top:8px}
+.hsec2{display:flex;align-items:center;gap:8px;margin:20px 0 4px;font-size:18px;font-weight:900}
+.hsec2 small{font-size:12px;color:var(--muted);font-weight:700;margin-left:auto}
+.hsub{margin:0 0 10px;color:var(--muted);font-size:13.5px}
+.spath{display:grid;gap:10px;padding:0}
+.pstep{position:relative;display:grid;grid-template-columns:auto 52px 1fr auto;align-items:center;gap:12px;padding:14px 14px;border-radius:18px;background:var(--paper);border:1.5px solid var(--line);color:var(--ink);text-decoration:none;transition:transform .15s,border-color .15s}
+.pstep:hover{transform:translateY(-2px);border-color:var(--ai)}
+.pstep .pn{font:900 13px/1 var(--f-ui,inherit);color:var(--muted);width:18px;text-align:center}
+.pstep i{font:900 25px/1 var(--f-jp);font-style:normal;width:52px;height:52px;border-radius:15px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#3527c9,#e81f55)}
+.pstep:nth-child(2) i{background:linear-gradient(135deg,#0f9d8a,#2443e8)}
+.pstep:nth-child(3) i{background:linear-gradient(135deg,#e3a200,#e5193f)}
+.pstep:nth-child(4) i{background:linear-gradient(135deg,#7c3aed,#2443e8)}
+.pstep:nth-child(5) i{background:linear-gradient(135deg,#e5193f,#7c3aed)}
+.pstep b{display:block;font-size:16.5px;font-weight:900}
+.pstep b em{white-space:nowrap;font-style:normal;font-size:13px;font-weight:700;color:var(--muted);margin-left:6px}
+.pstep span{display:block;font-size:13px;color:var(--muted);line-height:1.4;margin-top:2px}
+.pstep .pm{display:inline-block;margin-top:5px;font-size:11.5px;font-weight:800;color:var(--ai);background:var(--ai-soft);border-radius:999px;padding:2px 9px}
+.pstep>em{font-style:normal;font-size:20px;color:var(--muted)}
+.pstep::after{content:"";position:absolute;left:23px;bottom:-12px;width:2px;height:12px;background:var(--line)}
+.pstep:last-child::after{display:none}
+.tools4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tools4 a{display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 4px;border-radius:16px;background:var(--paper);border:1.5px solid var(--line);text-decoration:none;color:var(--ink);text-align:center;position:relative}
+.tools4 a:hover{border-color:var(--ai)}
+.tools4 i{font:800 21px/1 var(--f-jp);font-style:normal;width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:var(--ai-soft);color:var(--ai)}
+.tools4 b{font-size:13px;font-weight:800;line-height:1.15}
+.tools4 small{font-size:10.5px;color:var(--muted);line-height:1.2}
+.tools4 .cnt{position:absolute;top:6px;right:8px;min-width:18px;height:18px;border-radius:9px;background:#e5193f;color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 5px}
+@media(max-width:380px){.tools4{grid-template-columns:repeat(2,1fr)}}
+.crumb{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:13px;font-weight:700;margin:10px 0 0;color:var(--muted)}
+.crumb a{color:var(--muted);text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--paper)}
+.crumb a:hover{color:var(--ink);border-color:var(--ai)}
+.crumb .lv{color:#fff;border-color:transparent;background:linear-gradient(135deg,#3527c9,#e81f55)}
+.crumb b{color:var(--ink)}
+.nextstep{display:flex;align-items:center;gap:12px;margin:18px 0 6px;padding:14px 16px;border-radius:18px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#3527c9,#e81f55)}
+.nextstep small{display:block;font-size:11.5px;opacity:.85;font-weight:700;letter-spacing:.5px}
+.nextstep b{font-size:16px}
+.nextstep em{margin-left:auto;font-style:normal;font-size:22px}
+.bkhead{margin:16px 0 8px;font-size:14px;font-weight:900;color:var(--muted);letter-spacing:.3px}
+.bcard.bfree{border-color:#14a37f}
 </style>
 <div id="app"><div class="loginwrap"><div class="aur a1"></div><div class="aur a2"></div></div></div>
 <div id="toast" class="toast" hidden></div>
@@ -1114,20 +1169,18 @@ function stBar(active){/* site-wide account notice: verify email / trial days le
   if(!m)return '';const k='stbar_'+c+'_'+new Date().toDateString()+'_'+m.slice(0,2);if(LS.get(k,0))return '';
   return `<div class="stbar ${cls}" id="stbar"><a href="${h}">${esc(m)} →</a><button aria-label="Close" data-k="${k}">✕</button></div>`}
 function shell(active,inner){
-  HEN=true;const tabs=[['home','家',t('navHome')],['pass','合','Pass? Try it'],['quiz','練',t('navQuiz')],['mock','試',t('navMock')],['srs','札',t('navSrs')],['review','誤',t('navRev')],['words','辞',t('navWords')]];
-  if(['n3','n4','n5'].includes(exam()))tabs.splice(1,0,['units','課',ut('nav')]);
-  if(['n3','n4','n5'].includes(exam()))tabs.push(['books','本',bt('lib')]);
+  HEN=true;const uB=['n3','n4','n5'].includes(exam()),tabs=[['home','家','Home'],['pass','合','Pass? Try it'],uB&&['books','本','Books'],uB&&['units','課','Homework'],['quiz','練','Practice'],['mock','試','Mock test'],['srs','札','Flashcards'],['review','誤','Mistakes'],['words','辞','Dictionary']].filter(Boolean);
   if(BE.admin)tabs.push(['teacher','師',at('tT')]);
   if(isOwner)tabs.push(['admin','管',t('navAdmin')]);HEN=false;
   const lnk=([h,k,s])=>`<a href="#${h}" class="${h===active?'on':''}" ${h===active?'aria-current="page"':''}><i aria-hidden="true">${k}</i><span>${s}</span></a>`;
   const nav=cls=>`<nav class="${cls}">${tabs.map(lnk).join('')}</nav>`;
-  const mainT=tabs.filter(x=>['home','pass','units','quiz','mock'].includes(x[0])),moreT=tabs.filter(x=>!mainT.includes(x));
+  const mainT=tabs.filter(x=>(uB?['home','books','units','quiz','mock']:['home','pass','quiz','mock','srs']).includes(x[0])),moreT=tabs.filter(x=>!mainT.includes(x));
   const bnav=`<nav class="bnav">${mainT.map(lnk).join('')}<button class="${moreT.some(x=>x[0]===active)?'on':''}" id="moreBtn" aria-expanded="false"><i aria-hidden="true">⋯</i><span>${LANGS[LI][0]==='ne'?'More':MORE[LANGS[LI][0]]||'More'}</span></button></nav><div class="moresheet" id="moreSheet" hidden><div class="ms-in">${moreT.map(lnk).join('')}</div></div>`;
   $('#app').innerHTML=`<header class="top"><div class="in"><a class="brand" href="#home">${hanko('hk')}<div><b>BP Nihongo <em>Hub</em></b><small>日本語 · <strong>JLPT</strong></small></div></a>
   <div class="tools">${langSel('langTop')}<button class="iconbtn" id="themeBtn" aria-label="${t('theme')}">◐</button><a class="iconbtn accbtn ${BE.user?'in':''}" href="#acc" aria-label="${at('acc')}">${BE.user?esc(((BE.prof&&BE.prof.name)||BE.user.email||'?').trim().charAt(0).toUpperCase()||'人'):'人'}</a>${UNL?'':`<a class="iconbtn lockbtn" href="#unlock" aria-label="${t('unlockT')}">🔒</a>`}</div>
-  ${nav('tabs')}</div></header>${stBar(active)}<main class="wrap">${inner}</main>
+  ${nav('tabs')}</div></header>${stBar(active)}${crumbBar(active==='books'&&(location.hash||'')==='#read'?'read':active)}<main class="wrap">${inner}${nextStep(active)}</main>
   <footer class="wrap foot-note">© BP Nihongo Hub · Binod Paudel · <a href="lists/" style="color:inherit">Free JLPT N5–N1 lists</a> · <a href="legal.html" style="color:inherit">Terms · Privacy · 特定商取引法</a></footer>${bnav}`;
-  bindLang('langTop');
+  bindLang('langTop');$$('[data-tolv]').forEach(a=>a.onclick=e=>{e.preventDefault();location.hash='#home';setTimeout(()=>{const c=$('#courses');if(c)c.scrollIntoView({behavior:'smooth',block:'start'})},60)});
   const sb=$('#stbar button');if(sb)sb.onclick=()=>{LS.set(sb.dataset.k,1);sb.parentNode.remove()};
   const mb=$('#moreBtn'),ms=$('#moreSheet');if(mb){mb.onclick=e=>{e.stopPropagation();ms.hidden=!ms.hidden;mb.setAttribute('aria-expanded',!ms.hidden)};ms.onclick=e=>{if(e.target===ms)ms.hidden=true};ms.querySelectorAll('a').forEach(x=>x.onclick=()=>{ms.hidden=true})}
   $('#themeBtn').onclick=()=>{const dark=matchMedia('(prefers-color-scheme: dark)').matches;const cur=document.documentElement.getAttribute('data-theme')||'dark';setTheme(cur==='dark'?'light':'dark')};
@@ -1235,6 +1288,36 @@ function planCard(done){if(!/^n[1-5]$/.test(exam()))return '';
    left?(need>150?`Short time: do <b>${daily} questions a day</b>, red (important) items first, and a mock test every few days. 時間が少ない！`:`Plan: <b>${daily} questions a day</b> to finish all ${total} by ${ymd(new Date(Date.now()+study*864e5))}, then mock tests + mistakes in the last ${rsv} day(s).`):'You have done every question. Now: mock tests + mistakes every day.';
   return `<section class="card plancard"><div class="pc-l"><div class="pc-big">${Math.max(0,days)}<small>days</small></div><span>${esc(PAYC())} · ${ymd(d)}</span></div>
    <div class="pc-r"><b>📅 Study plan · 学習プラン</b><p>${msg}</p><div class="erow">${days>7&&left?`<button class="btn grad" id="pcGoal" data-g="${daily}">Set ${daily}/day as my goal</button>`:''}<label class="pc-date">Exam date <input type="date" id="pcDate" value="${ymd(d)}"></label></div></div></section>`}
+
+/* ---------- 2026-12 clear navigation: level → section → item ---------- */
+const LVL=['n5','n4','n3','n2','n1'];
+const SECL={home:['家','ホーム','Home'],pass:['合','実力チェック','Pass? Try it'],books:['本','教材','Books'],read:['本','教材','Books'],units:['課','宿題','Homework'],uquiz:['課','宿題','Homework'],quiz:['練','練習','Practice'],mock:['試','模試','Mock test'],srs:['札','単語カード','Flashcards'],review:['誤','間違い','Mistakes'],words:['辞','単語帳','Dictionary'],updates:['🔔','お知らせ','Updates'],acc:['人','アカウント','Account'],pay:['¥','お支払い','Payment'],unlock:['🔓','コードで開く','Unlock'],class:['教','オンライン授業','Online class'],teacher:['師','先生','Teacher']};
+const lvName=()=>(COURSES.find(c=>c[0]===exam())||[0,'JLPT'])[1];
+function levelBar(){const cur=exam(),others=COURSES.filter(c=>!LVL.includes(c[0]));
+  return `<section class="lvbar" id="courses"><div class="eyebrow"><span class="lvnum">1</span>レベルを選ぶ · Choose your level</div>
+  <div class="lvrow">${LVL.map(k=>{const c=COURSES.find(x=>x[0]===k)||[k,k.toUpperCase(),'',0];return `<button class="lvb ${cur===k?'sel':''} ${c[3]?'':'off'}" data-exam="${k}" aria-pressed="${cur===k}"><b>${k.toUpperCase()}</b><small>${c[3]?esc(c[2]):'Soon'}</small></button>`}).join('')}</div>
+  <details class="lvmore" ${LVL.includes(cur)?'':'open'}><summary>＋ Other courses (JFT-Basic, BJT, 特定技能, 介護…)</summary><div class="crow">${others.map(([k,n,sub,on])=>`<button class="course ${on?'on':''} ${cur===k?'sel':''}" data-exam="${k}" aria-pressed="${cur===k}"><b>${n}</b><small>${sub}</small><span class="st">${on?t('open'):t('soon')}</span></button>`).join('')}</div></details>
+  ${(COURSES.find(c=>c[0]===cur)||[0,0,0,1])[3]?'':`<div class="card soonnote">${t('soonNote',{c:(COURSES.find(c=>c[0]===cur)||[])[1]})}</div>`}</section>`}
+function studyPath(){const ex=exam(),uB=['n3','n4','n5'].includes(ex),res=LS.get('ures',{});
+  const uDone=Object.keys(res).filter(k=>(ex==='n3'?/^[kvg]\d/.test(k):k.startsWith(ex))&&res[k].b>=35).length,uTot=ex==='n3'?60:ex?60:0;
+  const nb=BK?Object.values(BK).filter(bOf).length:0;if(!BK&&uB)loadBooks().then(()=>{if(location.hash===''||location.hash==='#home')render()});
+  const done=Object.keys(P.res).length,tot=D.total||D.q.length;
+  const steps=[['pass','合','実力チェック','Pass? Try it','See which kanji, words and grammar you already know. Tap any item to learn it.',''],
+    uB&&['books','本','教材を読む','Books','Read the unit books: kanji, vocabulary and grammar, with Nepali meanings.',nb?nb+' books':''],
+    uB&&['units','課','宿題','Homework','After each unit, do its 50-question test. 70% = pass.',`✓ ${uDone} units passed`],
+    ['quiz','練','練習','Practice','Model question sets, 10 questions at a time, with explanations.',`${done} / ${tot} done`],
+    ['mock','試','模試','Mock test','A full timed exam, just like the real JLPT.','']].filter(Boolean);
+  return `<h2 class="hsec2"><span class="lvnum">2</span>勉強の順番 · How to study<small>${esc(lvName())}</small></h2><p class="hsub">Follow these steps from top to bottom.</p>
+  <div class="spath">${steps.map(([h,g,ja,en,d,m],i)=>`<a class="pstep" href="#${h}"><span class="pn">${i+1}</span><i>${g}</i><div><b>${ja}<em>${en}</em></b><span>${d}</span>${m?`<span class="pm">${m}</span>`:''}</div><em>→</em></a>`).join('')}</div>`}
+function toolsRow(){const due=SR.due().length,weak=Object.values(P.res).filter(v=>v===0).length;
+  const it=(h,g,ja,en,c)=>`<a href="#${h}"><i>${g}</i><b>${ja}</b><small>${en}</small>${c?`<span class="cnt">${c>99?'99+':c}</span>`:''}</a>`;
+  return `<h2 class="hsec2"><span class="lvnum">3</span>便利なツール · Helpful tools</h2><nav class="tools4" aria-label="Tools">${it('srs','札','単語カード','Flashcards',due)}${it('review','誤','間違い','Mistakes',weak)}${it('words','辞','単語帳','Dictionary',0)}${it('class','教','授業','Online class',0)}</nav>`}
+function crumbBar(active){if(active==='home')return '';const L=SECL[active];if(!L)return '';
+  return `<nav class="crumb wrap" aria-label="You are here"><a href="#home">家 Home</a><span>›</span><a class="lv" href="#home" data-tolv="1">${esc(lvName())}</a><span>›</span><b>${L[0]} ${L[1]} · ${L[2]}</b></nav>`}
+const NEXTS={pass:'books',books:'units',units:'quiz',quiz:'mock'};
+function nextStep(active){const h=(location.hash||'#home').slice(1);if(h!==active||!NEXTS[active])return '';let n=NEXTS[active];
+  if(!['n3','n4','n5'].includes(exam())&&active==='pass')n='quiz';const L=SECL[n];
+  return `<a class="nextstep" href="#${n}"><div><small>NEXT STEP · 次へ</small><b>${L[0]} ${L[1]} · ${L[2]}</b></div><em>→</em></a>`}
 function renderHome(){
   const k=secStats(KANJI_T),m=secStats(MEAN_T);const done=k.done+m.done,ok=k.ok+m.ok;
   const weak=Object.values(P.res).filter(v=>v===0).length,tcount=P.log[today()]||0;
@@ -1242,15 +1325,13 @@ function renderHome(){
   const pct=s=>s.total?Math.round(s.done/s.total*100):0;const due=SR.due().length;
   const bars=ALL_T.map(ty=>{const s=typeStats(ty);const a=s.done?Math.round(s.ok/s.done*100):0;return `<div class="brow"><span>${TL[ty]}<small>${TN(ty)}</small></span><div class="bar"><i style="width:${a}%;background:${!s.done?'var(--line)':a<60?'var(--shu)':a<80?'var(--gold)':'var(--ok)'}"></i></div><b>${s.done?a+'%':'–'}</b></div>`}).join('');
   const weakest=ALL_T.map(ty=>({ty,s:typeStats(ty)})).filter(x=>x.s.done>=5).sort((a,b)=>a.s.ok/a.s.done-b.s.ok/b.s.done)[0];
-  HJ=true;const HH=`<div class="updbar"><a class="updbtn" href="#updates" aria-label="Updates"><span class="updn" id="updN" hidden></span>Updates <b>⋮</b></a></div><section class="courses" id="courses"><div class="eyebrow">${t('courses')}</div><div class="crow">${COURSES.map(([k,n,sub,on])=>`<button class="course ${on?'on':''} ${exam()===k?'sel':''}" data-exam="${k}" aria-pressed="${exam()===k}"><b>${n}</b><small>${sub}</small><span class="st">${on?t('open'):t('soon')}</span></button>`).join('')}</div>${(COURSES.find(c=>c[0]===exam())||[0,0,0,1])[3]?'':`<div class="card soonnote">${t('soonNote',{c:(COURSES.find(c=>c[0]===exam())||[])[1]})}</div>`}</section>${UNL?'':`<section class="card unlockcard"><div><b>🎁 ${t('freeDemo')}</b><p>${t('lockedN',{n:(D.sets||[]).length-(D.free||[]).length})}${SHOWPRICE?' · N5–N3 ¥2,000 · N2–N1 ¥3,000':''}</p></div><a class="btn grad" href="#unlock">🔓 ${t('unlockBtn')}</a></section>`}${homeTop()}
+  HJ=true;const HH=`<div class="updbar"><a class="updbtn" href="#updates" aria-label="Updates"><span class="updn" id="updN" hidden></span>Updates <b>⋮</b></a></div>${levelBar()}${UNL?'':`<section class="card unlockcard"><div><b>🎁 ${t('freeDemo')}</b><p>${t('lockedN',{n:(D.sets||[]).length-(D.free||[]).length})}${SHOWPRICE?' · N5–N3 ¥2,000 · N2–N1 ¥3,000':''}</p></div><a class="btn grad" href="#unlock">🔓 ${t('unlockBtn')}</a></section>`}${studyPath()}${toolsRow()}<section class="card instcard" id="instHome"></section><h2 class="hsec2"><span class="lvnum">4</span>今日の勉強 · My progress</h2>
   <section class="dash"><div class="d-top"><div class="d-l"><div class="h-hello">${t('hello')}${me()?', <b>'+esc(me())+'</b>':''} 👋</div><h1>${t('goalT',{n:S.goal})}</h1>
    <div class="row d-btns"><button class="btn light" data-go="kanji">${t('startP')} →</button><a class="btn glass" href="#mock">${t('navMock')}</a></div></div>
    <div class="d-r">${ring(tcount,S.goal,t('today'))}<label class="d-goal">${t('goalL')} <select id="goalSel" class="glass">${[...new Set([10,20,30,50,100,+S.goal])].sort((a,b)=>a-b).map(g=>`<option ${g==S.goal?'selected':''}>${g}</option>`).join('')}</select></label></div></div>
-   <div class="d-stats"><div><b>${done}</b><span>${t('stDone')}</span></div><div><b>${done?Math.round(ok/done*100):0}%</b><span>${t('stAcc')}</span></div><div><b>${streak()}🔥</b><span>${t('stStreak')}</span></div><a href="#review"><b>${weak}</b><span>${t('stWeak')}</span></a></div></section>${planCard(done)}${/^n[1-5]$/.test(exam())?'<section class="card lbcard" id="lbHome"></section>':''}<section class="card instcard" id="instHome"></section>
-  <h2 class="hsech"><i>試</i>${ut('setsH')}<small>${D.total||D.q.length} 問</small></h2>
-  <div class="setgrid">${[['kanji','漢','STEP 1',t('kanji'),k],['mean','語','STEP 2',t('mean'),m],...[['gram','文',GRAM_T],['read','読',READ_T],['listen','聴',LISTEN_T]].map(([kk,g,T],x)=>[kk,g,'STEP '+(x+3),t(kk),secStats(T)])].filter(r=>r[4].total).map(([kk,g,st,ti,s])=>`<button class="card setc" data-go="${kk}"><span class="sg">${g}</span><small>${st}</small><b>${ti}</b><span class="sn">${s.total} 問</span><span class="sbar"><i style="width:${pct(s)}%"></i></span><span class="sp">${s.done}/${s.total} · ${pct(s)}%</span></button>`).join('')}</div>
-  ${['n3','n4','n5'].includes(exam())?hwHome()+booksHome():''}
-  <a class="card clscard" href="#class"><i>教</i><div><b>Online class with Binod Sensei</b><span>Live lessons in Nepali · JLPT, JFT, 介護 · send a request</span></div><em>→</em></a><section id="storyHome" class="revhome"></section><section id="revHome" class="revhome"></section>
+   <div class="d-stats"><div><b>${done}</b><span>${t('stDone')}</span></div><div><b>${done?Math.round(ok/done*100):0}%</b><span>${t('stAcc')}</span></div><div><b>${streak()}🔥</b><span>${t('stStreak')}</span></div><a href="#review"><b>${weak}</b><span>${t('stWeak')}</span></a></div></section>${planCard(done)}${/^n[1-5]$/.test(exam())?'<section class="card lbcard" id="lbHome"></section>':''}
+
+  <section id="storyHome" class="revhome"></section><section id="revHome" class="revhome"></section>
   <div class="grid2">
    <section class="card wotd"><div class="eyebrow">${t('wotd')} · 今日の単語</div><div class="w">${esc(w[0])}</div><div class="r">${esc(w[1])}</div><div class="mn"><span class="tag">NE</span>${esc(w[2])}</div><div class="mn"><span class="tag">EN</span>${esc(w[3])}</div>
    <div class="row" style="margin-top:12px"><button class="speak inv" data-say="${esc(w[1])}">▶ ${t('say')}</button><button class="speak inv" data-kanji="${esc(w[0])}">漢 ${t('kcard')}</button></div></section>
@@ -1258,7 +1339,7 @@ function renderHome(){
   </div>
   <section class="card chart"><div class="eyebrow">${t('chartT')}</div>${bars}
    <p style="margin:10px 0 0;font-size:14px">${weakest?`${t('weak')} <b style="color:var(--shu)">${TL[weakest.ty]}${TN(weakest.ty)?' ('+TN(weakest.ty)+')':''}</b> · <button class="linkbtn" data-type-go="${weakest.ty}">${t('practiceThis')}</button>`:t('weakHint')}</p></section>
-  <section class="card badges"><div class="eyebrow">${t('badgesT')}</div>${(k.done>=k.total&&k.ok/k.total>=.7)?`<button class="btn red" data-cert="kanji" style="margin:10px 8px 0 0">${t('certK')}</button>`:''}${(m.done>=m.total&&m.ok/m.total>=.7)?`<button class="btn red" data-cert="mean" style="margin:10px 0 0">${t('certM')}</button>`:''}<p class="note" style="margin:8px 0 0">${t('certRule')}</p><div class="bgrid">${badges().map(([i,s,on])=>`<div class="badge ${on?'on':''}" title="${esc(s)}"><span>${i}</span><small>${s}</small></div>`).join('')}</div></section>${homeCards()}`;HJ=false;shell('home',HH);
+  <section class="card badges"><div class="eyebrow">${t('badgesT')}</div>${(k.done>=k.total&&k.ok/k.total>=.7)?`<button class="btn red" data-cert="kanji" style="margin:10px 8px 0 0">${t('certK')}</button>`:''}${(m.done>=m.total&&m.ok/m.total>=.7)?`<button class="btn red" data-cert="mean" style="margin:10px 0 0">${t('certM')}</button>`:''}<p class="note" style="margin:8px 0 0">${t('certRule')}</p><div class="bgrid">${badges().map(([i,s,on])=>`<div class="badge ${on?'on':''}" title="${esc(s)}"><span>${i}</span><small>${s}</small></div>`).join('')}</div></section>`;HJ=false;shell('home',HH);
   $$('[data-exam]').forEach(b=>b.onclick=()=>{LS.set('exam',b.dataset.exam);render()});
   if(window.updCount)updCount().then(n=>{const e=$('#updN');if(e&&n){e.textContent=n;e.hidden=false}}).catch(()=>{});
   $$('[data-go]').forEach(b=>b.onclick=()=>{Object.assign(Q.sel,{sec:b.dataset.go,set:'all',type:'all'});Q.auto=true;if(location.hash==='#quiz')render();else location.hash='#quiz'});
@@ -1633,7 +1714,9 @@ async function renderBooks(){
   const SS=BSECS();if(!SS.includes(BS.sec))BS.sec=SS[0]||'k';const sec=BS.sec,list=Object.entries(BK).filter(([,b])=>bOf(b)&&b.sec===sec);
   shell('books',`<section class="card uhero"><div class="eyebrow">LIBRARY · 教材</div><h1>${bt('lib')}</h1><p class="muted">${bt('libS')}</p><p class="cpnote">🔒 ${bt('cp')}</p></section>
   <div class="usecs bsecs" role="tablist">${SS.map(s=>`<button role="tab" aria-selected="${s===sec}" class="usec ${s===sec?'on':''}" data-bs="${s}"><b>${BICON[s]} ${bt(s)}</b></button>`).join('')}</div>
-  <div class="bkgrid">${list.map(([id,b])=>`<button class="card bcard ${b.e&&!window.MK?'blk':'bok'}" data-bid="${id}"><b>${esc(b.t)}</b>${b.sub?`<small>${esc(b.sub)}</small>`:''}<span>${b.n} ${bt('pages')}</span><i class="btag">${b.e&&!window.MK?'🔒 Locked':'✅ Open'}</i></button>`).join('')}</div>`);
+  ${(()=>{const card=([id,b])=>`<button class="card bcard ${b.e&&!window.MK?'blk':'bok'} ${b.e?'':'bfree'}" data-bid="${id}"><b>${esc(b.t)}</b>${b.sub?`<small>${esc(b.sub)}</small>`:''}<span>${b.n} ${bt('pages')}</span><i class="btag">${b.e&&!window.MK?'🔒 Locked':b.e?'✅ Open':'🎁 Free'}</i></button>`;
+    const isU=([,b])=>/(Unit|Lesson) \d+$/.test(b.t),full=list.filter(x=>!isU(x)),units=list.filter(isU);
+    return (full.length?`<h3 class="bkhead">Full books · 一冊の本</h3><div class="bkgrid">${full.map(card).join('')}</div>`:'')+(units.length?`<h3 class="bkhead">Unit by unit · ユニット別 (${units.length})</h3><div class="bkgrid">${units.map(card).join('')}</div>`:'')})()}`);
   $$('[data-bs]').forEach(x=>x.onclick=()=>{BS.sec=x.dataset.bs;renderBooks()});
   $$('[data-bid]').forEach(x=>x.onclick=()=>{BS.id=x.dataset.bid;location.hash='#read'});
 }
