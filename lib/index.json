@@ -1,0 +1,118 @@
+[
+{
+"id": "n3-vocab",
+"c": "n3",
+"kind": "vocab",
+"t": "N3 Vocabulary Book",
+"g": "語",
+"src": "JLPT N3 Vocabulary With Nepali · Part 1 (Lessons 1–12) + Part 2 (Lessons 13–24)",
+"pdf": "vp1",
+"units": 24,
+"items": 3355
+},
+{
+"id": "n3-kanji",
+"c": "n3",
+"kind": "kanji",
+"t": "N3 Kanji Book",
+"g": "漢",
+"src": "Real JLPT N3 exam kanji questions (Kanji list · 322 words)",
+"pdf": "kbk",
+"units": 12,
+"items": 322
+},
+{
+"id": "n3-kweek",
+"c": "n3",
+"kind": "kw",
+"t": "N3 Kanji Weekly Book",
+"g": "週",
+"src": "Soumatome N3 Kanji (Weeks 1–6) · own words & Nepali",
+"pdf": "kwk",
+"units": 6,
+"items": 209
+},
+{
+"id": "n3-grammar",
+"c": "n3",
+"kind": "grammar",
+"t": "N3 Grammar Book",
+"g": "文",
+"src": "Binod sensei's N3 Grammar Short (Lessons 1–24)",
+"pdf": "gbk",
+"units": 24,
+"items": 211
+},
+{
+"id": "n5-vocab",
+"c": "n5",
+"kind": "vocab",
+"t": "N5 Vocabulary Book",
+"g": "語",
+"src": "Minna no Nihongo I (Lessons 1–25) · own words & Nepali",
+"pdf": "5v01",
+"pdfu": "5v",
+"units": 25,
+"items": 873
+},
+{
+"id": "n5-kanji",
+"c": "n5",
+"kind": "kanji5",
+"t": "N5 Kanji Book",
+"g": "漢",
+"src": "Minna no Nihongo I (Lessons 1–25) · own words & Nepali · kanji",
+"pdf": "5k01",
+"pdfu": "5k",
+"units": 10,
+"items": 102
+},
+{
+"id": "n5-grammar",
+"c": "n5",
+"kind": "grammar",
+"t": "N5 Grammar Book",
+"g": "文",
+"src": "Minna no Nihongo I (Lessons 1–25) · own words & Nepali",
+"pdf": "5g01",
+"pdfu": "5g",
+"units": 25,
+"items": 104
+},
+{
+"id": "n4-vocab",
+"c": "n4",
+"kind": "vocab",
+"t": "N4 Vocabulary Book",
+"g": "語",
+"src": "Minna no Nihongo II (Lessons 26–50) · own words & Nepali",
+"pdf": "4v01",
+"pdfu": "4v",
+"units": 25,
+"items": 1157
+},
+{
+"id": "n4-kanji",
+"c": "n4",
+"kind": "kanji5",
+"t": "N4 Kanji Book",
+"g": "漢",
+"src": "Minna no Nihongo II (Lessons 26–50) · own words & Nepali · kanji",
+"pdf": "4k01",
+"pdfu": "4k",
+"units": 10,
+"items": 144
+},
+{
+"id": "n4-grammar",
+"c": "n4",
+"kind": "grammar",
+"t": "N4 Grammar Book",
+"g": "文",
+"src": "Minna no Nihongo II (Lessons 26–50) · own words & Nepali",
+"pdf": "4g01",
+"pdfu": "4g",
+"units": 25,
+"items": 95
+}
+]

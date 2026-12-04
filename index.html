@@ -726,6 +726,18 @@ details.codebox{margin-top:10px}details.codebox summary{cursor:pointer;color:var
 .bkhead{margin:16px 0 8px;font-size:14px;font-weight:900;color:var(--muted);letter-spacing:.3px}
 .bcard.bfree{border-color:#14a37f}
 
+.libgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));margin-bottom:14px}.libnote{margin:-4px 0 10px}
+.libc{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit}.libc>i{font:700 26px 'Noto Serif JP',serif;width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#0a1440,#2443e8);color:#ffd76a;font-style:normal}.libc div{flex:1;display:flex;flex-direction:column;gap:2px}.libc span{font-size:12px;color:var(--mut,#667)}.libc em{font-style:normal;color:#e3a200;font-weight:800}
+.lsrc{color:#c98a00;font-size:12.5px}.ltabs{display:flex;gap:8px;margin:0 0 12px}.ltabs .usec{flex:1;min-width:0;padding:10px 6px;text-align:center}.libhd h1{margin:2px 0}.lchips{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}.lchips .chip{flex:none}
+.libuh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.libuh h2{margin:0;font-size:18px}
+.libtbl{overflow-x:auto}.libtbl table{width:100%;border-collapse:collapse;font-size:14px}.libtbl th{text-align:left;font-size:12px;color:#556;border-bottom:2px solid #e3a200;padding:6px}.libtbl td{border-top:1px solid rgba(120,130,170,.18);padding:7px 6px;vertical-align:middle}
+.jw{font-size:17px;font-weight:700}.jw.imp,b.imp{color:#e5193f}.ne{font-family:'Noto Sans Devanagari',sans-serif}.en{color:#667;font-size:13px}
+.lk .lkh{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.lk .n,.lg .n,.ltq .n{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:8px;background:#ffd76a;color:#0a1440;font-weight:800;font-size:12px;margin-right:6px}
+.kbig{font:700 40px 'Noto Serif JP',serif;color:#e5193f;width:62px;height:62px;display:grid;place-items:center;border-radius:12px;background:rgba(229,25,63,.07)}.rd i{font-style:normal;background:#0a1440;color:#ffd76a;border-radius:4px;padding:0 4px;font-size:11px;margin-right:3px}
+.lrel{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:4px 14px}.lrel li{display:flex;gap:10px;align-items:baseline;border-bottom:1px dotted rgba(120,130,170,.3);padding:3px 0}.lrel .jw{font-size:15px}
+.lex{background:rgba(36,67,232,.06);border-radius:10px;padding:8px 10px;margin:10px 0 0}.lex span{background:#2443e8;color:#fff;border-radius:4px;padding:0 5px;font-size:11px;margin-right:6px}
+.lg h3{margin:0 0 4px;font-size:18px}.gm{font-weight:700;color:#c98a00}.gcore{margin:6px 0;padding-left:20px}.gbox{border:1px solid rgba(120,130,170,.25);border-radius:10px;padding:8px 10px;margin:8px 0}.gbox>b{display:inline-block;background:#0a1440;color:#ffd76a;border-radius:6px;padding:1px 8px;font-size:12px;margin-bottom:4px}.gbox table{border-collapse:collapse;width:100%}.gbox td{padding:4px 6px;border-top:1px dotted rgba(120,130,170,.3)}.gex{margin:4px 0;padding-left:22px}.gex li{margin:4px 0}.gex small,.gmist small{color:#667;font-family:'Noto Sans Devanagari',sans-serif}.gmist s{color:#e5193f}
+.ltsc{display:flex;gap:12px;align-items:center;flex-wrap:wrap;position:sticky;top:64px;z-index:5}.ltsc b{font-size:22px;color:#2443e8}.ltq p{margin:0 0 8px;font-size:16px}.lto{display:flex;flex-wrap:wrap;gap:6px}.lto .chip.lok{background:#18a058;color:#fff;border-color:#18a058}.lto .chip.lng{background:#e5193f;color:#fff;border-color:#e5193f}
 /* 2026-12 premium polish */
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:no-preference){
@@ -1230,6 +1242,7 @@ function render(){
   if(r==='units')return renderUnits();
   if(r==='books')return renderBooks();
   if(r==='read')return renderRead();
+  if(r.startsWith('lib/'))return renderLib(r.slice(4));
   if(r==='uquiz')return US.inPage?uPage():renderUnits();
   if(r==='quiz'&&Q.list.length&&Q.inPage&&Q.mode==='normal')return renderPage();
   (views[r]||renderHome)();
@@ -1840,10 +1853,69 @@ async function loadBooks(){if(BK)return;try{BK=await fetch('books/books.json').t
 const BICON={k:'漢',v:'語',g:'文',b:'練'};
 const bOf=b=>(b.x||'n3')===dxOf();const BSECS=()=>['k','v','g','b'].filter(s=>!BK||Object.values(BK).some(b=>bOf(b)&&b.sec===s)).filter(s=>BK||dxOf()==='n3'||s!=='b');
 function booksHome(){if(!BK)loadBooks().then(()=>{if(location.hash===''||location.hash==='#home')render()});return `<section class="hwsec"><h2 class="hsech"><i>本</i>${bt('lib')}</h2><div class="hwgrid">${BSECS().map(s=>`<a class="card hwc" href="#books" data-bsec="${s}"><i>${BICON[s]}</i><b>${bt(s)}</b><span>${bt('read')} →</span></a>`).join('')}</div></section>`}
+/* ---------- Study by book (2026-12-04): each book's content shown separately, "Made from" label.
+   lib/index.json + lib/<id>.json (unit 1 public, rest AES-GCM with the course key). Builder: raku-nihongo/website-lib/build.py ---------- */
+let LIBI=null;const LIBC={},LBS={u:0,tab:'s'};
+async function loadLibIdx(){if(LIBI)return LIBI;try{LIBI=await fetch('lib/index.json').then(r=>r.json())}catch(e){LIBI=[]}return LIBI}
+const LKIND={vocab:'Meaning · 語彙',kanji:'Kanji · 漢字',kw:'Kanji · 漢字',kanji5:'Kanji · 漢字',grammar:'Grammar · 文法'};
+const LUNIT=k=>k==='grammar'?'grammar points':k==='vocab'?'words':'kanji';
+function libSection(){if(!LIBI){loadLibIdx().then(()=>{if(location.hash==='#books')renderBooks()});return ''}
+  const L=LIBI.filter(b=>b.c===dxOf());if(!L.length)return '';
+  return `<h3 class="bkhead">📚 Study by book · 本で勉強</h3><p class="muted libnote">Every book separately: what is inside, a test, and the PDF. Unit 1 is free.</p><div class="libgrid">${L.map(b=>`<a class="card libc" href="#lib/${b.id}"><i>${b.g}</i><div><b>${esc(b.t)}</b><small class="lsrc">Made from: ${esc(b.src)}</small><span>${LKIND[b.kind]||''} · ${b.units} units · ${b.items} ${LUNIT(b.kind)}</span></div><em>→</em></a>`).join('')}</div>`}
+async function libUnits(id){let B=LIBC[id];if(!B){B=LIBC[id]=await fetch('lib/'+id+'.json').then(r=>r.json());B.U=[B.u1]}
+  if(B.U.length===1&&window.MK&&B.ut.length>1)try{const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(B.enc.iv)},window.MK,b64d(B.enc.ct));B.U=[B.u1,...JSON.parse(new TextDecoder().decode(pt))]}catch(e){}
+  return B}
+function rbW(w,r){if(!r||r===w)return esc(w);let a=[...w],b=[...r],pre='',suf='';const K=/[㐀-鿿々]/;
+  while(a.length&&b.length&&a[a.length-1]===b[b.length-1]&&!K.test(a[a.length-1])){suf=a.pop()+suf;b.pop()}
+  while(a.length&&b.length&&a[0]===b[0]&&!K.test(a[0])){pre+=a.shift();b.shift()}
+  if(!a.length||!b.length||!a.some(c=>K.test(c)))return esc(w);return `${esc(pre)}<ruby>${esc(a.join(''))}<rt>${esc(b.join(''))}</rt></ruby>${esc(suf)}`}
+function libStudy(B,u){const k=B.kind;
+  if(k==='vocab'){const en=u.v.some(x=>x[3]);return `<div class="card libtbl"><table><thead><tr><th>#</th><th>言葉</th><th>अर्थ</th>${en?'<th>English</th>':''}</tr></thead><tbody>${u.v.map((x,i)=>`<tr><td>${i+1}</td><td class="jw ${x[4]?'imp':''}">${rbW(x[0],x[1])}</td><td class="ne">${esc(x[2])}</td>${en?`<td class="en">${esc(x[3]||'')}</td>`:''}</tr>`).join('')}</tbody></table><p class="muted lleg"><b class="imp">Red</b> = important</p></div>`}
+  if(k==='kanji')return u.k.map(([w,r,ne,rel],i)=>`<article class="card lk"><div class="lkh"><span class="n">${i+1}</span><b class="jw">${rbW(w,r)}</b><span class="ne">${esc(ne)}</span></div>${rel.length?`<ul class="lrel">${rel.map(([a,b,c])=>`<li><span class="jw">${rbW(a,b)}</span><span class="ne">${esc(c||'')}</span></li>`).join('')}</ul>`:''}</article>`).join('');
+  if(k==='kw'||k==='kanji5')return (k==='kw'?u.kw:u.k5).map((x,i)=>{const [kj,on,kun,ne]=x,ws=k==='kw'?x[4]:x[5],ex=k==='kw'?x[5]:null;
+    return `<article class="card lk"><div class="lkh"><span class="n">${i+1}</span><span class="kbig">${esc(kj)}</span><div><div class="rd"><i>音</i>${esc(on||'—')} <i>訓</i>${esc(kun||'—')}</div><span class="ne">${esc(ne)}${k==='kanji5'&&x[4]?` · <small>${esc(x[4])}</small>`:''}</span></div></div><ul class="lrel">${ws.map(w=>`<li><span class="jw ${w[w.length-1]?'imp':''}">${rbW(w[0],w[1])}</span><span class="ne">${esc(w[2])}</span></li>`).join('')}</ul>${ex&&ex[0]?`<p class="lex"><span>例</span>${esc(ex[0])}<br><small>${esc(ex[1]||'')}</small></p>`:''}</article>`}).join('');
+  if(k==='grammar')return u.g.map((p,i)=>`<article class="card lg"><h3><span class="n">${i+1}</span>${esc(p.t)}</h3><p class="ne gm">${esc(p.ne)}${p.en?` <small>· ${esc(p.en)}</small>`:''}</p>
+    ${p.core&&p.core.length?`<ul class="gcore">${[].concat(p.core).map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`:''}
+    ${p.conn&&p.conn.length?`<div class="gbox"><b>接続</b><table>${p.conn.map(c=>`<tr>${[].concat(c).map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</table></div>`:''}
+    ${(p.uses||[]).map(us=>`<div class="gbox"><b>${esc(us[0])}</b>${us[1]?`<p class="ne">${esc(us[1])}</p>`:''}<ol class="gex">${(us[2]||[]).map(e=>`<li>${esc(e[0])}${e[1]?`<br><small>${esc(e[1])}</small>`:''}</li>`).join('')}</ol></div>`).join('')}
+    ${p.mist&&p.mist.length?`<div class="gbox gmist"><b>✕ / 〇</b>${p.mist.map(m=>`<p><s>✕ ${esc(m[0])}</s><br>〇 ${esc(m[1])}<br><small>${esc(m[2]||'')}</small></p>`).join('')}</div>`:''}</article>`).join('');
+  return ''}
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function libTest(B,u){const Q=[],pick=(pool,ans,n=3)=>shuf([ans,...shuf([...new Set(pool.filter(x=>x&&x!==ans))]).slice(0,n)]);
+  const k=B.kind,words=k==='vocab'?u.v.map(x=>[x[0],x[1],x[2]]):k==='kanji'?u.k.map(x=>[x[0],x[1],x[2]]):k==='kw'?u.kw.flatMap(x=>x[4].map(w=>[w[0],w[1],w[2]])):k==='kanji5'?u.k5.flatMap(x=>x[5].map(w=>[w[0],w[1],w[2]])):[];
+  if(words.length){const ne=words.map(w=>w[2]),rd=words.map(w=>w[1]);
+    shuf(words).slice(0,15).forEach(w=>Q.push({q:`「${w[0]}」 — अर्थ?`,o:pick(ne,w[2]),a:w[2]}));
+    if(k!=='vocab')shuf(words.filter(w=>w[0]!==w[1])).slice(0,10).forEach(w=>Q.push({q:`「${w[0]}」の読み方は？`,o:pick(rd,w[1]),a:w[1]}))}
+  if(k==='grammar'){(u.mc||[]).forEach(([q,o,ai])=>Q.push({q,o,a:o[ai]}));const pq=u.g.flatMap(p=>p.pq||[]),as=pq.map(x=>x[1]);pq.forEach(([q,a])=>Q.push({q,o:pick(as,a),a}))}
+  if(!Q.length)return '<div class="card empty">No test for this unit yet.</div>';
+  LBS.q=Q;return `<div class="card ltsc"><b id="ltsc">0 / ${Q.length}</b><span class="muted">Tap an answer. Green = correct.</span><button class="chip" id="ltre">↻ New test</button></div>${Q.map((x,i)=>`<article class="card ltq" data-i="${i}"><p><span class="n">${i+1}</span>${esc(x.q)}</p><div class="lto">${x.o.map((o,j)=>`<button class="chip" data-o="${j}">${esc(o)}</button>`).join('')}</div></article>`).join('')}`}
+async function renderLib(id){
+  await loadLibIdx();const meta=LIBI.find(b=>b.id===id);if(!meta){location.hash='#books';return}
+  if(meta.c!==dxOf()){LS.set('exam',meta.c);render();return}
+  if(LBS.id!==id){LBS.id=id;LBS.u=0;LBS.tab='s'}
+  if(!LIBC[id])shell('books',`<div class="card empty">${bt('loading')}</div>`);
+  const B=await libUnits(id);if(location.hash!=='#lib/'+id)return;const u=LBS.u,lock=u>0&&!B.U[u],un=B.ut[u]||[];
+  const chips=B.ut.map(([t],i)=>`<button class="chip ${i===u?'on':''}" data-lu="${i}">${i>0&&!B.U[i]?'🔒 ':''}${esc(t.replace(/ ·.*/,''))}</button>`).join('');
+  const pdf=meta.pdfu?meta.pdfu+String(u+1).padStart(2,'0'):meta.pdf;
+  const body=lock?`<section class="card emptyx"><div class="ex-ic">🔒</div><h2>${esc(un[0])}</h2><p class="muted">Unit 1 is free. All other units open with the subscription.</p></section>${subPrem()}`:LBS.tab==='t'?libTest(B,B.U[u]):libStudy(B,B.U[u]);
+  shell('books',`<section class="card libhd"><div class="eyebrow">${esc(LKIND[meta.kind]||'')} · ${meta.c.toUpperCase()}</div><h1>${meta.g} ${esc(meta.t)}</h1><p class="lsrc">📘 Made from: <b>${esc(meta.src)}</b></p><a class="chip" href="#books">← ${bt('back')}</a></section>
+   <div class="lchips">${chips}</div>
+   <section class="card libuh"><h2>${esc(un[0])}${un[1]?` <small>· ${esc(un[1])}</small>`:''}</h2><span class="muted">${un[2]} ${LUNIT(meta.kind)}</span></section>
+   <div class="ltabs" role="tablist"><button class="usec ${LBS.tab==='s'?'on':''}" data-lt="s"><b>📖 Study</b></button><button class="usec ${LBS.tab==='t'?'on':''}" data-lt="t"><b>✏️ Test</b></button>${pdf?`<button class="usec" data-lpdf="${pdf}"><b>📕 PDF</b></button>`:''}</div>
+   <div class="libbody">${body}</div>`);
+  if(!lock)try{actEv(`Book: ${meta.t} · ${un[0]} (${LBS.tab==='t'?'test':'study'})`,0)}catch(e){}
+  $$('[data-lu]').forEach(x=>x.onclick=()=>{LBS.u=+x.dataset.lu;renderLib(id)});
+  $$('[data-lt]').forEach(x=>x.onclick=()=>{LBS.tab=x.dataset.lt;renderLib(id)});
+  $$('[data-lpdf]').forEach(x=>x.onclick=async()=>{await loadBooks();if(BK[x.dataset.lpdf]){BS.id=x.dataset.lpdf;location.hash='#read'}});
+  const re=$('#ltre');if(re)re.onclick=()=>renderLib(id);
+  let sc=0;const qs=$$('.ltq');qs.forEach(c=>{const q=LBS.q[+c.dataset.i];c.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{if(c.dataset.done)return;c.dataset.done=1;const ok=q.o[+b.dataset.o]===q.a;if(ok)sc++;b.classList.add(ok?'lok':'lng');c.querySelectorAll('[data-o]').forEach(y=>{if(q.o[+y.dataset.o]===q.a)y.classList.add('lok')});c.classList.add(ok?'is-ok':'is-ng');$('#ltsc').textContent=`${sc} / ${LBS.q.length}`;
+    if(qs.every(z=>z.dataset.done))try{actEv(`Book test: ${meta.t} · ${un[0]}: ${sc}/${LBS.q.length}`,LBS.q.length)}catch(e){}})})
+}
 async function renderBooks(){
   if(!BK){shell('books',`<div class="card empty">${bt('loading')}</div>`);await loadBooks()}
   const SS=BSECS();if(!SS.includes(BS.sec))BS.sec=SS[0]||'k';const sec=BS.sec,list=Object.entries(BK).filter(([,b])=>bOf(b)&&b.sec===sec);
   shell('books',`<section class="card uhero"><div class="eyebrow">LIBRARY · 教材</div><h1>${bt('lib')}</h1><p class="muted">${bt('libS')}</p><p class="cpnote">🔒 ${bt('cp')}</p></section>
+  ${libSection()}<h3 class="bkhead">📕 PDF books · 本を読む</h3>
   <div class="usecs bsecs" role="tablist">${SS.map(s=>`<button role="tab" aria-selected="${s===sec}" class="usec ${s===sec?'on':''}" data-bs="${s}"><b>${BICON[s]} ${bt(s)}</b></button>`).join('')}</div>
   ${(()=>{const card=([id,b])=>`<button class="card bcard ${b.e&&!window.MK?'blk':'bok'} ${b.e?'':'bfree'}" data-bid="${id}"><b>${esc(b.t)}</b>${b.sub?`<small>${esc(b.sub)}</small>`:''}<span>${b.n} ${bt('pages')}</span><i class="btag">${b.e&&!window.MK?'🔒 Subscription':b.e?'✅ Open':'🎁 Free'}</i></button>`;
     const isU=([,b])=>/(Unit|Lesson) \d+$/.test(b.t),full=list.filter(x=>!isU(x)),units=list.filter(isU);
