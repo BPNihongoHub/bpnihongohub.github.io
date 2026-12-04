@@ -1,5 +1,10 @@
 // Smoke test: open the main pages of every course and fail on any JavaScript error.
 const {chromium}=require('playwright');
+/* the small .z.bin copies must match their big locked JSON (run tools/zlock.py after every repack) */
+const fs=require('fs');for(const f of ['locked.json','units-locked.json','locked-n4.json','units-n4-locked.json','locked-n5.json','units-n5-locked.json']){if(!fs.existsSync(f))continue;
+  const L=JSON.parse(fs.readFileSync(f,'utf8')),z=f.replace(/\.json$/,'.z.bin');if(!fs.existsSync(z)){console.error('FAILED missing '+z);process.exit(1)}
+  const t=fs.readFileSync(z).subarray(4,36).toString(),want=L.iv.slice(0,16).padEnd(16)+String(L.ct.length).padStart(16,'0');
+  if(t!==want){console.error('FAILED '+z+' is older than '+f+': run python3 tools/zlock.py MASTER.json');process.exit(1)}}
 (async()=>{const b=await chromium.launch();const pg=await b.newPage({viewport:{width:390,height:844}});
   const errs=[];pg.on('pageerror',e=>errs.push(e.message));
   const base='http://localhost:8765/';

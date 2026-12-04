@@ -815,6 +815,13 @@ html{scroll-behavior:smooth}
 .udays>div{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.udays span{display:grid;text-align:center;font-size:11px;color:var(--muted);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:4px 8px}.udays span b{font-size:12.5px;color:var(--ink)}.udays span i{font-style:normal;font-size:10.5px}
 .uev ol{margin:4px 0 0;padding-left:20px;font-size:13.5px;line-height:1.6;max-height:260px;overflow:auto}.uev time{color:var(--muted);font-size:12px;margin-right:8px}
 .uhw{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.uhw span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 8px}.uhw span.ok{border-color:#22c55e;color:#22c55e}
+
+/* speed (12-04): blur behind every card + a fixed page background made phones repaint the whole page on each scroll.
+   Cards sit on a smooth dark background, so the blur was almost invisible: keep it only on the top bar and bottom menu. */
+:root:not([data-theme="light"]) .card,:root:not([data-theme="light"]) .hl-grid a,:root:not([data-theme="light"]) .course:not(.on),:root:not([data-theme="light"]) .pstep,:root:not([data-theme="light"]) .lvb:not(.sel),:root:not([data-theme="light"]) .tools4 a,.crumb a,.h-teacher{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+@media (hover:none),(pointer:coarse){body,:root:not([data-theme="light"]) body{background-attachment:scroll!important}}
+@media (prefers-reduced-motion:reduce){.subprem::after,.aur,.sp-kana i,.sp-marq>div{animation:none!important}}
+.pcode{margin:12px auto 0;max-width:520px;padding:14px 16px;text-align:left}.pcode .erow{display:flex;gap:8px;margin-top:8px}.pcode input{flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--paper);text-transform:uppercase}
 </style>
 <div id="app"><div class="loginwrap"><div class="aur a1"></div><div class="aur a2"></div></div></div>
 <div id="toast" class="toast" hidden></div>
@@ -1155,17 +1162,17 @@ const DC={},MKC={};let DX='n3';const codeKey=c=>c==='n3'?'code':'code_'+c;
 const dxOf=()=>['n4','n5'].includes(exam())?exam():'n3';
 async function ensureData(){const ex=dxOf();if(DX===ex)return;
   DC[DX]={D,KEYS,UNL,LX};let c=DC[ex];
-  let fresh=false;if(!c){const [d,k]=await Promise.all([fetch(ex==='n3'?'data.json':'data-'+ex+'.json').then(r=>r.json()),fetch(ex==='n3'?'keys.json':'keys-'+ex+'.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>null)]);c={D:d,KEYS:k,UNL:ex==='n3'&&(d.sets||[]).every(n=>(d.free||[]).includes(n)),LX:{}};DC[ex]=c;fresh=true}
+  let fresh=false;if(!c){const [d,k]=await Promise.all([fetch(ex==='n3'?'data.json':'data-'+ex+'.json').then(r=>r.json()),fetch(ex==='n3'?'keys.json':'keys-'+ex+'.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null)]);c={D:d,KEYS:k,UNL:ex==='n3'&&(d.sets||[]).every(n=>(d.free||[]).includes(n)),LX:{}};DC[ex]=c;fresh=true}
   D=c.D;KEYS=c.KEYS;UNL=c.UNL;LX=c.LX;DX=ex;window.MK=MKC[ex]||null;UD=null;for(const k in EX)delete EX[k];
   if(fresh&&!UNL){const cc=LS.get(codeKey(ex),'');if(cc)unlock(cc,true);else if(BE.user&&(BE.admin||isTrialP(BE.prof)||isPaidP(BE.prof,ex)))beKey()}
   const T=ex==='n5'?N5T:ex==='n4'?N4T:N3T;if(!N3T.MOJ){N3T.MOJ=MOJ;N3T.PTS=PTS;N3T.PART=PART}MOJ=T.MOJ||N3T.MOJ;PTS=T.PTS||N3T.PTS;PART=T.PART||N3T.PART;
   P.res=LS.get('res',{});SR.c=LS.get('srs',{})}
 async function boot(){
   splash();
-  try{const [d,k]=await Promise.all([fetch('data.json').then(r=>r.json()),fetch('keys.json',{cache:'no-store'}).then(r=>r.json())]);D=d;KEYS=k;if((d.sets||[]).length&&d.sets.every(n=>(d.free||[]).includes(n)))UNL=true}
+  try{const [d,k]=await Promise.all([fetch('data.json').then(r=>r.json()),fetch('keys.json',{cache:'no-cache'}).then(r=>r.json())]);D=d;KEYS=k;if((d.sets||[]).length&&d.sets.every(n=>(d.free||[]).includes(n)))UNL=true}
   catch(e){$('#app').innerHTML=`<div class="wrap"><div class="empty card" style="margin-top:30px">${t('loadFail')}</div></div>`;return}
   render();beInit();
-  {const c=LS.get('code','');if(c)unlock(c,true)}
+  if(dxOf()==='n3'){const c=LS.get('code','');if(c)unlock(c,true)}
   try{if(window.claude&&claude.use){const u=await claude.use('user');isOwner=u?await u.isOwner():false;ART=await claude.use('artifact');if(isOwner)render()}}catch(e){}
 }
 function normLogin(l){if(l&&l.users)return l;if(l&&l.h)return{users:[{id:'',h:l.h}]};return{users:[]}}
@@ -1175,9 +1182,9 @@ const isLocked=n=>!UNL&&!(D.free||[]).includes(+n);
 let UERR='',CODEUNTIL=0;
 const CDOM='@code.bpnihongohub.app',isCodeAcc=u=>!!(u&&/@code\.bpnihongohub\.app$/.test(u.email||''));
 /* code + name + password, no Gmail: the code itself becomes the account (same code + same password on up to 3 devices) */
-async function codeLogin(code,name,pw){code=(code||'').toUpperCase().replace(/[^0-9A-Z]/g,'');const K=KEYS;
-  if(codeLockLeft())return lockMsg();
-  if(code.length!==12||!K||!K.w||!K.w[code.slice(0,4)]){codeFail();return codeLockLeft()?lockMsg():t('codeErr')}
+async function codeLogin(code,name,pw){code=(code||'').toUpperCase().replace(/[^0-9A-Z]/g,'');
+  if(codeLockLeft())return lockMsg();const cc=await codeCourse(code);
+  if(!cc){codeFail();return codeLockLeft()?lockMsg():t('codeErr')}
   if((pw||'').length<6)return 'Password must be 6 letters or more.';
   let gen=0;try{gen=((BE.api.codeGen?await BE.api.codeGen():{})[code.slice(0,4)])||0}catch(e){}/* teacher 'Free code' bumps this, so a new password/account can be made */
   const em='c'+code.toLowerCase()+(gen?'-'+gen:'')+CDOM;
@@ -1186,7 +1193,30 @@ async function codeLogin(code,name,pw){code=(code||'').toUpperCase().replace(/[^
     else if(/wrong-password/.test(c)){codeFail();return codeLockLeft()?lockMsg():'Wrong password for this code. Use the same password you made the first time.'}else return authMsg(x)}
   for(let i=0;i<50&&!(BE.user&&BE.prof&&BE.user.email===em);i++)await new Promise(r=>setTimeout(r,150));
   if(name&&name.trim()&&BE.prof&&BE.prof.name!==name.trim().slice(0,60)){try{await BE.api.saveProf(BE.user.uid,{name:name.trim().slice(0,60),phone:BE.prof.phone||''});BE.prof.name=name.trim().slice(0,60)}catch(e){}}
-  const ok=await unlock(code,false);return ok?true:uerrMsg()}
+  const ok=await anyUnlock(code);if(typeof ok==='string'){location.hash='#'+ok.replace(':','/');return true}return ok?true:uerrMsg()}
+/* Codes: every course has its own key file. A student may type an N5 code while the N3 page is open, so the code
+   decides the course (was: "wrong code"). N2/N1 have only the Pass lists for now: their code just opens them (keys-n2/n1.json). */
+const JX2=['n2','n1'];
+const KFILE={n3:'keys.json',n4:'keys-n4.json',n5:'keys-n5.json',n2:'keys-n2.json',n1:'keys-n1.json',care:'sc/care/keys.json',drive:'sc/drive/keys.json'};
+const KCACHE={};const kget=c=>KCACHE[c]||(KCACHE[c]=fetch(KFILE[c],{cache:'no-cache'}).then(r=>r.json()).catch(()=>{delete KCACHE[c];return null}));
+async function codeCourse(code){code=(code||'').toUpperCase().replace(/[^0-9A-Z]/g,'');if(code.length!==12)return null;const id=code.slice(0,4);
+  const cs=Object.keys(KFILE),Ks=await Promise.all(cs.map(kget));let hit=null;
+  for(let i=0;i<cs.length;i++){const K=Ks[i];if(K&&K.w&&K.w[id]){if((K.a||[]).includes(id))return 'all';if(!hit)hit=cs[i]}}return hit}
+async function codeOk(K,code){const w=K&&K.w&&K.w[code.slice(0,4)];if(!w)return false;
+  try{const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
+    const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64d(w[0]),iterations:K.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+    await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(w[1])},k,b64d(w[2]));return true}catch(e){return false}}
+async function liteUnlock(lv,code){code=(code||'').toUpperCase().replace(/[^0-9A-Z]/g,'');UERR='';const K=await kget(lv);
+  if(LS.get('blk',[]).includes(code.slice(0,4))||!await codeOk(K,code))return false;
+  const r=await codeBind(lv,code,!!(K.a&&K.a.includes(code.slice(0,4))));if(r!==true){UERR=r;return false}LS.set(codeKey(lv),code);return true}
+const CNAME=c=>({n3:'JLPT N3',n4:'JLPT N4',n5:'JLPT N5',n2:'JLPT N2',n1:'JLPT N1',care:'Nursing Care',drive:'Driving licence',all:'ALL courses'})[c]||c;
+async function anyUnlock(code){/* true | false (UERR says why) | 'sc:<id>' when the code belongs to Nursing/Driving */
+  if(codeLockLeft()){UERR='locked';return false}const c=await codeCourse(code);UERR='';
+  if(!c){codeFail();if(codeLockLeft())UERR='locked';return false}
+  if(c==='care'||c==='drive')return 'sc:'+c;
+  if(JX2.includes(c)){const ok=await liteUnlock(c,code);if(ok){LS.set('codefail',{n:0});LS.set('exam',c);toast('✓ '+CNAME(c)+' is open')}return ok}
+  if(c!=='all'&&c!==DX){LS.set('exam',c);await ensureData();toast(CNAME(c)+' code → '+CNAME(c)+' page')}
+  const ok=await unlock(code,false);if(ok&&c==='all'&&JX2.includes(exam()))render();return ok}
 const UMSG={tlock:'Your account is locked by the teacher. Please contact Binod sensei.',signin:'Please sign in first (Google or email). A code works only on one account.',other:'This code is already used by another account. Ask Binod sensei.',dev3:'This code is already open on 3 devices. Ask Binod sensei to reset it.',expired:'This code\'s 6 months have ended. Please pay or ask Binod sensei for a new code.'};
 const uerrMsg=()=>UERR==='locked'?lockMsg():UMSG[UERR]?UMSG[UERR]+(UERR==='signin'?' <a href="#acc">Sign in →</a>':''):t('codeErr');
 function beWait(){return new Promise(r=>{if(BE.ready)return r();let n=0;const iv=setInterval(()=>{if(BE.ready||++n>100){clearInterval(iv);r()}},150)})}
@@ -1207,7 +1237,17 @@ async function codeBind(cx,code,all){await beWait();if(!BE.ok||!BE.api||!BE.api.
 const codeLockLeft=()=>Math.max(0,(LS.get('codefail',{}).until||0)-Date.now());
 function codeFail(){const f=LS.get('codefail',{n:0});if((f.until||0)<Date.now()&&f.until)f.n=0;f.n=(f.n||0)+1;if(f.n>=3){f.until=Date.now()+20*60000;f.n=0}LS.set('codefail',f)}
 const lockMsg=()=>'Too many wrong tries. Please wait '+Math.ceil(codeLockLeft()/60000)+' minutes and try again.';
-async function unlock(code,silent,nosave){
+/* locked data: the small gzip copy (.z.bin, ~5x smaller) when the browser can unzip it, else the big JSON (old phones) */
+async function lockedLoad(f,mk){
+  if(typeof DecompressionStream==='function'){try{const r=await fetch(f.replace(/\.json$/,'.z.bin'));if(r.ok){const b=new Uint8Array(await r.arrayBuffer());
+    if(b[0]===66&&b[1]===80&&b[2]===90&&b[3]===49){const z=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(36,48)},mk,b.slice(48));
+      return JSON.parse(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text())}}}catch(e){}}
+  const L=await fetch(f).then(r=>r.json());return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(L.iv)},mk,b64d(L.ct))))}
+const UNLP={};/* one unlock per course+code at a time (page start and sign-in both try the saved code: the big file was loaded twice) */
+async function unlock(code,silent,nosave){const pk=DX+'|'+(code||'').toUpperCase().replace(/[^0-9A-Z]/g,'')+'|'+(silent?1:0)+(nosave?1:0);
+  if(silent&&UNLP[pk])return UNLP[pk];if(silent&&MKC[DX]&&UNL)return true;
+  const pr=unlock1(code,silent,nosave);if(silent){UNLP[pk]=pr;pr.finally(()=>{delete UNLP[pk]})}return pr}
+async function unlock1(code,silent,nosave){
   if(!silent&&!nosave){if(codeLockLeft()){UERR='locked';return false}UERR='';const ok=await unlock0(code,silent,nosave);if(ok)LS.set('codefail',{n:0});else if(UERR!=='signin'){codeFail();if(codeLockLeft())UERR='locked'}return ok}
   return unlock0(code,silent,nosave)}
 async function unlock0(code,silent,nosave){const cx=DX,K=KEYS;
@@ -1221,10 +1261,8 @@ async function unlock0(code,silent,nosave){const cx=DX,K=KEYS;
     mk=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt'])}
   catch(e){if(silent)LS.set(codeKey(cx),'');return false}
   UERR='';const allc=isAllCode(K,code);if(!nosave){const r=await codeBind(cx,code,allc);if(r!==true){UERR=r;if(r!=='signin'&&silent)LS.set(codeKey(cx),'');return false}}/* a typed code belongs to the first account that uses it, max 3 devices */
-  MKC[cx]=mk;if(DX===cx)window.MK=mk;if(allc&&!nosave)['n3','n4','n5'].forEach(c=>LS.set(codeKey(c),code));if(allc&&!nosave)['care','drive'].forEach(id=>{try{localStorage.setItem('rk_sc_'+id+'_code',JSON.stringify(code));localStorage.setItem('rk_sc3_'+id+'_code',JSON.stringify(code))}catch(e){}});/* ALL code also opens Nursing + Driving */
-  try{const L=await fetch(cx==='n3'?'locked.json':'locked-'+cx+'.json').then(r=>r.json());
-    const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(L.iv)},mk,b64d(L.ct));
-    const B=JSON.parse(new TextDecoder().decode(raw));
+  MKC[cx]=mk;if(DX===cx)window.MK=mk;if(allc&&!nosave)['n3','n4','n5','n2','n1'].forEach(c=>LS.set(codeKey(c),code));if(allc&&!nosave)['care','drive'].forEach(id=>{try{localStorage.setItem('rk_sc_'+id+'_code',JSON.stringify(code));localStorage.setItem('rk_sc3_'+id+'_code',JSON.stringify(code))}catch(e){}});/* ALL code also opens Nursing + Driving */
+  try{const B=await lockedLoad(cx==='n3'?'locked.json':'locked-'+cx+'.json',mk);
     if(DX!==cx){const c=DC[cx];if(c&&!c.UNL){c.D.q=c.D.q.concat(B.q);c.D.w=c.D.w.concat(B.w);c.LX=B.ex;c.UNL=true}}
     else if(!UNL){D.q=D.q.concat(B.q);D.w=D.w.concat(B.w);LX=B.ex;UNL=true}
     UD=null;if(!nosave)LS.set(codeKey(cx),code);render();return true}
@@ -1305,8 +1343,15 @@ const PRICES=[['N5',2000],['N4',2000],['N3',2000],['N2',3000],['N1',3000]];
 const SHOWPRICE=false;
 const priceBox=()=>!SHOWPRICE?'':`<div class="pricebox"><div class="eyebrow">${t('priceT')}</div><div class="prow">${PRICES.map(([k,y])=>`<div class="pr ${k.toLowerCase()===exam()?'sel':''}"><b>JLPT ${k}</b><span>¥${y.toLocaleString('en')}</span></div>`).join('')}</div><p class="muted">${t('priceNote')}</p></div>`;
 function renderUnlock(){
+  if(JX2.includes(exam())){const lv=exam(),op=window.PSH.open(lv);
+    shell('unlock',`${ph('✦','Subscription',CNAME(lv))}<section class="card accbox paybox"><div class="eyebrow">SUBSCRIPTION</div><div class="big">${subPrice()}</div><b>${at('per6')}</b>
+    ${op?`<p>✓ ${CNAME(lv)} is open.</p><a class="btn grad" href="#pass">Pass? Try it →</a>`:`<ol><li>${BE.user?'✓ ':''}${at('login')} (Google / Email)</li><li>${at('st2').replace('¥2,000',subPrice())}</li><li>${at('st3')}</li><li>${at('st4')}</li></ol>
+    ${BE.user?`<a class="btn grad" href="#pay" data-subgo="1" data-subc="${lv}">💳 ${at('payT')}</a>`:`<a class="btn grad" href="#acc">${at('login')} →</a>`}
+    <details class="codebox" open><summary>🎟 Code?</summary><form id="uf"><input id="ucode" placeholder="XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" required><div class="err" id="uerr" role="alert"></div><button class="btn ghost" id="ubtn">🔓 ${t('unlockBtn')}</button></form></details>`}</section>`);
+    if($('#uf'))$('#uf').onsubmit=async e=>{e.preventDefault();const b=$('#ubtn');b.disabled=true;const ok=await anyUnlock($('#ucode').value);
+      if(typeof ok==='string'){location.hash='#'+ok.replace(':','/');return}if(!ok){b.disabled=false;$('#uerr').innerHTML=uerrMsg()}else render()};return}
   if(BE.ok&&!UNL){shell('unlock',`${ph('✦','Subscription',PAYC())}<section class="card accbox paybox"><div class="eyebrow">SUBSCRIPTION</div><div class="big">${subPrice()}</div><b>${at('per6')}</b>
-    <ol><li>${BE.user?'✓ ':''}${at('login')} (Google / Email)</li><li>${at('st2')}</li><li>${at('st3')}</li><li>${at('st4')}</li></ol>
+    <ol><li>${BE.user?'✓ ':''}${at('login')} (Google / Email)</li><li>${at('st2').replace('¥2,000',subPrice())}</li><li>${at('st3')}</li><li>${at('st4')}</li></ol>
     ${BE.user?(isPaidP(BE.prof)?`<p>${at('paid')}</p>`:`<a class="btn grad" href="#pay">💳 ${at('payT')}</a>`):`<a class="btn grad" href="#acc">${at('login')} →</a>`}
     ${BE.user?`<details class="codebox"><summary>Code?</summary><form id="uf"><input id="ucode" placeholder="XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" required><div class="err" id="uerr" role="alert"></div><button class="btn ghost" id="ubtn">🔓 ${t('unlockBtn')}</button></form></details>`:
     `<details class="codebox" open><summary>🎟 Have a code? (no Gmail needed)</summary><form id="uf2" class="eform"><input id="ucode" placeholder="Code XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" required>
@@ -1315,14 +1360,14 @@ function renderUnlock(){
     <p class="muted" style="font-size:12px;margin:0;text-align:left">First time: write your name and make a password. On another phone: the same code and the same password. One code works on max 3 devices for 6 months.</p></form></details>`}</section>`);
     if($('#uf2')){inAppWire();$('#uf2').onsubmit=async e=>{e.preventDefault();const b=$('#ubtn');b.disabled=true;b.textContent='…';$('#uerr').textContent='';
       const r=await codeLogin($('#ucode').value,$('#uname').value,$('#upw').value);if(r===true){toast(t('unlocked')+(CODEUNTIL?' · Open until '+fdate(CODEUNTIL):''));location.hash='#home'}else{b.disabled=false;b.textContent='🔓 Open with code';$('#uerr').innerHTML=r}};return}
-    $('#uf').onsubmit=async e=>{e.preventDefault();const bt_=$('#ubtn');bt_.disabled=true;const ok=await unlock($('#ucode').value,false);if(!ok){bt_.disabled=false;$('#uerr').innerHTML=uerrMsg()}else toast(t('unlocked')+(CODEUNTIL?' · Open until '+fdate(CODEUNTIL):''))};return}
+    $('#uf').onsubmit=async e=>{e.preventDefault();const bt_=$('#ubtn');bt_.disabled=true;const ok=await anyUnlock($('#ucode').value);if(typeof ok==='string'){location.hash='#'+ok.replace(':','/');toast('This code is for '+CNAME(ok.slice(3))+'. Enter it here.');return}if(!ok){bt_.disabled=false;$('#uerr').innerHTML=uerrMsg()}else{toast(t('unlocked')+(CODEUNTIL?' · Open until '+fdate(CODEUNTIL):''));render()}};return}
   if(UNL){shell('home',`<section class="card unlockpage"><h2>✓ ${t('unlocked')}</h2><p><a class="btn" href="#quiz">${t('startP')} →</a></p></section>`);return}
   shell('home',`<section class="card unlockpage">${hanko('hk')}<h2>🔒 ${t('unlockT')}</h2><p class="muted">${t('freeDemo')} ${t('lockedN',{n:(D.sets||[]).length-(D.free||[]).length})}</p>
   <form id="uf"><label for="ucode">${t('enterCode')}</label><input id="ucode" placeholder="XXXX-XXXXXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" required>
   <div class="err" id="uerr" role="alert"></div><button class="btn grad" id="ubtn">🔓 ${t('unlockBtn')}</button></form>
   ${priceBox()}<p class="note">${t('buyNote')}</p></section>`);
   $('#uf').onsubmit=async e=>{e.preventDefault();const b=$('#ubtn');b.disabled=true;b.textContent='…';$('#uerr').textContent='';
-    const ok=await unlock($('#ucode').value,false);if(!ok){b.disabled=false;b.textContent='🔓 '+t('unlockBtn');$('#uerr').innerHTML=uerrMsg()}else{toast(t('unlocked')+(CODEUNTIL?' · Open until '+fdate(CODEUNTIL):''))}};
+    const ok=await anyUnlock($('#ucode').value);if(typeof ok==='string'){location.hash='#'+ok.replace(':','/');return}if(!ok){b.disabled=false;b.textContent='🔓 '+t('unlockBtn');$('#uerr').innerHTML=uerrMsg()}else{toast(t('unlocked')+(CODEUNTIL?' · Open until '+fdate(CODEUNTIL):''))}};
 }
 /* ---------- home ---------- */
 const COURSES=[['n5','JLPT N5','入門',1],['n4','JLPT N4','初級',1],['n3','JLPT N3','中級',1],['n2','JLPT N2','中上級',0],['n1','JLPT N1','上級',0],['jft','JFT-Basic','A2',0],['bjt','BJT','Business',0],['ssw','SSW 特定技能','Skills',0],['food','Food 外食','SSW',0],['care','Nursing Care','SSW',1],['drive','Driving licence','運転免許',1]];
@@ -1398,7 +1443,7 @@ const SECL={home:['家','ホーム','Home'],pass:['合','実力チェック','Pa
 const lvName=()=>(COURSES.find(c=>c[0]===exam())||[0,'JLPT'])[1];
 
 const subPrice=()=>'¥'+(['n2','n1'].includes(exam())?'3,000':'2,000');
-function subPrem(){return `<a class="subprem" href="#pay" data-subgo="1"><span class="sc-glow" aria-hidden="true"></span><span class="sc-crown" aria-hidden="true">✦</span><div class="sc-txt"><b class="sc-t">Subscription</b><div class="sc-p">${subPrice()}</div></div><span class="sc-btn">Subscribe <em>→</em></span></a>`}
+function subPrem(){return `<a class="subprem" href="#pay" data-subgo="1" data-subc="${['n2','n1'].includes(exam())?exam():''}"><span class="sc-glow" aria-hidden="true"></span><span class="sc-crown" aria-hidden="true">✦</span><div class="sc-txt"><b class="sc-t">Subscription</b><div class="sc-p">${subPrice()}</div></div><span class="sc-btn">Subscribe <em>→</em></span></a>`}
 
 async function tPayHome(){const el=$('#tpayHome');if(!el||!BE.admin||!BE.api||!BE.api.pays)return;let PY=[];
   try{PY=(await BE.api.pays()).sort((a,b)=>tms(b.created)-tms(a.created))}catch(e){el.innerHTML='<p class="muted">Could not load payments.</p>';return}
@@ -1477,7 +1522,7 @@ function renderHome(){
   const pct=s=>s.total?Math.round(s.done/s.total*100):0;const due=SR.due().length;
   const bars=ALL_T.map(ty=>{const s=typeStats(ty);const a=s.done?Math.round(s.ok/s.done*100):0;return `<div class="brow"><span>${TL[ty]}<small>${TN(ty)}</small></span><div class="bar"><i style="width:${a}%;background:${!s.done?'var(--line)':a<60?'var(--shu)':a<80?'var(--gold)':'var(--ok)'}"></i></div><b>${s.done?a+'%':'–'}</b></div>`}).join('');
   const weakest=ALL_T.map(ty=>({ty,s:typeStats(ty)})).filter(x=>x.s.done>=5).sort((a,b)=>a.s.ok/a.s.done-b.s.ok/b.s.done)[0];
-  HJ=true;const HH=`<div class="updbar"><a class="updbtn" href="#updates" aria-label="Updates"><span class="updn" id="updN" hidden></span>Updates <b>⋮</b></a></div>${BE.admin?'<section class="tpayhome" id="tpayHome"><p class="muted">Loading payments…</p></section>':''}${levelBar()}${UNL||BE.admin||!(COURSES.find(c=>c[0]===exam())||[0,0,0,1])[3]?'':subPrem()}${studyPath()}${toolsRow()}<section class="card instcard" id="instHome"></section><h2 class="hsec2"><span class="lvnum">4</span>今日の勉強 · My progress</h2>
+  HJ=true;const HH=`<div class="updbar"><a class="updbtn" href="#updates" aria-label="Updates"><span class="updn" id="updN" hidden></span>Updates <b>⋮</b></a></div>${BE.admin?'<section class="tpayhome" id="tpayHome"><p class="muted">Loading payments…</p></section>':''}${levelBar()}${['n2','n1'].includes(exam())?(window.PSH&&PSH.open(exam())?'':subPrem()):UNL||BE.admin||!(COURSES.find(c=>c[0]===exam())||[0,0,0,1])[3]?'':subPrem()}${studyPath()}${toolsRow()}<section class="card instcard" id="instHome"></section><h2 class="hsec2"><span class="lvnum">4</span>今日の勉強 · My progress</h2>
   <section class="dash"><div class="d-top"><div class="d-l"><div class="h-hello">${t('hello')}${me()?', <b>'+esc(me())+'</b>':''} 👋</div><h1>${t('goalT',{n:S.goal})}</h1>
    <div class="row d-btns"><button class="btn light" data-go="kanji">${t('startP')} →</button><a class="btn glass" href="#mock">${t('navMock')}</a></div></div>
    <div class="d-r">${ring(tcount,S.goal,t('today'))}<label class="d-goal">${t('goalL')} <select id="goalSel" class="glass">${[...new Set([10,20,30,50,100,+S.goal])].sort((a,b)=>a-b).map(g=>`<option ${g==S.goal?'selected':''}>${g}</option>`).join('')}</select></label></div></div>
@@ -1781,8 +1826,7 @@ const UT={nav:['宿題','Units','युनिट'],title:['ユニット別 宿�
 const ut=(k,o)=>{const v=(['n4','n5'].includes(exam())&&UT5[k])||UT[k];const c=LANGS[LI][0];let s=c==='ja'||(HJ&&c==='ne')?v[0]:v[1];if(o)for(const x in o)s=s.replace('{'+x+'}',o[x]);return s};
 const ulang=()=>LANGS[LI][0]==='ne'?'ne':'en';
 async function loadUnits(){if(UD&&UDE===exam())return;UDE=exam();if(!['n3','n4','n5'].includes(exam())){UD={k:[],v:[],g:[]};return}try{UD=await fetch(exam()==='n3'?'units.json':'units-'+exam()+'.json').then(r=>r.json())}catch(e){UD={k:[],v:[],g:[]};return}
-  if(window.MK&&Object.values(UD).some(s=>s.some(x=>x.lk))){try{const L=await fetch(exam()==='n3'?'units-locked.json':'units-'+exam()+'-locked.json').then(r=>r.json());
-    const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(L.iv)},window.MK,b64d(L.ct));const B=JSON.parse(new TextDecoder().decode(raw));
+  if(window.MK&&Object.values(UD).some(s=>s.some(x=>x.lk))){try{const B=await lockedLoad(exam()==='n3'?'units-locked.json':'units-'+exam()+'-locked.json',window.MK);
     for(const s in B)B[s].forEach(full=>{const i=UD[s].findIndex(x=>x.n===full.n);if(i>=0)UD[s][i]=full})}catch(e){}}}
 async function renderUnits(){
   if(!UD||UDE!==exam()){shell('units','<div class="card empty" style="margin-top:20px">…</div>');await loadUnits()}
@@ -1967,7 +2011,7 @@ const isTrialP=p=>trialEnd(p)>Date.now()&&verOK();
 const trialLeft=p=>Math.max(0,Math.ceil((trialEnd(p)-Date.now())/864e5));
 const isPaidP=(p,c)=>{c=c||dxOf();if(!p)return false;return c==='n3'?!!(p.paid&&untilOf(p,c)>Date.now()):untilOf(p,c)>Date.now()};
 const PAYC=c=>{c=c||dxOf();return SCN[c]||'JLPT '+c.toUpperCase()};
-const PAYX=()=>{const c=SS.get('paycourse');return c&&SCX.includes(c)?c:dxOf()};/* course being paid: special course chosen on its Subscription button, else current JLPT level */
+const PAYX=()=>{const c=SS.get('paycourse');return c&&(SCX.includes(c)||['n2','n1','n3','n4','n5'].includes(c))?c:['n2','n1'].includes(exam())?exam():dxOf()};/* course being paid: special course chosen on its Subscription button, else current JLPT level */
 const FBV='10.12.5';
 const AT={
  acc:['アカウント','Account','मेरो खाता'],
@@ -2021,15 +2065,25 @@ async function beInit(){
   if(!BE.ok){BE.ready=true;return}
   if(BE.api.blk)BE.api.blk().then(b=>{if(!b)return;LS.set('blk',b);for(const cx of ['n3','n5','n4','n2','n1']){const c=LS.get(codeKey(cx),'');if(c&&b.includes(c.toUpperCase().replace(/[^0-9A-Z]/g,'').slice(0,4))){LS.set(codeKey(cx),'');if(cx===DX&&UNL)location.reload()}}});
   BE.api.onAuth(async u=>{BE.user=u;BE.prof=null;BE.admin=false;
-    if(u){BE.err='';try{BE.prof=await BE.api.touch(u)}catch(e){BE.err='profile: '+((e&&(e.code||e.message))||e)}try{BE.admin=await BE.api.isAdmin()}catch(e){}
+    if(u){BE.err='';/* the three start-up reads run at the same time (was one after another) */
+      const [rp,ra,rl]=await Promise.allSettled([BE.api.touch(u),BE.api.isAdmin(),BE.api.locks?BE.api.locks():Promise.resolve([])]);
+      if(rp.status==='fulfilled')BE.prof=rp.value;else{const e=rp.reason;BE.err='profile: '+((e&&(e.code||e.message))||e)}
+      BE.admin=ra.status==='fulfilled'&&ra.value===true;
       if(BE.admin)beBlk();
-      LOCKED=false;if(!BE.admin&&BE.api.locks){try{LOCKED=(await BE.api.locks()).includes(u.uid)}catch(e){}}
+      LOCKED=!BE.admin&&rl.status==='fulfilled'&&(rl.value||[]).includes(u.uid);
       if(LOCKED){['n3','n4','n5','n2','n1'].forEach(c=>LS.set(codeKey(c),''));if(UNL||Object.keys(MKC).length){BE.ready=true;location.reload();return}}
       else if(BE.admin||isTrialP(BE.prof)||isPaidP(BE.prof,DX))beKey();else if(!MKC[DX]){const cc=LS.get(codeKey(DX),'');if(cc)unlock(cc,true)}stPull()}
+    if(u&&!BE.admin)watchPaid(u.uid);
     BE.ready=true;if(u)setTimeout(()=>{ACTP.h=(location.hash||'#home').slice(1)||'home';ACTP.t=Date.now();actSend(true)},1500);if(u&&!BE.admin&&SS.get('after')==='pay'){SS.set('after','');if(location.hash!=='#pay'){location.hash='#pay';return}}render()});
 }
+let WPAID=null;
+function watchPaid(uid){/* live: when the teacher presses Approve, the student's open page unlocks at once */
+  if(WPAID){try{WPAID()}catch(e){}WPAID=null}if(!BE.api.watchMe)return;const C=['n3','n4','n5','n2','n1','care','drive'];
+  let was=null;WPAID=BE.api.watchMe(uid,p=>{const now=C.filter(c=>isPaidP(p,c));if(was===null){was=now;return}
+    const nw=now.filter(c=>!was.includes(c));was=now;if(!nw.length)return;BE.prof=Object.assign(BE.prof||{},p);
+    toast('✅ Payment approved! '+nw.map(PAYC).join(', ')+' is open for 6 months.');if(nw.includes(DX))beKey();render()})}
 async function beBlk(){/* teacher: publish the ids of the account keys so they cannot be typed in or saved on a phone */
-  if(!BE.api.setBlk)return;try{const ids=[];for(const cx of ['n3','n5','n4','n2','n1']){try{const c=(await BE.api.hasKey(cx))&&await BE.api.key(cx);if(c)ids.push(c.toUpperCase().replace(/[^0-9A-Z]/g,'').slice(0,4))}catch(e){}}
+  if(!BE.api.setBlk)return;try{const ids=[];for(const cx of ['n3','n5','n4','n2','n1','care','drive','all']){try{const c=(await BE.api.hasKey(cx))&&await BE.api.key(cx);if(c)ids.push(c.toUpperCase().replace(/[^0-9A-Z]/g,'').slice(0,4))}catch(e){}}
     const old=(await BE.api.blk())||[];const all=[...new Set(old.concat(ids))];if(all.length!==old.length)await BE.api.setBlk(all)}catch(e){}}
 async function beKey(){/* paid account: fetch the course unlock code (readable only by paid users) and open locked sets */
   const cx=DX;if(MKC[cx]||LOCKED)return;try{const c=await BE.api.key(cx);if(c&&DX===cx)await unlock(c,true,true)}catch(e){}}/* not saved locally: access ends when the 6 months end */
@@ -2086,6 +2140,7 @@ function fbApi(){
     act:(uid,o)=>{const inc=firebase.firestore.FieldValue.increment,u={'act.on':Date.now(),'act.pg':o.pg||'',last:TS(),lastDay:day()};if(o.min){u['act.t']=inc(o.min);u['act.d.'+o.day]=inc(o.min)}if(o.q)u['act.q']=inc(o.q);if(o.ev)u['act.ev']=o.ev;if(o.ss)u['act.ss']=o.ss;if(o.nv)u['act.n.'+o.day]=inc(o.nv);return F.doc('users/'+uid).update(u)},
     async stGet(uid){const s=await F.doc('users/'+uid+'/st/main').get();return s.exists?s.data():null},
     stPut:(uid,v)=>F.doc('users/'+uid+'/st/main').set({v,t:Date.now()}),
+    watchMe:(uid,f)=>F.doc('users/'+uid).onSnapshot(d=>{if(d.exists)f(norm(d))},()=>{}),
     async isAdmin(){try{await F.doc('config/admin').get();return true}catch(e){BE.aerr=(e&&(e.code||e.message))||String(e);try{const r=await A.currentUser.getIdTokenResult();BE.aerr+=' · '+r.signInProvider+' · v='+r.claims.email_verified}catch(x){}return false}},/* rules let only the teacher read config/* */
     async hasKey(cx){const s=await F.doc('secret/'+(cx||'n3')).get();return s.exists},setKey:(cx,c)=>F.doc('secret/'+(cx||'n3')).set({code:c}),
     async key(cx){const s=await F.doc('secret/'+(cx||'n3')).get();if(s.exists)return s.data().code;if(BE.admin&&cx!=='all'){try{const a=await F.doc('secret/all').get();if(a.exists)return a.data().code}catch(e){}}return null},/* teacher: ALL code opens every course */
@@ -2174,7 +2229,7 @@ function mockApi(){/* localhost test double with the same shape as fbApi */
 /* ---- helpers ---- */
 const ago=ms=>{if(!ms)return'—';const d=Math.floor((Date.now()-ms)/864e5);return d<=0?at('today'):d+' '+at('days')};
 const fdate=ms=>ms?new Date(ms).toISOString().slice(0,10):'—';
-function shrinkImg(file,max=1100,q=.6){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);let u=c.toDataURL('image/jpeg',q);if(u.length>700000)u=c.toDataURL('image/jpeg',.4);res(u)};im.onerror=rej;im.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)})}
+function shrinkImg(file,max=1000,q=.6){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);let u=c.toDataURL('image/jpeg',q);if(u.length>500000)u=c.toDataURL('image/jpeg',.4);if(u.length>500000){const c2=document.createElement('canvas');c2.width=Math.round(c.width*.6);c2.height=Math.round(c.height*.6);c2.getContext('2d').drawImage(c,0,0,c2.width,c2.height);u=c2.toDataURL('image/jpeg',.5)}res(u)};im.onerror=rej;im.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)})}
 const stars=n=>'★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice(0,5-n);
 
 /* ---- account page ---- */
@@ -2245,6 +2300,11 @@ async function renderAccount(){
 }
 
 /* ---- payment page ---- */
+function payErr(x){const c=String((x&&(x.code||x.message))||x||'');
+  if(/permission|unauth/i.test(c))return 'Could not send: please sign out and sign in again, then send once more. ('+c+')';
+  if(/invalid-argument|too large|exceeds|bytes|size/i.test(c))return 'The screenshot is too big. Please crop it, or write the PayPay transaction ID instead. ('+c+')';
+  if(/unavailable|network|offline|deadline/i.test(c)||!navigator.onLine)return 'No internet connection. Check your internet and press Send again.';
+  return at('err')+' ('+c.slice(0,80)+')'}
 function renderPay(){
   if(!BE.ok){location.hash='#acc';return}
   if(!BE.ready){shell('acc',`<div class="card empty">…</div>`);return}
@@ -2259,7 +2319,7 @@ function renderPay(){
   let img='';$('#pyS').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{img=await shrinkImg(f);const pv=$('#pyPrev');pv.src=img;pv.hidden=false}catch(x){img=''}};
   $('#payF').onsubmit=async e=>{e.preventDefault();const txn=$('#pyT').value.trim();if(!img&&!txn){$('#pyE').textContent=at('needShot');return}
     const b=$('#pyB');b.disabled=true;try{await BE.api.pay(BE.user.uid,{name:(BE.prof&&BE.prof.name)||'',email:BE.user.email||'',method:$('#pyM').value,txn,note:$('#pyN').value.trim(),img,amount:cPrice(PAYX()),course:PAYX(),pcode:payCode(BE.user.uid)});toast(at('sent'));try{fetch('https://ntfy.sh/'+NTFY,{method:'POST',body:'New payment report: '+PAYC(PAYX())+' '+PAY.cur+cPrice(PAYX()).toLocaleString('en')+' ('+$('#pyM').value+'). Open Teacher page to approve.',headers:{Title:'BP Nihongo Hub - payment',Tags:'moneybag',Click:'https://bpnihongohub.github.io/#teacher'}}).catch(()=>{})}catch(e){}location.hash='#acc'}
-    catch(x){b.disabled=false;$('#pyE').textContent=at('err')}};
+    catch(x){b.disabled=false;$('#pyE').textContent=payErr(x)}};
 }
 
 /* ---- review page ---- */
@@ -2387,17 +2447,28 @@ const TODO=[/* [id, text, how / link] — only things that need Binod himself (h
 function todoBox(done){const n=TODO.filter(x=>!done[x[0]]).length;
   return `<section class="card ttodo"><details ${n?'open':''}><summary><b>📝 My to-do · Binod (${n} left)</b></summary><ol>${TODO.map(([id,tx,how,url])=>`<li class="${done[id]?'dn':''}"><label><input type="checkbox" data-td="${id}" ${done[id]?'checked':''}> <b>${esc(tx)}</b></label><small>${esc(how)}${url?` <a href="${url}" target="_blank" rel="noopener">Open →</a>`:''}</small></li>`).join('')}</ol></details></section>`}
 const SCT={c:'n5',q:''};
+let KAUTO=0;async function keyAuto(C){/* paid students open a course with the teacher key saved in secret/<course> (row 2 of each code list).
+   It was missing for Nursing/Driving, so their paid students could not open anything. Save every missing one automatically. */
+  if(!BE.admin||Date.now()-KAUTO<36e5)return;KAUTO=Date.now();const fixed=[];
+  for(const cx of ['n3','n4','n5','care','drive','all']){const r=(C[cx]||[])[1];if(!r||!r[0])continue;
+    try{if(!(await BE.api.hasKey(cx))){await BE.api.setKey(cx,r[0]);fixed.push(CNAME(cx))}}catch(e){}}
+  if(fixed.length){toast('🔑 Saved the lock key for: '+fixed.join(', '));beBlk()}}
 async function stCodesBox(){const el=$('#tSCodes');if(!el||!BE.api.cfgGet)return;
   let ck='';try{ck=sessionStorage.getItem('rk_ckey')||''}catch(e){}
   if(ck){try{const E=await fetch('codes.enc.json',{cache:'no-store'}).then(r=>r.json());const kb=b64d(ck.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((ck.length+3)%4));
       const k=await crypto.subtle.importKey('raw',kb,'AES-GCM',false,['decrypt']);const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(E.iv)},k,b64d(E.ct));
-      await BE.api.cfgSet('codes',{d:new TextDecoder().decode(raw),at:Date.now()});sessionStorage.removeItem('rk_ckey');toast('✓ Student codes saved in your Teacher page')}catch(e){el.innerHTML='<section class="card"><b>🎟 Student codes</b><p class="muted">Could not save the codes. Open the link again while signed in as teacher.</p></section>';return}}
-  let C=null,U={};try{const d=await BE.api.cfgGet('codes');C=d&&d.d?JSON.parse(d.d):null}catch(e){}
+      await BE.api.cfgSet('codes',{d:new TextDecoder().decode(raw),at:Date.now(),k:ck,v:E.v||0});sessionStorage.removeItem('rk_ckey');toast('✓ Student codes saved in your Teacher page')}catch(e){el.innerHTML='<section class="card"><b>🎟 Student codes</b><p class="muted">Could not save the codes. Open the link again while signed in as teacher.</p></section>';return}}
+  let C=null,U={};try{let d=await BE.api.cfgGet('codes');
+    if(d&&d.k){try{const E=await fetch('codes.enc.json',{cache:'no-cache'}).then(r=>r.json());if((E.v||0)>(d.v||0)){const kb=b64d(d.k.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((d.k.length+3)%4));
+      const k=await crypto.subtle.importKey('raw',kb,'AES-GCM',false,['decrypt']);const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(E.iv)},k,b64d(E.ct));
+      d={d:new TextDecoder().decode(raw),at:Date.now(),k:d.k,v:E.v};await BE.api.cfgSet('codes',d)}}catch(e){}}
+    C=d&&d.d?JSON.parse(d.d):null}catch(e){}
+  if(C)keyAuto(C);
   if(!C){el.innerHTML='<section class="card"><b>🎟 Student codes</b><p class="muted">Not added yet. Open the special link from Claude once (while signed in here).</p></section>';return}
   await codeAutoFree();try{(await BE.api.codes()).forEach(x=>U[x.id]=x)}catch(e){}
   let G={},H={};try{G=await BE.api.codeGen()}catch(e){}try{const d=await BE.api.cfgGet('codehist');H=d&&d.d?JSON.parse(d.d):{}}catch(e){}
   const cid=(c,k4)=>c+'_'+k4+(G[k4]?'~'+G[k4]:'');
-  const NM={n5:'N5',n4:'N4',n3:'N3',care:'Nursing 介護',drive:'Driving 運転',all:'ALL (every course)'},fm=c=>c.slice(0,4)+'-'+c.slice(4,8)+'-'+c.slice(8);
+  const NM={n5:'N5',n4:'N4',n3:'N3',n2:'N2',n1:'N1',care:'Nursing 介護',drive:'Driving 運転',all:'ALL (every course)'},fm=c=>c.slice(0,4)+'-'+c.slice(4,8)+'-'+c.slice(8);
   const L=(C[SCT.c]||[]).map((r,i)=>({n:i+1,c:r[0],st:r[1],note:r[2],u:U[cid(SCT.c,r[0].slice(0,4))],h:H[SCT.c+'_'+r[0].slice(0,4)]||[]})),q=SCT.q.toLowerCase();
   const rows=L.filter(x=>!q||(x.c+' '+x.st+' '+(x.u&&x.u.email||'')).toLowerCase().includes(q.replace(/-/g,'')));
   const free=L.filter(x=>!x.u&&x.n>2).length;
@@ -2485,7 +2556,7 @@ async function renderTeacher(){
   const q=TD.q.toLowerCase(),L=U.filter(u=>(!TD.cls||u.cls===TD.cls)&&(!q||(u.name+' '+u.email+' '+u.phone).toLowerCase().includes(q)))
     .sort((a,b)=>TD.sort==='name'?String(a.name).localeCompare(b.name):TD.sort==='done'?((b.prog||{}).done||0)-((a.prog||{}).done||0):TD.sort==='joined'?(b.created||0)-(a.created||0):(b.last||0)-(a.last||0));
   const pr=u=>{const g=u.prog||{};return{d:g.done||0,a:g.done?Math.round((g.ok||0)*100/g.done):0,h:Object.values(g.hw||{}).filter(v=>v>=35).length}};
-  let hk=true;try{hk=await BE.api.hasKey(tc)}catch(e){}
+  let hk=true;if(!['n2','n1'].includes(tc))try{hk=await BE.api.hasKey(tc)}catch(e){}
   let hka=true;try{hka=await BE.api.hasKey('all')}catch(e){}
   TLK=[];try{TLK=BE.api.locks?await BE.api.locks():[]}catch(e){}
   let HW=null;try{HW=await BE.api.allHw()}catch(e){HW=null}
@@ -2494,7 +2565,7 @@ async function renderTeacher(){
   let CR=null;try{CR=(await BE.api.classReqs()).sort((a,b)=>(b.created||0)-(a.created||0))}catch(e){CR=null}
   let TDN=LS.get('todo',{});try{TDN=Object.assign({},TDN,await BE.api.todoGet())}catch(e){}
   shell('teacher',`${ph('師',at('tT'),new Date().toISOString().slice(0,10))}
-  <div class="erow" style="margin:0 0 12px">${['n5','n4','n3','care','drive'].map(c=>`<button class="chip ${c===tc?'on':''}" data-tc="${c}">${PAYC(c)}</button>`).join('')}</div>
+  <div class="erow" style="margin:0 0 12px">${['n5','n4','n3','n2','n1','care','drive'].map(c=>`<button class="chip ${c===tc?'on':''}" data-tc="${c}">${PAYC(c)}</button>`).join('')}</div>
   ${(()=>{const ok=PH.filter(p=>p.status==='approved'),sum=a=>a.reduce((t,p)=>t+(+p.amount||0),0),yen=n=>PAY.cur+n.toLocaleString('en'),mo=new Date().toISOString().slice(0,7),tm=ok.filter(p=>fdate(p.decided||p.created).startsWith(mo)),tr=U.filter(u=>isTrialP(u)&&!['n5','n4','n3','n2','n1'].some(c=>isPaidP(u,c))).length;
     return `<section class="card money"><div class="mtop"><div><small>💰 Total received · 合計</small><b>${yen(sum(ok))}</b><span>${ok.length} approved payment(s)</span></div><div><small>📅 This month (${mo})</small><b>${yen(sum(tm))}</b><span>${tm.length} payment(s)</span></div><div><small>⏳ Waiting to check</small><b>${PY.length}</b><span>🎁 On free trial: ${tr}</span></div></div>
     <div class="mgrid">${['n5','n4','n3','n2','n1','care','drive'].map(c=>{const a=ok.filter(p=>(p.course||'n3')===c);return `<div class="mc"><b>${PAYC(c)}</b><i>${yen(sum(a))}</i><span>${a.length} student(s)</span></div>`}).join('')}</div></section>`})()}
@@ -2615,9 +2686,11 @@ window.PSH={shell:(a,b)=>shell(a,b),be:()=>BE,toast:m=>toast(m),
   canKey:c=>!!(BE.user&&!LOCKED&&(BE.admin||isTrialP(BE.prof)||isPaidP(BE.prof,c))),bind:(c,code,all)=>codeBind(c,code,!!all),
   /* lock rule (Binod): only the first unit is free; the rest needs the subscription (paid, code, 3-day trial or teacher) */
   open:lv=>{const p=BE.prof;if(BE.admin)return true;if(LOCKED)return false;if(p&&isTrialP(p))return true;
-    if(['n3','n4','n5'].includes(lv))return !!(MKC[lv]||(p&&isPaidP(p,lv))||LS.get(codeKey(lv),''));
-    return !!(['n3','n4','n5'].some(c=>MKC[c]||(p&&isPaidP(p,c))||LS.get(codeKey(c),'')))},/* N2/N1 not sold yet: open for any subscriber */
-  lockCard:lv=>`<section class="card emptyx" style="text-align:center"><div class="ex-ic">🔒</div><h2>Unit 1 is free</h2><p class="muted">The other units open with the subscription.</p></section><a class="subprem" href="#pay" data-subgo="1"><span class="sc-glow" aria-hidden="true"></span><span class="sc-crown" aria-hidden="true">✦</span><div class="sc-txt"><b class="sc-t">Subscription</b><div class="sc-p">¥${['n2','n1'].includes(lv)?'3,000':'2,000'}</div></div><span class="sc-btn">Subscribe <em>→</em></span></a>`};
+    return !!(MKC[lv]||(p&&isPaidP(p,lv))||LS.get(codeKey(lv),''))},/* N2/N1 (Binod 12-04): own codes + ¥3,000 subscription */
+  lockCard:lv=>`<section class="card emptyx" style="text-align:center"><div class="ex-ic">🔒</div><h2>Unit 1 is free</h2><p class="muted">The other units open with the subscription.</p></section><a class="subprem" href="#pay" data-subgo="1" data-subc="${lv}"><span class="sc-glow" aria-hidden="true"></span><span class="sc-crown" aria-hidden="true">✦</span><div class="sc-txt"><b class="sc-t">Subscription</b><div class="sc-p">¥${['n2','n1'].includes(lv)?'3,000':'2,000'}</div></div><span class="sc-btn">Subscribe <em>→</em></span></a><form class="pcode card" data-lv="${lv}"><b>🎟 Have a code?</b><div class="erow"><input placeholder="XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" required><button class="btn grad">🔓 Open</button></div><div class="err" role="alert"></div></form>`};
+document.addEventListener('submit',async e=>{const f=e.target.closest&&e.target.closest('form.pcode');if(!f)return;e.preventDefault();const b=f.querySelector('button'),er=f.querySelector('.err');b.disabled=true;er.textContent='';
+  const ok=await anyUnlock(f.querySelector('input').value);if(typeof ok==='string'){location.hash='#'+ok.replace(':','/');return}
+  if(!ok){b.disabled=false;er.innerHTML=uerrMsg();return}toast(t('unlocked'));if(window.renderPass&&/^#pass/.test(location.hash))window.renderPass();else render()});
 boot();
 })();
 </script>
