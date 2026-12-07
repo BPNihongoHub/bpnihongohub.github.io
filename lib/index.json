@@ -114,5 +114,41 @@
 "pdfu": "4g",
 "units": 25,
 "items": 95
+},
+{
+"id": "n2-vocab",
+"c": "n2",
+"kind": "vocab",
+"t": "N2 Vocabulary Book",
+"g": "語",
+"src": "All N2 books combined (総まとめ語彙 · 新完全マスター文法 · 500問 · 1000題 · 20日で合格) · own words & Nepali",
+"pdf": "2v01",
+"pdfu": "2v",
+"units": 24,
+"items": 1221
+},
+{
+"id": "n2-kanji",
+"c": "n2",
+"kind": "kanji",
+"t": "N2 Kanji Book",
+"g": "漢",
+"src": "Kanji words from the N2 exam-style books · own words & Nepali",
+"pdf": "2k01",
+"pdfu": "2k",
+"units": 10,
+"items": 312
+},
+{
+"id": "n2-grammar",
+"c": "n2",
+"kind": "grammar",
+"t": "N2 Grammar Book",
+"g": "文",
+"src": "All N2 books combined (総まとめ語彙 · 新完全マスター文法 · 500問 · 1000題 · 20日で合格) · own words & Nepali",
+"pdf": "2g01",
+"pdfu": "2g",
+"units": 26,
+"items": 137
 }
 ]
