@@ -1,7 +1,107 @@
 {
- "updated": "2026-12-04 21:00",
+ "updated": "2026-12-08 02:00",
  "note": "Short summaries in our own easy Japanese, based on NHK headlines. Each item disappears 7 days after its date. Full story: NHK link.",
  "items": [
+  {
+   "d": "2026-12-07",
+   "cat": "safety",
+   "lv": "important",
+   "ja": "西武ホールディングスの会員サイトに不正アクセスがあり、約286万人分の個人情報がもれました。パスワードを変えてください。",
+   "ne": "सेइबु होल्डिङ्सको सदस्य साइटमा अनधिकृत पहुँच भई करिब २८ लाख ६० हजार जनाको व्यक्तिगत विवरण चुहियो। पासवर्ड परिवर्तन गर्नुहोस्।",
+   "en": "Seibu Holdings' member site was hacked; personal data of about 2.86 million people leaked. Change your password.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261207de88006",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-07",
+   "cat": "safety",
+   "lv": "info",
+   "ja": "防災庁は、内水氾濫のときは「安全な場所にとどまる」ことも呼びかける方針です。",
+   "ne": "विपद् व्यवस्थापन निकायले सहरभित्र पानी भरिँदा \"सुरक्षित ठाउँमै बस्नु\" पनि आग्रह गर्ने योजना बनायो।",
+   "en": "The disaster agency will also advise people to \"stay in a safe place\" during inland flooding.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261207de87986",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-07",
+   "cat": "politics",
+   "lv": "info",
+   "ja": "中国海警局の船4隻が、尖閣諸島の近くで一時日本の海に入りました。",
+   "ne": "चीनको तटरक्षकका ४ जहाज केही समय सेन्काकु टापु नजिक जापानी समुद्री क्षेत्रमा पसे।",
+   "en": "Four China Coast Guard ships briefly entered Japanese waters near the Senkaku Islands.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261207de88034",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-07",
+   "cat": "economy",
+   "lv": "info",
+   "ja": "経団連の会長は、政治のお金について、はっきり説明するよう求めました。",
+   "ne": "केइदानरेनका अध्यक्षले राजनीतिक कोषबारे पारदर्शी र छिटो स्पष्टीकरण माग गरे।",
+   "en": "Keidanren's chairman called for transparency and quick explanations on political funds.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261207de88021",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-07",
+   "cat": "culture",
+   "lv": "info",
+   "ja": "滋賀県野洲市で、神職が冬のびわ湖に入る伝統の神事が行われました。",
+   "ne": "सिगाको यासुमा पुजारीहरू जाडोमा बिवा तालमा पस्ने परम्परागत धार्मिक अनुष्ठान भयो।",
+   "en": "Yasu, Shiga: Shinto priests entered winter Lake Biwa in a traditional ritual.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261207de87682",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-06",
+   "cat": "weather",
+   "lv": "safety",
+   "ja": "佐賀県や北陸で12月としては記録的な大雨になりました。土砂災害に気をつけてください。",
+   "ne": "सागा र होकुरिकुमा डिसेम्बरका लागि रेकर्ड भारी वर्षा भयो। पहिरोबाट सावधान रहनुहोस्।",
+   "en": "Saga and Hokuriku had record December rainfall. Beware of landslides.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261206de87295",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-06",
+   "cat": "weather",
+   "lv": "safety",
+   "ja": "空気がとても不安定で、8日の午前まで、かみなりや突風に気をつけてください。",
+   "ne": "वायुमण्डल धेरै अस्थिर छ, ८ गते बिहानसम्म चट्याङ र हावाहुरीबाट सावधान रहनुहोस्।",
+   "en": "Very unstable air: watch for lightning and gusts until the morning of the 8th.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261206de87229",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-05",
+   "cat": "foreigners",
+   "lv": "info",
+   "ja": "長野県の上高地に来た人は180万人以上で、外国人の宿泊者は過去最多になりました。",
+   "ne": "नागानोको कामिकोचीमा १८ लाखभन्दा बढी मानिस आए, विदेशी बास बस्नेको संख्या रेकर्ड भयो।",
+   "en": "Kamikochi, Nagano, drew over 1.8 million visitors; foreign overnight stays hit a record.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261205de86826",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-05",
+   "cat": "foreigners",
+   "lv": "important",
+   "ja": "海外のアカウントが日本人のふりをしてSNSに体験談をたくさん投稿し、外国人差別の内容もありました。SNSの情報に気をつけましょう。",
+   "ne": "विदेशी खाताहरूले जापानी भएको बहाना गरी सामाजिक सञ्जालमा धेरै पोस्ट गरे, जसमा विदेशीविरुद्ध भेदभावका कुरा पनि थिए। सामाजिक सञ्जालका सूचनामा होसियार हुनुहोस्।",
+   "en": "Overseas accounts posing as Japanese flooded SNS with \"experience\" posts, some discriminating against foreigners. Be careful with SNS info.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261201de84134",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-05",
+   "cat": "world",
+   "lv": "info",
+   "ja": "パキスタンの鉱山の施設がおそわれ、5人が亡くなり、外国人をふくむ約20人が人質になりました。",
+   "ne": "पाकिस्तानको खानीमा आक्रमण हुँदा ५ जनाको मृत्यु भयो र विदेशी सहित करिब २० जना बन्धक बनाइए।",
+   "en": "Attack on a Pakistan mine: 5 dead, about 20 hostages including foreigners.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261205de86734",
+   "src": "NHK"
+  },
   {
    "d": "2026-12-04",
    "cat": "foreigners",
@@ -520,296 +620,6 @@
    "ne": "ठूलो कानुनी फर्मका पूर्व विदेशी वकिल लगायत भित्री सूचनाको आधारमा सेयर कारोबार गरेको आरोपमा पक्राउ परे।",
    "en": "Former foreign lawyers at a major law firm were arrested on suspicion of insider trading.",
    "u": "https://news.web.nhk/newsweb/na/nd-20261202de85314",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-01",
-   "cat": "weather",
-   "lv": "safety",
-   "ja": "東北の日本海側では、昼前まで強い風や高い波、土砂災害に十分気をつけてください。",
-   "ne": "तोहोकुको जापान सागरतर्फ दिउँसोअघिसम्म तेज हावा, अग्लो छाल र पहिरोबाट धेरै सावधान रहनुहोस्।",
-   "en": "Sea-of-Japan side of Tohoku: watch for strong winds, high waves and landslides until late morning.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261201de84087",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-01",
-   "cat": "weather",
-   "lv": "safety",
-   "ja": "北海道の渡島・桧山地方に、竜巻に注意するよう情報が出ました。",
-   "ne": "होक्काइडोको ओसिमा र हियामा क्षेत्रमा आँधीबेहरी (竜巻) बाट सावधान रहन सूचना जारी भयो।",
-   "en": "Tornado alert issued for the Oshima and Hiyama areas of Hokkaido.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261201de84081",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-01",
-   "cat": "foreigners",
-   "lv": "important",
-   "ja": "交通安全白書は、外国人ドライバーの事故を減らすための対策を強くするべきだとしています。",
-   "ne": "सडक सुरक्षा श्वेतपत्रले विदेशी चालकका दुर्घटना घटाउन उपाय कडा बनाउनुपर्ने बतायो।",
-   "en": "The traffic safety white paper calls for stronger measures to prevent accidents by foreign drivers.",
-   "u": "https://news.web.nhk/newsweb/na/na-k10015148091000",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-01",
-   "cat": "society",
-   "lv": "safety",
-   "ja": "東京のJR馬喰町駅で女性がホームから突き落とされて亡くなったとみられ、中国籍の留学生が逮捕されました。",
-   "ne": "टोकियोको JR बाकुरोचो स्टेशनमा एक महिलालाई प्लेटफर्मबाट धकेलिएर मृत्यु भएको आशंका छ, चिनियाँ नागरिक विद्यार्थी पक्राउ परे।",
-   "en": "A woman died after apparently being pushed at JR Bakurocho Station, Tokyo; a Chinese student was arrested.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261201de84024",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-01",
-   "cat": "politics",
-   "lv": "info",
-   "ja": "消費税を下げる法律の案について、立憲民主党は高市首相が出て質問に答えるよう求めています。",
-   "ne": "उपभोग कर घटाउने विधेयकबारे CDP ले प्रधानमन्त्री ताकाइची आफैँ आएर प्रश्नको जवाफ दिनुपर्ने माग गरेको छ।",
-   "en": "On the consumption-tax cut bill, the CDP wants PM Takaichi to attend and answer questions.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261201de84032",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-01",
-   "cat": "transport",
-   "lv": "info",
-   "ja": "リニア中央新幹線の名古屋駅の工事が、東山線の工区でも遅れています（JR東海）。",
-   "ne": "लिनियर सिन्कान्सेनको नागोया स्टेशन निर्माण हिगासियामा लाइन खण्डमा पनि ढिलो भइरहेको JR सेन्ट्रलले बतायो।",
-   "en": "JR Central: Linear Shinkansen construction at Nagoya Station is also delayed in the Higashiyama Line section.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261201de84015",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-01",
-   "cat": "society",
-   "lv": "important",
-   "ja": "浜岡原子力発電所の不正は、いちばん重いレベルのルール違反だと規制庁が評価する方針です。",
-   "ne": "हामाओका आणविक बिजुली केन्द्रको अनियमिततालाई सबैभन्दा गम्भीर स्तरको नियम उल्लङ्घन मान्ने नियामक निकायको योजना छ।",
-   "en": "Regulators plan to rate the Hamaoka nuclear plant misconduct as the most serious level of rule violation.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261130de83995",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-01",
-   "cat": "society",
-   "lv": "info",
-   "ja": "日本製鉄の工場の爆発事故から1年です。会社は安全を一番大切にすると話しました。",
-   "ne": "निप्पोन स्टिलको कारखानामा विस्फोट भएको एक वर्ष भयो। कम्पनीले सुरक्षालाई पहिलो प्राथमिकता दिने बतायो।",
-   "en": "One year after the Nippon Steel plant explosion, the company pledged to put safe operation first.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261201de84008",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-01",
-   "cat": "world",
-   "lv": "info",
-   "ja": "中国で初めて、外国人の宇宙飛行士が宇宙から地球に帰ってきました。",
-   "ne": "चीनमा पहिलो पटक विदेशी अन्तरिक्ष यात्री अन्तरिक्षबाट पृथ्वी फर्किए।",
-   "en": "For the first time, a foreign astronaut has returned to Earth on a Chinese mission.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261201de84010",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-01",
-   "cat": "world",
-   "lv": "info",
-   "ja": "国際刑事裁判所（ICC）の赤根智子所長が、会議で各国に支援を求めました。",
-   "ne": "अन्तर्राष्ट्रिय फौजदारी अदालत (ICC) की अध्यक्ष अकाने तोमोकोले सम्मेलनमा देशहरूसँग सहयोग मागिन्।",
-   "en": "ICC President Tomoko Akane asked member states for support at their assembly.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261201de84055",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-01",
-   "cat": "safety",
-   "lv": "safety",
-   "ja": "JR馬喰町駅の事件で、逮捕された人は15分ぐらいホームを歩き回っていたことがわかりました。駅のホームでは、線路から離れて立ちましょう。",
-   "ne": "JR बाकुरोचो स्टेशनको घटनामा पक्राउ परेका व्यक्ति करिब १५ मिनेट प्लेटफर्ममा घुमिरहेको पत्ता लाग्यो। स्टेशनको प्लेटफर्ममा रेलमार्गबाट टाढा उभिनुहोस्।",
-   "en": "Bakurocho Station case: the suspect wandered the platform for about 15 minutes. Stand back from the edge on platforms.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261201de84593",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-01",
-   "cat": "accident",
-   "lv": "safety",
-   "ja": "福岡県上毛町で、軽自動車が川のそばの土手から落ちて、1人が亡くなりました。",
-   "ne": "फुकुओकाको कोगे सहरमा सानो गाडी खोला छेउको डिलबाट खस्दा एक जनाको मृत्यु भयो।",
-   "en": "Koge, Fukuoka: a light car fell from a riverbank and one person died.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261201de84678",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-01",
-   "cat": "economy",
-   "lv": "info",
-   "ja": "株の値段が少し上がりました。円の値段は少しだけ動きました。",
-   "ne": "सेयरको मूल्य अलिकति बढ्यो। येनको मूल्य थोरै मात्र हल्लियो।",
-   "en": "Stocks rose slightly; the yen moved only a little.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261201de84265",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-01",
-   "cat": "economy",
-   "lv": "info",
-   "ja": "熊本の地震で被害を受けた工場や店で、また仕事を始める動きがあります。",
-   "ne": "कुमामोतो भूकम्पले क्षति पुगेका कारखाना र पसलहरूले फेरि काम सुरु गर्न थालेका छन्।",
-   "en": "Factories and shops hit by the Kumamoto quake are starting to reopen.",
-   "u": "https://news.web.nhk/newsweb/na/na-k10015193321000",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-01",
-   "cat": "world",
-   "lv": "info",
-   "ja": "核兵器を禁止する条約の会議で、日本の被爆者が核兵器をなくすよう訴えました。",
-   "ne": "आणविक हतियार प्रतिबन्ध सन्धिको सम्मेलनमा जापानका परमाणु बम पीडितहरूले आणविक हतियार हटाउन आग्रह गरे।",
-   "en": "At the nuclear weapons ban treaty meeting, Japanese atomic-bomb survivors called for abolishing nuclear weapons.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261201de84655",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-01",
-   "cat": "society",
-   "lv": "info",
-   "ja": "宮城県の山の中で2人が見つかった事件で、女子高校生のスマホの電源が途中で切られた可能性があると調べられています。",
-   "ne": "मियागीको पहाडमा दुई जनाको शव भेटिएको घटनामा, हाईस्कूल छात्राको मोबाइल बीचमै बन्द गरिएको हुन सक्ने भनी अनुसन्धान भइरहेको छ।",
-   "en": "Miyagi mountain case: police think the high-school girl's phone may have been switched off partway.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261201de84211",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-11-30",
-   "cat": "quake",
-   "lv": "important",
-   "ja": "アリューシャン列島でM7.5の大きい地震がありました。日本では海の高さが少し変わるかもしれませんが、被害の心配はありません。",
-   "ne": "अलास्काको एलुसियन टापुमा M7.5 को ठूलो भूकम्प गयो। जापानमा समुद्रको सतह अलिकति फेरिन सक्छ, तर क्षतिको चिन्ता छैन।",
-   "en": "An M7.5 quake struck the Aleutian Islands. Japan may see small sea-level changes, but no damage is expected.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261130de83571",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-11-30",
-   "cat": "politics",
-   "lv": "important",
-   "ja": "高市首相は、消費税を下げる法律などを決めるために、野党と話し合うように言いました。",
-   "ne": "प्रधानमन्त्री ताकाइचीले उपभोग कर (消費税) घटाउने कानुन लगायत पास गराउन विपक्षीसँग छलफल गर्न निर्देशन दिइन्।",
-   "en": "PM Takaichi told her party to work with the opposition to pass bills including a consumption-tax cut.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261130de83971",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-11-30",
-   "cat": "politics",
-   "lv": "info",
-   "ja": "3人目からの子どもに1000万円を新しく配る案について、自民党の幹部は「そうではない」と説明しました。",
-   "ne": "तेस्रो वा सोभन्दा पछिको बच्चालाई नयाँ १ करोड येन दिने प्रस्ताव होइन भनी LDP का नेताले स्पष्ट पारे।",
-   "en": "An LDP executive said the population-strategy proposal is not a new ¥10 million payment for third and later children.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261130de83911",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-11-30",
-   "cat": "economy",
-   "lv": "info",
-   "ja": "円の値段が下がりました（円安）。",
-   "ne": "येनको मूल्य घट्यो (येन कमजोर भयो)।",
-   "en": "The yen weakened.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261130de83908",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-11-30",
-   "cat": "culture",
-   "lv": "info",
-   "ja": "日本の「書道」が、ユネスコの無形文化遺産になることになりました。",
-   "ne": "जापानको \"सुलेखन कला (書道)\" युनेस्कोको अमूर्त सांस्कृतिक सम्पदामा सूचीकृत हुने भयो।",
-   "en": "Japanese calligraphy (shodo) is set to become a UNESCO Intangible Cultural Heritage.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261130de83505",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-11-30",
-   "cat": "safety",
-   "lv": "safety",
-   "ja": "群馬県前橋市の町の中で、地下の水路のカメラにクマが写りました。クマに気をつけてください。",
-   "ne": "गुन्माको माएबासी सहरभित्र भूमिगत नालाको क्यामेरामा भालु देखियो। भालुबाट सावधान रहनुहोस्।",
-   "en": "Maebashi, Gunma: a bear was caught on camera in an underground channel in the city. Watch out for bears.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261130de83740",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-11-30",
-   "cat": "safety",
-   "lv": "important",
-   "ja": "特殊詐欺（電話などでお金をだましとる犯罪）に気をつけるように、警察などが呼びかけました。",
-   "ne": "फोन आदिबाट पैसा ठग्ने अपराध (特殊詐欺) बाट सावधान रहन प्रहरी लगायतले आग्रह गरे।",
-   "en": "Police and others urged people to watch out for phone and other \"special fraud\" scams.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261130de83661",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-11-30",
-   "cat": "transport",
-   "lv": "info",
-   "ja": "JR総武快速線は、止まっていましたが、また動き始めました。",
-   "ne": "रोकिएको JR सोबु र्‍यापिड लाइन फेरि चल्न थाल्यो।",
-   "en": "The JR Sobu Rapid Line has resumed service.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261130de83962",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-11-29",
-   "cat": "weather",
-   "lv": "safety",
-   "ja": "日本海側の山を中心に雪が降り、全国で冬の寒さになりました。なだれに気をつけてください。",
-   "ne": "जापान सागरतर्फका पहाडमा हिउँ पर्‍यो र देशभर जाडो भयो। हिमपहिरो (なだれ) बाट सावधान रहनुहोस्।",
-   "en": "Snow mainly in Sea-of-Japan-side mountains; winter cold nationwide. Beware of avalanches.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261129de83132",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-11-29",
-   "cat": "accident",
-   "lv": "safety",
-   "ja": "栃木県さくら市で、店と家が焼ける火事があり、男性1人が亡くなりました。",
-   "ne": "तोचिगीको साकुरा सहरमा पसल र घर जल्ने आगलागीमा एक पुरुषको मृत्यु भयो।",
-   "en": "Sakura, Tochigi: a fire burned a shop-house; one man died.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261129de83235",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-11-29",
-   "cat": "foreigners",
-   "lv": "important",
-   "ja": "大きい運送会社で、「特定技能」の外国人ドライバーを雇う動きがあります。でも課題もあります。",
-   "ne": "ठूला ढुवानी कम्पनीहरूले \"特定技能\" भिसाका विदेशी चालक भर्ना गर्न थालेका छन्, तर केही चुनौती पनि छन्।",
-   "en": "Major logistics firms are starting to hire foreign drivers under Specified Skilled Worker (SSW) status, though challenges remain.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261129de83366",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-11-28",
-   "cat": "sports",
-   "lv": "info",
-   "ja": "フィギュアスケートのNHK杯で、男子はマリニン選手が優勝し、女子の千葉百音選手は2位でした。",
-   "ne": "फिगर स्केटिङ NHK कपमा पुरुषतर्फ मालिनिनले जिते र महिलातर्फ चिबा मोने दोस्रो भइन्।",
-   "en": "Figure skating NHK Trophy: Malinin won the men's title; Mone Chiba was second in the women's.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261128de82900",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-11-28",
-   "cat": "economy",
-   "lv": "info",
-   "ja": "政府は、データセンターを作るときのための指針を作ることにしました。",
-   "ne": "सरकारले डाटा सेन्टर बनाउँदा पालना गर्ने निर्देशिका बनाउने भयो।",
-   "en": "The government will draw up guidelines for building data centers.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261128de82863",
    "src": "NHK"
   }
  ]
