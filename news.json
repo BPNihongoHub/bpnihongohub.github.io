@@ -1,7 +1,87 @@
 {
- "updated": "2026-12-08 02:00",
+ "updated": "2026-12-08 09:00",
  "note": "Short summaries in our own easy Japanese, based on NHK headlines. Each item disappears 7 days after its date. Full story: NHK link.",
  "items": [
+  {
+   "d": "2026-12-08",
+   "cat": "transport",
+   "lv": "important",
+   "ja": "東武東上線が一部で運転を見合わせています。",
+   "ne": "तोबु तोजो लाइनका केही खण्डमा रेल रोकिएको छ।",
+   "en": "Tobu Tojo Line service is partly suspended.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261208de88103",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-08",
+   "cat": "politics",
+   "lv": "important",
+   "ja": "消費税を下げる法律の案について、国民民主党と公明党の賛成が決まらず、無所属の議員にも協力を求めています。",
+   "ne": "उपभोग कर घटाउने विधेयकमा DPFP र कोमेइतोको समर्थन पक्का भएको छैन, स्वतन्त्र सांसदहरूसँग पनि सहयोग माग्दैछन्।",
+   "en": "Consumption-tax cut bill: no firm support yet from DPFP and Komeito; independents are being approached.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261207de88022",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-08",
+   "cat": "politics",
+   "lv": "info",
+   "ja": "政府は、防衛費の水準は日本が自分で決めるとし、与党との話し合いを急ぐ方針です。",
+   "ne": "सरकारले रक्षा खर्चको स्तर जापान आफैँले तय गर्ने भन्दै सत्तापक्षसँग छलफल छिटो गर्ने नीति लियो।",
+   "en": "The government says Japan decides its own defense spending level and will speed up talks with the ruling parties.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261207de88023",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-08",
+   "cat": "economy",
+   "lv": "info",
+   "ja": "金融庁は、銀行ではないファンドなども、お金を貸す仕事に入りやすくする方針です。",
+   "ne": "वित्तीय सेवा निकायले बैंकबाहेकका फन्ड आदिलाई पनि ऋण दिने व्यवसायमा प्रवेश सजिलो बनाउने योजना बनायो।",
+   "en": "The FSA plans to ease rules so funds and other non-banks can enter the lending business.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261207de88062",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-08",
+   "cat": "economy",
+   "lv": "info",
+   "ja": "名古屋の会社サン電子が、300億円以上の申告漏れを指摘されましたが、会社は不服を申し立てています。",
+   "ne": "नागोयाको सान डेन्सी कम्पनीलाई ३० अर्ब येनभन्दा बढी आय लुकाएको भनियो, कम्पनीले यसको विरोध गरेको छ।",
+   "en": "Nagoya firm Sun Corporation was told it under-reported over ¥30 billion; it has filed an appeal.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261208de88083",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-08",
+   "cat": "society",
+   "lv": "info",
+   "ja": "福岡の駐輪場で男性が刺された事件で、容疑者はクレジットカードで刃物が買えず、お金に困っていた可能性があります。",
+   "ne": "फुकुओकाको साइकल पार्किङ छुरा प्रहार घटनाका आरोपीले क्रेडिट कार्डले चक्कु किन्न नसकेको र पैसाको अभावमा रहेको हुन सक्ने देखियो।",
+   "en": "Fukuoka stabbing: the suspect could not buy a knife by credit card and may have been short of money.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261207de88049",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-08",
+   "cat": "education",
+   "lv": "info",
+   "ja": "三重県鳥羽市で、小学生がロケットのしくみを学びました。",
+   "ne": "मिएको तोबामा प्राथमिक विद्यालयका विद्यार्थीले रकेट कसरी चल्छ भनेर सिके।",
+   "en": "Toba, Mie: elementary pupils learned how rockets work.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261208de88086",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-08",
+   "cat": "world",
+   "lv": "info",
+   "ja": "シリアのアサド政権がたおれてから2年です。アメリカとの関係は強くなりましたが、復興はまだ途中です。",
+   "ne": "सिरियामा असद शासन ढलेको २ वर्ष भयो। अमेरिकासँग सम्बन्ध बलियो भयो तर पुनर्निर्माण आधा बाटोमै छ।",
+   "en": "Two years after Assad's fall, Syria has closer US ties but reconstruction is only halfway.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261207de88031",
+   "src": "NHK"
+  },
   {
    "d": "2026-12-07",
    "cat": "safety",
