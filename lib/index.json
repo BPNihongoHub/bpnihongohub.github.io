@@ -150,5 +150,41 @@
 "pdfu": "2g",
 "units": 26,
 "items": 137
+},
+{
+"id": "n1-vocab",
+"c": "n1",
+"kind": "vocab",
+"t": "N1 Vocabulary Book",
+"g": "語",
+"src": "All N1 books combined (総まとめ語彙 · 総まとめ漢字 · 新完全マスター文法 · 1000題) · own words & Nepali",
+"pdf": "1v01",
+"pdfu": "1v",
+"units": 24,
+"items": 1439
+},
+{
+"id": "n1-kanji",
+"c": "n1",
+"kind": "kanji",
+"t": "N1 Kanji Book",
+"g": "漢",
+"src": "Kanji words from the N1 books (総まとめ漢字 · 1000題) · own words & Nepali",
+"pdf": "1k01",
+"pdfu": "1k",
+"units": 10,
+"items": 574
+},
+{
+"id": "n1-grammar",
+"c": "n1",
+"kind": "grammar",
+"t": "N1 Grammar Book",
+"g": "文",
+"src": "All N1 books combined (総まとめ語彙 · 総まとめ漢字 · 新完全マスター文法 · 1000題) · own words & Nepali",
+"pdf": "1g01",
+"pdfu": "1g",
+"units": 25,
+"items": 134
 }
 ]

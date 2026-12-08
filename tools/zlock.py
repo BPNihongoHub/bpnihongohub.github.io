@@ -6,10 +6,10 @@
 import sys, json, gzip, base64, os
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 M = json.load(open(sys.argv[1]))
-FILES = [('n3', 'locked.json'), ('n3', 'units-locked.json'), ('n4', 'locked-n4.json'), ('n4', 'units-n4-locked.json'), ('n5', 'locked-n5.json'), ('n5', 'units-n5-locked.json'), ('n2', 'locked-n2.json'), ('n2', 'units-n2-locked.json')]
+FILES = [('n3', 'locked.json'), ('n3', 'units-locked.json'), ('n4', 'locked-n4.json'), ('n4', 'units-n4-locked.json'), ('n5', 'locked-n5.json'), ('n5', 'units-n5-locked.json'), ('n2', 'locked-n2.json'), ('n2', 'units-n2-locked.json'), ('n1', 'locked-n1.json'), ('n1', 'units-n1-locked.json')]
 def tag(L): return (L['iv'][:16].ljust(16) + str(len(L['ct'])).rjust(16, '0')).encode()
 for cx, f in FILES:
-    if not os.path.exists(f): continue
+    if not os.path.exists(f) or cx not in M: continue
     L = json.load(open(f)); k = AESGCM(base64.b64decode(M[cx]))
     pt = k.decrypt(base64.b64decode(L['iv']), base64.b64decode(L['ct']), None); json.loads(pt)
     iv = os.urandom(12); out = b'BPZ1' + tag(L) + iv + k.encrypt(iv, gzip.compress(pt, 9), None)
