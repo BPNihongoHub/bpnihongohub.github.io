@@ -1373,8 +1373,8 @@ function renderUnlock(){
     const ok=await anyUnlock($('#ucode').value);if(typeof ok==='string'){location.hash='#'+ok.replace(':','/');return}if(!ok){b.disabled=false;b.textContent='🔓 '+t('unlockBtn');$('#uerr').innerHTML=uerrMsg()}else{toast(t('unlocked')+(CODEUNTIL?' · Open until '+fdate(CODEUNTIL):''))}};
 }
 /* ---------- home ---------- */
-const COURSES=[['n5','JLPT N5','入門',1],['n4','JLPT N4','初級',1],['n3','JLPT N3','中級',1],['n2','JLPT N2','中上級',1],['n1','JLPT N1','上級',0],['jft','JFT-Basic','A2',0],['bjt','BJT','Business',0],['ssw','SSW 特定技能','Skills',0],['food','Food 外食','SSW',0],['care','Nursing Care','SSW',1],['drive','Driving licence','運転免許',1]];
-const exam=()=>LS.get('exam','n3');
+const COURSES=[['n5','JLPT N5','入門',1],['n4','JLPT N4','初級',1],['n3','JLPT N3','中級',1],Object.defineProperty(['n2','JLPT N2','中上級',0],3,{get:()=>window.ADM?1:0}),['n1','JLPT N1','上級',0],['jft','JFT-Basic','A2',0],['bjt','BJT','Business',0],['ssw','SSW 特定技能','Skills',0],['food','Food 外食','SSW',0],['care','Nursing Care','SSW',1],['drive','Driving licence','運転免許',1]];
+const exam=()=>{const e=LS.get('exam','n3');return e==='n2'&&!window.ADM?'n3':e};/* Binod 12-08: N2 hidden (only-me) — visible only to the teacher login */
 function typeStats(ty){const qs=D.q.filter(q=>q.t===ty);let done=0,ok=0;qs.forEach(q=>{const v=P.res[qid(q)];if(v!=null){done++;ok+=v}});return{total:qs.length,done,ok}}
 function secStats(types){return types.map(typeStats).reduce((a,b)=>({total:a.total+b.total,done:a.done+b.done,ok:a.ok+b.ok}),{total:0,done:0,ok:0})}
 function badges(){const done=Object.keys(P.res).length,st=streak(),k=secStats(KANJI_T),m=secStats(MEAN_T);
@@ -2068,11 +2068,11 @@ async function beInit(){
       firebase.initializeApp(FBCONF);BE.api=fbApi();BE.ok=true;if(FBCONF.measurementId)loadScript(b+'firebase-analytics-compat.js').then(()=>{const an=firebase.analytics();window.BPLog=(n,o)=>{try{an.logEvent(n,o||{})}catch(e){}};window.addEventListener('hashchange',()=>BPLog('page_view',{page_path:'/'+location.hash}))}).catch(()=>{})}catch(e){BE.ok=false}}
   if(!BE.ok){BE.ready=true;return}
   if(BE.api.blk)BE.api.blk().then(b=>{if(!b)return;LS.set('blk',b);for(const cx of ['n3','n5','n4','n2','n1']){const c=LS.get(codeKey(cx),'');if(c&&b.includes(c.toUpperCase().replace(/[^0-9A-Z]/g,'').slice(0,4))){LS.set(codeKey(cx),'');if(cx===DX&&UNL)location.reload()}}});
-  BE.api.onAuth(async u=>{BE.user=u;BE.prof=null;BE.admin=false;
+  BE.api.onAuth(async u=>{BE.user=u;BE.prof=null;BE.admin=false;window.ADM=false;
     if(u){BE.err='';/* the three start-up reads run at the same time (was one after another) */
       const [rp,ra,rl]=await Promise.allSettled([BE.api.touch(u),BE.api.isAdmin(),BE.api.locks?BE.api.locks():Promise.resolve([])]);
       if(rp.status==='fulfilled')BE.prof=rp.value;else{const e=rp.reason;BE.err='profile: '+((e&&(e.code||e.message))||e)}
-      BE.admin=ra.status==='fulfilled'&&ra.value===true;
+      BE.admin=ra.status==='fulfilled'&&ra.value===true;window.ADM=BE.admin;
       if(BE.admin)beBlk();
       LOCKED=!BE.admin&&rl.status==='fulfilled'&&(rl.value||[]).includes(u.uid);
       if(LOCKED){['n3','n4','n5','n2','n1'].forEach(c=>LS.set(codeKey(c),''));if(UNL||Object.keys(MKC).length){BE.ready=true;location.reload();return}}
