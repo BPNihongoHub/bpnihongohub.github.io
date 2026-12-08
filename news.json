@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08 09:00",
+ "updated": "2026-12-08 21:00",
  "note": "Short summaries in our own easy Japanese, based on NHK headlines. Each item disappears 7 days after its date. Full story: NHK link.",
  "items": [
   {
@@ -80,6 +80,126 @@
    "ne": "सिरियामा असद शासन ढलेको २ वर्ष भयो। अमेरिकासँग सम्बन्ध बलियो भयो तर पुनर्निर्माण आधा बाटोमै छ।",
    "en": "Two years after Assad's fall, Syria has closer US ties but reconstruction is only halfway.",
    "u": "https://news.web.nhk/newsweb/na/nd-20261207de88031",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-08",
+   "cat": "safety",
+   "lv": "safety",
+   "ja": "香川県観音寺市で家が火事になり、1人がなくなっているのが見つかりました。",
+   "ne": "कागावाको कान्नोन्जीमा घरमा आगलागी भयो, एक जनाको शव भेटियो।",
+   "en": "A house fire in Kan-onji, Kagawa; one body was found.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261208de88646",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-08",
+   "cat": "accident",
+   "lv": "important",
+   "ja": "広島県福山市で、道をわたっていた男性が車にひかれてなくなりました。",
+   "ne": "हिरोशिमाको फुकुयामामा सडक पार गर्दै गरेका पुरुषलाई कारले ठक्कर दिँदा मृत्यु भयो।",
+   "en": "A man crossing a national road in Fukuyama, Hiroshima, was hit by a car and died.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261208de88111",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-08",
+   "cat": "weather",
+   "lv": "safety",
+   "ja": "盛岡市は、寒くなる前に水道管の水をぬくよう呼びかけています。",
+   "ne": "मोरिओका सहरले चिसो बढ्नुअघि पानीको पाइपबाट पानी निकाल्न आग्रह गरेको छ।",
+   "en": "Morioka asks residents to drain water pipes before the coldest season.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261208de88457",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-08",
+   "cat": "accident",
+   "lv": "safety",
+   "ja": "北海道北見市のトンネルで車2台がぶつかりました。道がこおってすべったかもしれません。",
+   "ne": "होक्काइडोको कितामीमा सुरुङभित्र दुई गाडी ठोक्किए। सडक जमेर चिप्लिएको हुन सक्छ।",
+   "en": "Two cars collided in a tunnel in Kitami, Hokkaido; an icy road may be the cause.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261208de88463",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-08",
+   "cat": "economy",
+   "lv": "important",
+   "ja": "10月の家計の消費支出は、前の年より1.4％へりました。11か月つづけてへっています。",
+   "ne": "अक्टोबरमा घरपरिवारको खर्च गत वर्षभन्दा १.४% घट्यो, लगातार ११ महिनादेखि घट्दैछ।",
+   "en": "Real household spending in October fell 1.4% year on year, the 11th straight drop.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261208de88104",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-08",
+   "cat": "economy",
+   "lv": "info",
+   "ja": "景気ウォッチャー調査が2か月つづけて下がりました。物価高の声が多いです。",
+   "ne": "\"इकोनोमी वाचर\" सर्वेक्षण लगातार दुई महिना घट्यो; महँगीको गुनासो धेरै छ।",
+   "en": "The Economy Watchers survey fell for a second month, with many citing high prices.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261208de88411",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-08",
+   "cat": "economy",
+   "lv": "info",
+   "ja": "自民党は、新しいマンションを短い間に売り買いすることをへらす税を話しています。",
+   "ne": "LDP ले नयाँ म्यानसन छोटो समयमा किनबेच गर्ने कुरा घटाउन कर नियमबारे छलफल गर्दैछ।",
+   "en": "The LDP tax panel discusses curbing short-term resale of new condominiums.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261208de88293",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-08",
+   "cat": "politics",
+   "lv": "info",
+   "ja": "立憲民主党は、ほかの党ともう一度いっしょになる話し合いを呼びかけます。",
+   "ne": "संवैधानिक लोकतान्त्रिक पार्टीले अर्को पार्टीसँग फेरि एक हुन छलफल गर्न आह्वान गर्ने भयो।",
+   "en": "The CDP will call on another party for talks on reuniting.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261208de88235",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-08",
+   "cat": "safety",
+   "lv": "info",
+   "ja": "三重県で警察官が、お酒を飲んで車を運転したうたがいで逮捕されました。",
+   "ne": "मिएमा एक प्रहरीलाई रक्सी पिएर गाडी चलाएको आशंकामा पक्राउ गरियो।",
+   "en": "A police officer in Mie was arrested on suspicion of drunk driving.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261208de88642",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-08",
+   "cat": "society",
+   "lv": "info",
+   "ja": "鳥取県のスキー場で4人がなくなったなだれから16年で、花をそなえました。",
+   "ne": "तोत्तोरीको स्की रिसोर्टमा हिमपहिरोले ४ जनाको ज्यान गएको १६ वर्ष पुगेकोमा फूल चढाइयो।",
+   "en": "Flowers were laid 16 years after an avalanche killed four at a ski area in Tottori.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261208de88430",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-08",
+   "cat": "society",
+   "lv": "info",
+   "ja": "京都市は、仕事が原因でなくなった幹部の家族にお金をはらうことで合意しました。",
+   "ne": "क्योटो सहरले कामका कारण मृत्यु भएका अधिकारीको परिवारलाई क्षतिपूर्ति दिन सहमति गर्‍यो।",
+   "en": "Kyoto City agreed to pay a settlement to the family of an official who died from work.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261208de88467",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-08",
+   "cat": "economy",
+   "lv": "info",
+   "ja": "円の相場は、あまり動きませんでした。",
+   "ne": "येनको विनिमय दरमा खासै परिवर्तन भएन।",
+   "en": "The yen moved only slightly.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261208de88585",
    "src": "NHK"
   },
   {
