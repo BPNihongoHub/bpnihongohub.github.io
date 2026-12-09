@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09 09:00",
+ "updated": "2026-12-09 21:00",
  "note": "Short summaries in our own easy Japanese, based on NHK headlines. Each item disappears 7 days after its date. Full story: NHK link.",
  "items": [
   {
@@ -120,6 +120,96 @@
    "ne": "महारानी ६३ वर्षको हुनुभयो।",
    "en": "The Empress turned 63.",
    "u": "https://news.web.nhk/newsweb/na/nd-20261208de88635",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-09",
+   "cat": "transport",
+   "lv": "safety",
+   "ja": "JALとANAでシステムの問題があり、飛行機の欠航や遅れが出ました。システムはなおりましたが、影響がつづいています。",
+   "ne": "JAL र ANA मा प्रणाली समस्या आउँदा उडान रद्द र ढिलाइ भए। प्रणाली ठीक भयो तर असर अझै छ।",
+   "en": "A JAL/ANA system failure caused cancellations and delays; systems are restored but effects continue.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261209de89183",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-09",
+   "cat": "safety",
+   "lv": "important",
+   "ja": "北朝鮮が弾道ミサイルの可能性があるものを発射しました。もう落ちたと考えられています。",
+   "ne": "उत्तर कोरियाले ब्यालिस्टिक मिसाइल हुन सक्ने वस्तु प्रक्षेपण गर्‍यो, जुन खसिसकेको अनुमान छ।",
+   "en": "North Korea fired a possible ballistic missile; it is believed to have already fallen.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261209de89050",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-09",
+   "cat": "safety",
+   "lv": "safety",
+   "ja": "広島市安佐南区の歯医者で、拳銃でうたれたと通報があり、2人がなくなりました。",
+   "ne": "हिरोशिमाको आसामिनामी वडाको दन्त क्लिनिकमा पेस्तोलले गोली हानिएको खबर आयो, २ जनाको मृत्यु भयो।",
+   "en": "Two people died after a report of shooting at a dental clinic in Asaminami Ward, Hiroshima.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261209de88760",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-09",
+   "cat": "safety",
+   "lv": "info",
+   "ja": "自民党本部と首相官邸をおそった事件で、被告に懲役15年の判決が出ました。",
+   "ne": "LDP मुख्यालय र प्रधानमन्त्री निवासमा आक्रमण गर्ने प्रतिवादीलाई १५ वर्ष कैदको फैसला भयो।",
+   "en": "The defendant in the attacks on LDP headquarters and the PM office got 15 years in prison.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261209de88947",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-09",
+   "cat": "accident",
+   "lv": "info",
+   "ja": "新潟県長岡市で、工事中に職員が橋から落ちてなくなりました。",
+   "ne": "निगाताको नागाओकामा निर्माण कामका बेला एक कर्मचारी पुलबाट खसेर मृत्यु भयो।",
+   "en": "An official fell from a bridge during construction work in Nagaoka, Niigata, and died.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261209de89094",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-09",
+   "cat": "safety",
+   "lv": "info",
+   "ja": "富山市で行方不明だった50歳の女性が、海岸でなくなっているのが見つかりました。",
+   "ne": "तोयामामा हराएकी ५० वर्षीया महिलाको शव समुद्र किनारमा भेटियो।",
+   "en": "A missing 50-year-old woman from Toyama City was found dead on a beach.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261209de89251",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-09",
+   "cat": "foreigners",
+   "lv": "info",
+   "ja": "アメリカで、エヌビディアの半導体を不正に輸出したうたがいで中国人が起訴されました。",
+   "ne": "एनभिडियाको सेमिकन्डक्टर अवैध रूपमा निर्यात गरेको आरोपमा चिनियाँ नागरिकमाथि मुद्दा चलाइयो।",
+   "en": "A Chinese national was indicted over illegal export of Nvidia chips.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261209de88749",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-09",
+   "cat": "world",
+   "lv": "info",
+   "ja": "サウジアラビアの首都のビルがフーシ派に攻撃されたかもしれません。13人がけがをしました。",
+   "ne": "साउदी अरबको राजधानीको अग्लो भवनमा हुथी समूहको आक्रमण भएको हुन सक्छ, १३ जना घाइते।",
+   "en": "A high-rise in the Saudi capital may have been attacked by the Houthis; 13 injured.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261209de89042",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-09",
+   "cat": "society",
+   "lv": "info",
+   "ja": "ハタハタがとても少なくとれず、山形県鶴岡市の行事に影響が出ています。",
+   "ne": "हाताहाता माछा निकै कम पाइएकाले यामागाताको चुरुओकाको पर्वमा असर परेको छ।",
+   "en": "A record-poor hatahata catch is affecting a traditional event in Tsuruoka, Yamagata.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261209de89112",
    "src": "NHK"
   },
   {
