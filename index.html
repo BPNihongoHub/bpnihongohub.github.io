@@ -2523,7 +2523,7 @@ const VMIME={txt:'text/plain;charset=utf-8',pdf:'application/pdf',png:'image/png
 const VICO={pdf:'📕',png:'🖼️',jpg:'🖼️',jpeg:'🖼️',docx:'📘',xlsx:'📗'};
 const fsz=b=>b>1e6?(b/1e6).toFixed(1)+' MB':Math.max(1,Math.round(b/1e3))+' KB';
 async function vBlob(x,prog){const [,,n,,,repo,id,k]=x,parts=[];
-  for(let i=0;i<k;i++){if(prog)prog(i,k);const r=await fetch(`${repo}/f/${id}.${i}.bin`);if(!r.ok)throw new Error('missing');parts.push(await vDec(await r.arrayBuffer()))}
+  for(let i=0;i<k;i++){if(prog)prog(i,k);let r=await fetch(`${repo}/f/${id}.${i}.bin`).catch(()=>null);if(!r||!r.ok)r=await fetch(`https://raw.githubusercontent.com/BPNihongoHub/${repo}/main/f/${id}.${i}.bin`);if(!r.ok)throw new Error('missing');parts.push(await vDec(await r.arrayBuffer()))}
   return new Blob(parts,{type:VMIME[VEXT(n)]||'application/octet-stream'})}
 async function renderVault(){
   if(!BE.ok||!BE.admin){location.hash='#acc';return}
@@ -2536,7 +2536,7 @@ async function renderVault(){
         let good=false;try{good=await vKeyLoad(b64d(v))}catch(e){}
         if(!good){$('#vkmsg').textContent='❌ Key does not match. Check you copied the whole last line (ends with =).';return}
         try{await BE.api.cfgSet('vault',{k:v,at:Date.now()})}catch(e){}renderVault()};return}}
-  const VO=['Nursing 介護','Driving 運転','Uploaded · Books (PDF)','Uploaded · Word','Uploaded · Text','Uploaded · Photos','Kanji','Meaning · Vocabulary','Grammar','Questions · Tests · Homework','Teaching plan · Day files','Uploaded by you','Covers & photos','Logo · Social · Ads','Other'],vo=c=>(VO.indexOf(c)+1||99);const SX=VIDX.filter(x=>(x[10]||(/^Upload/.test(x[0])?'u':'m'))===VS.s);const C=[...new Set(SX.map(x=>x[0]))].sort((a,b)=>vo(a)-vo(b)),Lv=['N5','N4','N3','N2','N1','General','—'].filter(l=>SX.some(x=>x[1]===l));
+  const VO=['Nursing 介護','Driving 運転','Uploaded · Books (PDF)','Uploaded · Word','Uploaded · Text','Uploaded · Photos','Kanji','Meaning · Vocabulary','Grammar','Questions · Tests · Homework','Teaching plan · Day files','Uploaded by you','Covers & photos','Logo · Social · Ads','Other'],vo=c=>(VO.indexOf(c)+1||99);const SX=VIDX.filter(x=>(x[10]||(/^Upload/.test(x[0])?'u':'m'))===VS.s);const C=[...new Set(SX.map(x=>x[0]))].sort((a,b)=>vo(a)-vo(b)),Lv=['N5','N4','N3','N2','N1','Nursing','Driving','General','—'].filter(l=>SX.some(x=>x[1]===l));
   const q=VS.q.toLowerCase(),L=SX.filter(x=>(!VS.c||x[0]===VS.c)&&(!VS.l||x[1]===VS.l)&&(!q||(x[2]+' '+x[3]).toLowerCase().includes(q)));
   const grp={};L.forEach(x=>(grp[x[0]]=grp[x[0]]||[]).push(x));
   const tot=VIDX.reduce((a,x)=>a+x[4],0);
