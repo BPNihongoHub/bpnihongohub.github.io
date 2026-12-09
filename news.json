@@ -1,7 +1,127 @@
 {
- "updated": "2026-12-08 21:00",
+ "updated": "2026-12-09 09:00",
  "note": "Short summaries in our own easy Japanese, based on NHK headlines. Each item disappears 7 days after its date. Full story: NHK link.",
  "items": [
+  {
+   "d": "2026-12-09",
+   "cat": "politics",
+   "lv": "important",
+   "ja": "政府は、防衛費のお金について、しばらくは増税しない案を考えています。",
+   "ne": "सरकारले रक्षा खर्चको लागि केही समय कर नबढाउने योजनाबारे विचार गर्दैछ।",
+   "en": "The government is considering a plan not to raise taxes for defense spending for now.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261208de88698",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-09",
+   "cat": "transport",
+   "lv": "important",
+   "ja": "都営バスで、自転車が原因の急ブレーキがふえています。",
+   "ne": "टोक्यो महानगरका बसमा साइकलका कारण अचानक ब्रेक लगाउनुपर्ने घटना बढेका छन्।",
+   "en": "Sudden braking on Toei buses caused by bicycles is increasing.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261209de88717",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-09",
+   "cat": "transport",
+   "lv": "safety",
+   "ja": "西武鉄道の池袋線などで電車が止まっています。",
+   "ne": "सेइबु रेलवेको इकेबुकुरो लाइनलगायतमा रेल सेवा रोकिएको छ।",
+   "en": "Trains on the Seibu Ikebukuro Line and others are suspended.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261209de88743",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-09",
+   "cat": "culture",
+   "lv": "info",
+   "ja": "ノーベル賞の坂口志文さんが、滋賀県の母校で話をしました。",
+   "ne": "नोबेल पुरस्कार विजेता साकागुची शिमोनले शिगाको आफ्नो पुरानो विद्यालयमा प्रवचन दिनुभयो।",
+   "en": "Nobel laureate Shimon Sakaguchi gave a talk at his old school in Shiga.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261209de88711",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-09",
+   "cat": "culture",
+   "lv": "info",
+   "ja": "ノーベル賞の北川進さんが記念講演をしました。",
+   "ne": "नोबेल पुरस्कार विजेता कितागावा सुसुमुले स्मारक प्रवचन दिनुभयो।",
+   "en": "Nobel laureate Susumu Kitagawa gave his Nobel lecture.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261209de88707",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-09",
+   "cat": "society",
+   "lv": "info",
+   "ja": "広島で被爆者たちが、非核三原則を守るようにすわりこみをしました。",
+   "ne": "हिरोशिमामा परमाणु बम पीडितहरूले \"तीन गैर-आणविक सिद्धान्त\" जोगाउन धर्ना दिए।",
+   "en": "Atomic bomb survivors in Hiroshima held a sit-in to keep the three non-nuclear principles.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261209de88713",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-09",
+   "cat": "safety",
+   "lv": "info",
+   "ja": "宮城県の山で女性2人の遺体が見つかった事件で、調べがつづいています。",
+   "ne": "मियागीको पहाडमा दुई महिलाको शव भेटिएको घटनाको अनुसन्धान जारी छ।",
+   "en": "Investigation continues into the case of two women found dead in the mountains in Miyagi.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261209de88742",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-09",
+   "cat": "society",
+   "lv": "info",
+   "ja": "陸上自衛隊の隊員が「私的な訓練」のあと、なくなりました。",
+   "ne": "स्थल आत्मरक्षा बलका एक सदस्यको \"निजी तालिम\" पछि मृत्यु भयो।",
+   "en": "A Ground Self-Defense Force member died after \"private training\".",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261209de88722",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-09",
+   "cat": "education",
+   "lv": "info",
+   "ja": "四国で去年のいじめの数は1万4340件でした。",
+   "ne": "शिकोकुमा गत वर्ष १४,३४० वटा बुलिङका घटना पहिचान भए।",
+   "en": "Shikoku recorded 14,340 bullying cases last school year.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261209de88739",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-09",
+   "cat": "world",
+   "lv": "info",
+   "ja": "パキスタンがアフガニスタンを攻撃しました。",
+   "ne": "पाकिस्तानले सीमा पार गरेर अफगानिस्तानमा आक्रमण गर्‍यो।",
+   "en": "Pakistan launched a cross-border attack on Afghanistan.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261209de88726",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-09",
+   "cat": "world",
+   "lv": "info",
+   "ja": "アメリカの国務省は、国際刑事裁判所（ICC）について、加盟国に対応を求めました。",
+   "ne": "अमेरिकी विदेश विभागले अन्तर्राष्ट्रिय फौजदारी अदालत (ICC) बारे सदस्य देशहरूलाई कदम चाल्न आग्रह गर्‍यो।",
+   "en": "The US State Department urged member states to act on the ICC.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261209de88733",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-09",
+   "cat": "society",
+   "lv": "info",
+   "ja": "皇后さまが63歳の誕生日をむかえました。",
+   "ne": "महारानी ६३ वर्षको हुनुभयो।",
+   "en": "The Empress turned 63.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261208de88635",
+   "src": "NHK"
+  },
   {
    "d": "2026-12-08",
    "cat": "transport",
@@ -630,196 +750,6 @@
    "ne": "आइडलको फोटो अनुमतिबिना सामाजिक सञ्जालमा राखेको आरोपमा एक कर्मचारीविरुद्ध मुद्दा पठाइयो। अरूको फोटो अनुमतिबिना प्रयोग नगर्नुहोस्।",
    "en": "An office worker was referred to prosecutors for posting idol photos on social media without permission. Don't reuse others' photos freely.",
    "u": "https://news.web.nhk/newsweb/na/nd-20261203de85787",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-02",
-   "cat": "weather",
-   "lv": "important",
-   "ja": "政府は、この冬の大雪にそなえて、首相官邸に情報を集める部屋を作りました。",
-   "ne": "सरकारले यस जाडोको भारी हिउँको तयारीका लागि प्रधानमन्त्री कार्यालयमा सूचना सङ्कलन कक्ष खोल्यो।",
-   "en": "The government set up an information office at the PM's residence to prepare for heavy snow this winter.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261201de84188",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-02",
-   "cat": "accident",
-   "lv": "safety",
-   "ja": "大阪府堺市で2階建てのアパートが全部焼ける火事があり、2人が亡くなり3人がけがをしました。",
-   "ne": "ओसाकाको साकाईमा दुईतले अपार्टमेन्ट पूरै जल्दा २ जनाको मृत्यु र ३ जना घाइते भए।",
-   "en": "Sakai, Osaka: a two-story apartment burned down; two died and three were injured.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261202de84768",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-02",
-   "cat": "safety",
-   "lv": "important",
-   "ja": "馬喰町駅の事件で、逮捕された人はホームドアがない別の駅にも行っていた可能性があります。",
-   "ne": "बाकुरोचो स्टेशन घटनाका आरोपी प्लेटफर्म ढोका नभएका अन्य स्टेशनमा पनि गएको हुन सक्ने देखियो।",
-   "en": "Bakurocho case: the suspect may also have visited other stations without platform doors.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261201de84730",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-02",
-   "cat": "politics",
-   "lv": "info",
-   "ja": "国会では、議員の数を減らす法律と消費税を下げる法律について、与党と野党の意見が分かれています。",
-   "ne": "संसदमा सांसद संख्या घटाउने र उपभोग कर घटाउने विधेयकबारे सत्तापक्ष र विपक्षीबीच मत बाझिएको छ।",
-   "en": "In the Diet, ruling and opposition parties disagree on how to debate seat cuts and the consumption-tax cut.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261202de84743",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-02",
-   "cat": "health",
-   "lv": "info",
-   "ja": "大阪大学で、おなかの中の赤ちゃんの肺の手術が、へその緒がつながったまま成功しました。日本で初めてです。",
-   "ne": "ओसाका विश्वविद्यालयमा नाल जोडिएकै अवस्थामा गर्भको बच्चाको फोक्सोको शल्यक्रिया सफल भयो। जापानमा पहिलो पटक हो।",
-   "en": "Osaka University: Japan's first lung surgery on a fetus while still attached by the umbilical cord succeeded.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261201de84726",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-02",
-   "cat": "transport",
-   "lv": "info",
-   "ja": "鹿児島県の南九州自動車道は、止まっていた一部の道が通れるようになりました。",
-   "ne": "कागोसिमाको मिनामी-क्युसु एक्सप्रेसवेको बन्द भएको केही खण्ड फेरि खुल्यो।",
-   "en": "Part of the Minami-Kyushu Expressway in Kagoshima has reopened.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261202de84754",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-02",
-   "cat": "transport",
-   "lv": "info",
-   "ja": "笹子トンネルの事故から14年です。古い道路や橋をなくしたりまとめたりする動きが広がっています。",
-   "ne": "सासागो सुरुङ दुर्घटना भएको १४ वर्ष भयो। पुराना सडक र पुल हटाउने वा एकीकृत गर्ने प्रयास बढ्दैछ।",
-   "en": "14 years after the Sasago Tunnel collapse, moves to remove or consolidate old infrastructure are spreading.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261201de84675",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-02",
-   "cat": "economy",
-   "lv": "info",
-   "ja": "沖縄の美ら海水族館の経済効果は1200億円以上だとわかりました。",
-   "ne": "ओकिनावाको चुराउमी एक्वेरियमको आर्थिक प्रभाव १२० अर्ब येनभन्दा बढी भएको पाइयो।",
-   "en": "Okinawa Churaumi Aquarium's economic impact is estimated at over ¥120 billion.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261202de84736",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-02",
-   "cat": "world",
-   "lv": "info",
-   "ja": "北朝鮮のキム総書記と中国の習主席が会い、関係を発展させることを確認しました。",
-   "ne": "उत्तर कोरियाका किम र चीनका सी जिनपिङले भेटेर सम्बन्ध अघि बढाउने कुरा पक्का गरे।",
-   "en": "North Korea's Kim and China's Xi met and agreed to develop ties.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261202de84745",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-02",
-   "cat": "politics",
-   "lv": "info",
-   "ja": "沖縄の米軍基地についての合意（SACO）から30年ですが、普天間基地はまだ返されていません。",
-   "ne": "ओकिनावाका अमेरिकी सैनिक अड्डासम्बन्धी सम्झौता (SACO) भएको ३० वर्ष भयो, तर फुतेन्मा अड्डा अझै फिर्ता भएको छैन।",
-   "en": "30 years after the SACO agreement, the return of the US Futenma base is still not in sight.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261201de84735",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-02",
-   "cat": "foreigners",
-   "lv": "important",
-   "ja": "在留資格のルールが厳しくなり、日本に住む中国の人たちが不安に思っていることを、NHKが解説しました。",
-   "ne": "भिसा (在留資格) नियम कडा भएपछि जापानमा बस्ने चिनियाँहरू चिन्तित भएको बारे NHK ले व्याख्या गर्‍यो।",
-   "en": "NHK explainer: stricter residence-status rules are worrying Chinese residents in Japan.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261201de84264",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-02",
-   "cat": "weather",
-   "lv": "info",
-   "ja": "新潟県で、大雪で車が動けなくなったときのために、物を届ける訓練をしました。",
-   "ne": "निगातामा भारी हिउँले गाडी अड्किँदा राहत सामग्री पुर्‍याउने अभ्यास गरियो।",
-   "en": "Niigata held a drill delivering supplies to cars stranded by heavy snow.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261202de85159",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-02",
-   "cat": "safety",
-   "lv": "info",
-   "ja": "年末に向けて犯罪などを防ぐため、富山でパトロールが始まりました。",
-   "ne": "वर्षको अन्त्यतिर हुने अपराध रोक्न तोयामामा गस्ती सुरु भयो।",
-   "en": "Toyama started year-end patrols to prevent crime.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261202de84832",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-02",
-   "cat": "society",
-   "lv": "info",
-   "ja": "馬喰町駅の事件で、逮捕された人は「その日の夕方に突き落とすことを決めた」という内容を話しています。",
-   "ne": "बाकुरोचो स्टेशन घटनाका आरोपीले \"त्यस दिन बेलुका धकेल्ने निर्णय गरेँ\" भन्ने आशयको बयान दिएका छन्।",
-   "en": "Bakurocho case: the suspect reportedly said he decided that evening to push someone.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261202de85228",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-02",
-   "cat": "society",
-   "lv": "info",
-   "ja": "宮城県岩沼市のアパートで男性が亡くなり、一緒に住んでいた26歳の女性が殺人の疑いで逮捕されました。",
-   "ne": "मियागीको इवानुमाको अपार्टमेन्टमा एक पुरुषको मृत्यु भयो; सँगै बस्ने २६ वर्षीया महिला हत्याको आरोपमा पक्राउ परिन्।",
-   "en": "Iwanuma, Miyagi: a man died in an apartment; a 26-year-old woman living with him was arrested on suspicion of murder.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261202de85219",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-02",
-   "cat": "accident",
-   "lv": "safety",
-   "ja": "京都市西京区の家で火事があり、2人が病院に運ばれました。",
-   "ne": "क्योतोको निसिक्यो वार्डमा घरमा आगलागी हुँदा २ जनालाई अस्पताल लगियो।",
-   "en": "Nishikyo, Kyoto: a house fire sent two people to hospital.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261202de85273",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-02",
-   "cat": "society",
-   "lv": "info",
-   "ja": "柏崎刈羽原発でテロ対策の工事が延びたことについて、柏崎市長は「安全を守ってほしい」と話しました。",
-   "ne": "कासिवाजाकी-कारिवा आणविक केन्द्रमा आतङ्कवाद रोक्ने काम ढिलो भएकोमा मेयरले \"सुरक्षा सुनिश्चित गर्नुहोस्\" भने।",
-   "en": "Kashiwazaki-Kariwa nuclear plant: the mayor urged safety after anti-terror work was delayed.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261202de85248",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-02",
-   "cat": "culture",
-   "lv": "info",
-   "ja": "大分県の富貴寺で、紅葉の夜のライトアップが行われています。",
-   "ne": "ओइताको फुकिजी मन्दिरमा रातो पातको रातिको बत्ती सजावट भइरहेको छ।",
-   "en": "Fukiji Temple in Oita is lighting up its autumn leaves at night.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261202de84849",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-02",
-   "cat": "society",
-   "lv": "info",
-   "ja": "大きな法律事務所の元外国人弁護士らが、インサイダー取引の疑いで逮捕されました。",
-   "ne": "ठूलो कानुनी फर्मका पूर्व विदेशी वकिल लगायत भित्री सूचनाको आधारमा सेयर कारोबार गरेको आरोपमा पक्राउ परे।",
-   "en": "Former foreign lawyers at a major law firm were arrested on suspicion of insider trading.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261202de85314",
    "src": "NHK"
   }
  ]
