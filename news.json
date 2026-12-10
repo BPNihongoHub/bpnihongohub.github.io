@@ -1,7 +1,107 @@
 {
- "updated": "2026-12-09 21:00",
+ "updated": "2026-12-10 09:00",
  "note": "Short summaries in our own easy Japanese, based on NHK headlines. Each item disappears 7 days after its date. Full story: NHK link.",
  "items": [
+  {
+   "d": "2026-12-10",
+   "cat": "economy",
+   "lv": "important",
+   "ja": "円が安くなり、一時1ドル161円台後半になりました。",
+   "ne": "येन कमजोर भयो; एक पटक १ डलर = १६१ येनभन्दा बढी पुग्यो।",
+   "en": "The yen briefly weakened to the upper 161 range per dollar.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261210de89351",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-10",
+   "cat": "quake",
+   "lv": "safety",
+   "ja": "地震調査委員会は、11月の熊本の震度5弱の地震は熊本地震の一連の活動だとして、注意を呼びかけています。",
+   "ne": "भूकम्प अनुसन्धान समितिले नोभेम्बरको कुमामोतोको शिन्डो ५- भूकम्प कुमामोतो भूकम्प शृङ्खलाकै भाग भएको भन्दै सावधानी अपनाउन भन्यो।",
+   "en": "The quake research panel says November's shindo 5-lower quake is part of the Kumamoto sequence; stay alert.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261210de89336",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-10",
+   "cat": "transport",
+   "lv": "info",
+   "ja": "羽田空港で、大雪にそなえて除雪車20台が走る訓練をしました。",
+   "ne": "हानेदा विमानस्थलमा भारी हिमपातको तयारीका लागि २० वटा हिउँ हटाउने गाडीको अभ्यास भयो।",
+   "en": "Haneda Airport held a drill with 20 snowplows to prepare for heavy snow.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261210de89343",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-10",
+   "cat": "world",
+   "lv": "info",
+   "ja": "ロシアでつかまっている北海道新聞の記者の勾留が、来年3月13日までのびました。",
+   "ne": "रुसमा पक्राउ परेका होक्काइडो शिम्बुनका पत्रकारको हिरासत अर्को वर्ष मार्च १३ सम्म लम्बियो।",
+   "en": "Russia extended the detention of a Hokkaido Shimbun reporter until March 13.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261209de89305",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-10",
+   "cat": "safety",
+   "lv": "info",
+   "ja": "沖縄県宮古島市の職員2人が、入札をじゃましたうたがいで書類送検されました。",
+   "ne": "ओकिनावाको मियाकोजिमा सहरका २ कर्मचारीलाई बोलपत्रमा अवरोध गरेको आशंकामा अभियोजनमा पठाइयो।",
+   "en": "Two Miyakojima City officials were referred to prosecutors over bid-rigging.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261210de89323",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-10",
+   "cat": "society",
+   "lv": "info",
+   "ja": "自衛官が「私的訓練」のあとなくなった件で、警察が調べています。",
+   "ne": "आत्मरक्षा बलका सदस्यको \"निजी तालिम\" पछि मृत्यु भएको घटनाबारे प्रहरीले अनुसन्धान गर्दैछ।",
+   "en": "Police are investigating the death of an SDF member after \"private training\".",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261210de89332",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-10",
+   "cat": "culture",
+   "lv": "info",
+   "ja": "ノーベル賞の授賞式に、化学賞の北川進さんが出席します。",
+   "ne": "नोबेल पुरस्कार समारोहमा रसायनशास्त्रका विजेता कितागावा सुसुमु सहभागी हुनुहुनेछ।",
+   "en": "Chemistry laureate Susumu Kitagawa will attend the Nobel award ceremony.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261209de89314",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-10",
+   "cat": "world",
+   "lv": "info",
+   "ja": "ノーベル平和賞のピレイさんが、国際刑事裁判所（ICC）への支援を訴えました。",
+   "ne": "नोबेल शान्ति पुरस्कार विजेता पिल्लेले ICC लाई समर्थन गर्न आग्रह गर्नुभयो।",
+   "en": "Nobel Peace laureate Pillay called for support for the ICC.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261210de89340",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-10",
+   "cat": "economy",
+   "lv": "info",
+   "ja": "女性の社長の割合は、徳島県が5年つづけて全国1位でした。",
+   "ne": "महिला कम्पनी प्रमुखको अनुपातमा तोकुशिमा लगातार ५ वर्ष देशमै पहिलो भयो।",
+   "en": "Tokushima has the highest share of female company presidents for the 5th straight year.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261209de89313",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-10",
+   "cat": "culture",
+   "lv": "info",
+   "ja": "昆虫館で、世界で一番大きいゲンゴロウが見られるようになりました。",
+   "ne": "कीरा संग्रहालयमा विश्वकै सबैभन्दा ठूलो पानी-भृङ्ग देखाइयो।",
+   "en": "An insect museum unveiled new adults of the world's largest diving beetle.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261209de89318",
+   "src": "NHK"
+  },
   {
    "d": "2026-12-09",
    "cat": "politics",
@@ -700,146 +800,6 @@
    "ne": "कागावाको ताकामात्सुमा क्रिसमस मार्केट सुरु भयो र आतिशबाजी पनि भयो।",
    "en": "Takamatsu's Christmas market opened with fireworks.",
    "u": "https://news.web.nhk/newsweb/na/nd-20261204de86101",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-03",
-   "cat": "weather",
-   "lv": "safety",
-   "ja": "北日本から西日本で、かみなりや急な強い雨に気をつけてください。北海道では雪がもっと積もるかもしれません。",
-   "ne": "उत्तरदेखि पश्चिम जापानसम्म चट्याङ र अचानक भारी वर्षाबाट सावधान रहनुहोस्। होक्काइडोमा अझ धेरै हिउँ पर्न सक्छ।",
-   "en": "From northern to western Japan, watch for lightning and sudden heavy rain; snow may pile up more in Hokkaido.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261203de85399",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-03",
-   "cat": "society",
-   "lv": "safety",
-   "ja": "山梨県で、生後6か月の赤ちゃんを床にたたきつけて死なせた疑いで、父親が逮捕されました。",
-   "ne": "यामानासीमा ६ महिनाकी छोरीलाई भुइँमा पछारेर मारेको आरोपमा बुबा पक्राउ परे।",
-   "en": "Yamanashi: a father was arrested on suspicion of killing his 6-month-old daughter by slamming her on the floor.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261203de85384",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-03",
-   "cat": "politics",
-   "lv": "info",
-   "ja": "陸上自衛隊の遠くまで届くミサイルの装置が、北海道の上富良野駐屯地に運ばれました。",
-   "ne": "स्थल आत्मरक्षा बलको लामो दूरीको क्षेप्यास्त्र उपकरण होक्काइडोको कामिफुरानो शिविरमा ल्याइयो।",
-   "en": "Long-range missile equipment for the Ground Self-Defense Force arrived at Camp Kamifurano, Hokkaido.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261203de85407",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-03",
-   "cat": "politics",
-   "lv": "info",
-   "ja": "ロシアにいる日本の大使が、ロシアの高官と会い、これからも話し合いを続けることで一致しました。",
-   "ne": "रुसका लागि जापानी राजदूतले रुसी उच्च अधिकारीसँग भेटेर कुराकानी जारी राख्ने सहमति गरे।",
-   "en": "Japan's ambassador met a senior Russian official; both agreed to keep communicating on pending issues.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261203de85378",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-03",
-   "cat": "culture",
-   "lv": "info",
-   "ja": "「恐怖新聞」などで知られる漫画家のつのだじろうさんが亡くなりました。",
-   "ne": "\"क्योफु सिम्बुन\" आदि कमिक्सका लागि चिनिने कार्टुनिस्ट जिरो सुनोदाको निधन भयो।",
-   "en": "Manga artist Jiro Tsunoda, known for \"Kyofu Shimbun\", has died.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261203de85419",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-03",
-   "cat": "world",
-   "lv": "info",
-   "ja": "ロシア軍がウクライナの首都キーウへの攻撃を続けています。国立歌劇場の近くにも攻撃がありました。",
-   "ne": "रुसी सेनाले युक्रेनको राजधानी किभमा आक्रमण जारी राखेको छ, राष्ट्रिय ओपेरा भवन नजिक पनि आक्रमण भयो।",
-   "en": "Russian attacks on Kyiv continue, including near the National Opera.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261203de85386",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-03",
-   "cat": "world",
-   "lv": "info",
-   "ja": "北朝鮮のキム総書記は中国の習主席に大切にもてなされ、二つの国の結びつきを確認しました。",
-   "ne": "उत्तर कोरियाका किमलाई चीनका सीले विशेष स्वागत गरे र दुई देशको एकता पक्का गरे।",
-   "en": "Kim Jong Un, warmly received by Xi, confirmed unity between North Korea and China.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261203de85373",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-03",
-   "cat": "weather",
-   "lv": "safety",
-   "ja": "季節外れの暖かさで、空気が不安定です。夜遅くまで、かみなりや急な強い雨、突風に気をつけてください。",
-   "ne": "मौसमभन्दा बाहिरको न्यानो भएकाले वायुमण्डल अस्थिर छ। राति ढिलोसम्म चट्याङ, अचानक भारी वर्षा र हावाहुरीबाट सावधान रहनुहोस्।",
-   "en": "Unseasonably warm and unstable air: watch for lightning, sudden heavy rain and gusts until late tonight.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261203de85836",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-03",
-   "cat": "economy",
-   "lv": "important",
-   "ja": "高市首相は、国の経済の見通しに新しい数字を加えて、3か月ごとに新しくするよう指示しました。",
-   "ne": "प्रधानमन्त्री ताकाइचीले देशको आर्थिक प्रक्षेपणमा नयाँ सूचक थपेर हरेक ३ महिनामा अद्यावधिक गर्न निर्देशन दिइन्।",
-   "en": "PM Takaichi ordered new indicators such as potential growth to be added to the economic outlook, updated quarterly.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261203de85953",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-03",
-   "cat": "economy",
-   "lv": "info",
-   "ja": "灯油などへの補助が少なくなり、長野のいちご農家はお金の負担が増えることを心配しています。",
-   "ne": "मट्टितेल आदिको सरकारी सहयोग घटेकाले नागानोका स्ट्रबेरी किसान खर्च बढ्ने चिन्तामा छन्।",
-   "en": "Nagano strawberry farmers worry about higher costs as kerosene subsidies shrink.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261203de85916",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-03",
-   "cat": "safety",
-   "lv": "important",
-   "ja": "警察官のふりをしてお金をだましとる詐欺で、お金を受け取る役の人が逮捕されました。警察がお金を求めることはありません。",
-   "ne": "प्रहरीको नक्कली रूप धरेर पैसा ठग्ने घटनामा पैसा लिन आउने व्यक्ति पक्राउ परे। प्रहरीले कहिल्यै पैसा माग्दैन।",
-   "en": "A \"money collector\" in a fake-police scam was arrested. Real police never ask you for money.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261203de85924",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-03",
-   "cat": "accident",
-   "lv": "safety",
-   "ja": "徳島県で、軽自動車が100円ショップに突っ込み、客1人が病院に運ばれました。",
-   "ne": "तोकुसिमामा सानो गाडी १०० येन पसलमा पसेर एक ग्राहकलाई अस्पताल लगियो।",
-   "en": "Tokushima: a light car crashed into a 100-yen shop; one customer was taken to hospital.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261203de85803",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-03",
-   "cat": "society",
-   "lv": "info",
-   "ja": "北九州市でアパートの火事で6人が亡くなった事件の裁判で、検察は死刑を求めました。",
-   "ne": "किताक्युसुमा अपार्टमेन्ट आगलागीमा ६ जनाको मृत्यु भएको मुद्दामा सरकारी वकिलले मृत्युदण्ड माग गरे।",
-   "en": "Kitakyushu apartment fire that killed six: prosecutors sought the death penalty.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261203de85447",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-03",
-   "cat": "society",
-   "lv": "info",
-   "ja": "アイドルの写真をSNSに許可なく投稿した疑いで、会社員が書類送検されました。他の人の写真を勝手に使ってはいけません。",
-   "ne": "आइडलको फोटो अनुमतिबिना सामाजिक सञ्जालमा राखेको आरोपमा एक कर्मचारीविरुद्ध मुद्दा पठाइयो। अरूको फोटो अनुमतिबिना प्रयोग नगर्नुहोस्।",
-   "en": "An office worker was referred to prosecutors for posting idol photos on social media without permission. Don't reuse others' photos freely.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261203de85787",
    "src": "NHK"
   }
  ]
