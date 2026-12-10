@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10 09:00",
+ "updated": "2026-12-10 21:00",
  "note": "Short summaries in our own easy Japanese, based on NHK headlines. Each item disappears 7 days after its date. Full story: NHK link.",
  "items": [
   {
@@ -100,6 +100,86 @@
    "ne": "कीरा संग्रहालयमा विश्वकै सबैभन्दा ठूलो पानी-भृङ्ग देखाइयो।",
    "en": "An insect museum unveiled new adults of the world's largest diving beetle.",
    "u": "https://news.web.nhk/newsweb/na/nd-20261209de89318",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-10",
+   "cat": "weather",
+   "lv": "important",
+   "ja": "エルニーニョ現象が、今までで一番強くなりました。一時的に大雪になるおそれもあります。",
+   "ne": "एल नीनो अहिलेसम्मकै सबैभन्दा बलियो भयो; केही समय भारी हिमपात हुन सक्छ।",
+   "en": "El Niño hit a record strength; temporary heavy snow is possible.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261210de89415",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-10",
+   "cat": "health",
+   "lv": "safety",
+   "ja": "岩手県盛岡市で、弱った野鳥に鳥インフルエンザのうたがいがあります。岩手県で今シーズン初めてです。",
+   "ne": "इवातेको मोरिओकामा कमजोर जंगली चरामा बर्ड फ्लूको आशंका; यो सिजन इवातेमा पहिलो पटक।",
+   "en": "A weak wild bird in Morioka is suspected of bird flu, the first in Iwate this season.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261210de89788",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-10",
+   "cat": "safety",
+   "lv": "info",
+   "ja": "熊本県の知事が、八代市で水をくばっている様子を見に行きました。",
+   "ne": "कुमामोतोका गभर्नरले यात्सुसिरोमा आपतकालीन पानी वितरणको अवस्था हेर्नुभयो।",
+   "en": "Kumamoto's governor inspected emergency water supply in Yatsushiro.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261210de89827",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-10",
+   "cat": "safety",
+   "lv": "info",
+   "ja": "広島の歯医者で院長と患者がなくなった事件で、患者は治療に不満があったかもしれません。",
+   "ne": "हिरोशिमाको दन्त क्लिनिकमा निर्देशक र बिरामीको मृत्यु भएको घटनामा बिरामी उपचारबाट असन्तुष्ट थिए होला।",
+   "en": "In the Hiroshima dental clinic deaths, the patient may have been unhappy with treatment.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261210de89334",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-10",
+   "cat": "safety",
+   "lv": "info",
+   "ja": "神奈川県警は、女子高校生に性的暴行をしたうたがいで、東京の中学校の先生を逮捕しました。",
+   "ne": "कानागावा प्रहरीले हाई स्कूल छात्रामाथि यौन दुर्व्यवहार गरेको आशंकामा टोक्योका एक माध्यमिक शिक्षकलाई पक्राउ गर्‍यो।",
+   "en": "Kanagawa police arrested a Tokyo junior high teacher over alleged sexual assault of a high school girl.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261210de89810",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-10",
+   "cat": "politics",
+   "lv": "info",
+   "ja": "衆議院の話し合いを良くするため、与党と野党が委員会の仕事の分け方で合意しました。",
+   "ne": "प्रतिनिधि सभाको छलफल राम्रो बनाउन सत्ता र विपक्षीले समितिको काम बाँडफाँटमा सहमति गरे।",
+   "en": "Ruling and opposition parties agreed to move part of a Lower House committee's work to a special committee.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261210de89842",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-10",
+   "cat": "politics",
+   "lv": "info",
+   "ja": "国土交通大臣は、「ランチ会」の景品を有権者に直接わたしていないと説明しました。",
+   "ne": "भूमि तथा यातायात मन्त्रीले \"लन्च कार्यक्रम\" को उपहार मतदातालाई सिधै नदिएको बताए।",
+   "en": "The transport minister said \"lunch event\" prizes were not given directly to voters.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261210de89666",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-10",
+   "cat": "society",
+   "lv": "info",
+   "ja": "陸上自衛隊の隊員がなくなった件で、参加者は「病院に行きたくないと言われた」と説明しました。",
+   "ne": "स्थल आत्मरक्षा बलका सदस्यको मृत्युबारे सहभागीले \"अस्पताल जान मन छैन भनेका थिए\" भने।",
+   "en": "In the GSDF member death, a participant said he had been told the member did not want to go to hospital.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261210de89460",
    "src": "NHK"
   },
   {
