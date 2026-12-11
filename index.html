@@ -1288,6 +1288,7 @@ function render(){
   if(r==='updates')return window.renderUpdates?renderUpdates():null;
   if(r==='sc/care'||r.startsWith('sc/care/'))return window.CARE?CARE.render(r):null;/* Nursing 介護 has its own layout in care.js */
   if(r==='sc'||r.startsWith('sc/'))return window.SC?SC.render(r):null;/* special courses (Driving 運転免許 …) in sc.js */
+  if(r==='dhw'||r.startsWith('dhw/'))return window.renderDHW?renderDHW(r):null;/* Class Homework (N3 Day 1–52) in dayhw.js */
   if(r==='units')return renderUnits();
   if(r==='books')return renderBooks();
   if(r==='read')return renderRead();
@@ -1313,13 +1314,13 @@ function stBar(active){/* site-wide account notice: verify email / trial days le
   if(!m)return '';const k='stbar_'+c+'_'+new Date().toDateString()+'_'+m.slice(0,2);if(LS.get(k,0))return '';
   return `<div class="stbar ${cls}" id="stbar"><a href="${h}">${esc(m)} →</a><button aria-label="Close" data-k="${k}">✕</button></div>`}
 function shell(active,inner){
-  HEN=true;const uB=['n3','n4','n5','n2','n1'].includes(exam()),tabs=[['home','家','Home'],['pass','合','Pass? Try it'],uB&&['books','本','Books'],uB&&['units','課','Homework'],['quiz','練','Practice'],['mock','試','Mock test'],['srs','札','Flashcards'],['review','誤','Mistakes'],['words','辞','Dictionary']].filter(Boolean);
+  HEN=true;const uB=['n3','n4','n5','n2','n1'].includes(exam()),tabs=[['home','家','Home'],['pass','合','Pass? Try it'],uB&&['books','本','Books'],uB&&['units','課','Homework'],exam()==='n3'&&['dhw','宿','Class Homework'],['quiz','練','Practice'],['mock','試','Mock test'],['srs','札','Flashcards'],['review','誤','Mistakes'],['words','辞','Dictionary']].filter(Boolean);
   if(BE.admin)tabs.push(['teacher','師',at('tT')]);
   if(BE.admin)tabs.push(['vault','蔵','My files']);
   if(isOwner)tabs.push(['admin','管',t('navAdmin')]);HEN=false;
   const lnk=([h,k,s])=>`<a href="#${h}" class="${h===active?'on':''}" ${h===active?'aria-current="page"':''}><i aria-hidden="true">${k}</i><span>${s}</span></a>`;
   const nav=cls=>`<nav class="${cls}">${tabs.map(lnk).join('')}</nav>`;
-  const mainT=tabs.filter(x=>(uB?['home','books','units','quiz','mock']:['home','pass','quiz','mock','srs']).includes(x[0])),moreT=tabs.filter(x=>!mainT.includes(x));
+  const mainT=tabs.filter(x=>(uB?['home','books','units','dhw','quiz','mock']:['home','pass','quiz','mock','srs']).includes(x[0])),moreT=tabs.filter(x=>!mainT.includes(x));
   const bnav=`<nav class="bnav">${mainT.map(lnk).join('')}<button class="${moreT.some(x=>x[0]===active)?'on':''}" id="moreBtn" aria-expanded="false"><i aria-hidden="true">⋯</i><span>${LANGS[LI][0]==='ne'?'More':MORE[LANGS[LI][0]]||'More'}</span></button></nav><div class="moresheet" id="moreSheet" hidden><div class="ms-in">${moreT.map(lnk).join('')}</div></div>`;
   $('#app').innerHTML=`<header class="top"><div class="in"><a class="brand" href="#home">${hanko('hk')}<div><b>BP Nihongo <em>Hub</em></b><small>日本語 · <strong>JLPT</strong></small></div></a>
   <div class="tools">${langSel('langTop')}<button class="iconbtn" id="themeBtn" aria-label="${t('theme')}">◐</button><a class="iconbtn accbtn ${BE.user?'in':''}" href="#acc" aria-label="${at('acc')}">${BE.user?esc(((BE.prof&&BE.prof.name)||BE.user.email||'?').trim().charAt(0).toUpperCase()||'人'):'人'}</a>${UNL?'':`<a class="iconbtn lockbtn" href="#unlock" aria-label="${t('unlockT')}">🔒</a>`}</div>
@@ -1445,7 +1446,7 @@ function planCard(done){if(!/^n[1-5]$/.test(exam()))return '';
 const LVL=['n5','n4','n3','n2','n1'];
 const SCX=['care','drive'],SCN={care:'Nursing Care',drive:'Driving licence'};/* special courses run by sc.js (#sc/<id>), own lock key, paid flag users.pu.<id> */
 const scGo=x=>{if(SCX.includes(x)&&(COURSES.find(c=>c[0]===x)||[])[3]){location.hash='#sc/'+x;return true}return false};
-const SECL={home:['家','ホーム','Home'],pass:['合','実力チェック','Pass? Try it'],books:['本','教材','Books'],read:['本','教材','Books'],units:['課','宿題','Homework'],uquiz:['課','宿題','Homework'],quiz:['練','練習','Practice'],mock:['試','模試','Mock test'],srs:['札','単語カード','Flashcards'],review:['誤','間違い','Mistakes'],words:['辞','単語帳','Dictionary'],updates:['🔔','お知らせ','Updates'],acc:['人','アカウント','Account'],pay:['¥','お支払い','Payment'],unlock:['✦','サブスクリプション','Subscription'],class:['教','オンライン授業','Online class'],teacher:['師','先生','Teacher']};
+const SECL={home:['家','ホーム','Home'],pass:['合','実力チェック','Pass? Try it'],books:['本','教材','Books'],read:['本','教材','Books'],units:['課','宿題','Homework'],dhw:['宿','クラス宿題','Class Homework'],uquiz:['課','宿題','Homework'],quiz:['練','練習','Practice'],mock:['試','模試','Mock test'],srs:['札','単語カード','Flashcards'],review:['誤','間違い','Mistakes'],words:['辞','単語帳','Dictionary'],updates:['🔔','お知らせ','Updates'],acc:['人','アカウント','Account'],pay:['¥','お支払い','Payment'],unlock:['✦','サブスクリプション','Subscription'],class:['教','オンライン授業','Online class'],teacher:['師','先生','Teacher']};
 const lvName=()=>(COURSES.find(c=>c[0]===exam())||[0,'JLPT'])[1];
 
 const subPrice=()=>'¥'+(['n2','n1'].includes(exam())?'3,000':'2,000');
@@ -1508,6 +1509,7 @@ function studyPath(){const ex=exam(),uB=['n3','n4','n5','n2','n1'].includes(ex),
   const steps=[['pass','合','実力チェック','Pass? Try it','See which kanji, words and grammar you already know. Tap any item to learn it.',''],
     uB&&['books','本','教材を読む','Books','Read the unit books: kanji, vocabulary and grammar, with Nepali meanings.',nb?nb+' books':''],
     uB&&['units','課','宿題','Homework','After each unit, do its 50-question test. 70% = pass.',`✓ ${uDone} units passed`],
+    ex==='n3'&&['dhw','宿','クラス宿題','Class Homework','After each class day: write the grammar sentences, kanji and meanings in Japanese. See what is wrong, why, and the right answer.','Day 1–52'],
     ['quiz','練','練習','Practice','Model question sets, 10 questions at a time, with explanations.',`${done} / ${tot} done`],
     ['mock','試','模試','Mock test','A full timed exam, just like the real JLPT.','']].filter(Boolean);
   return `<h2 class="hsec2"><span class="lvnum">2</span>勉強の順番 · How to study<small>${esc(lvName())}</small></h2><p class="hsub">Follow these steps from top to bottom.</p>
@@ -2702,5 +2704,5 @@ document.addEventListener('submit',async e=>{const f=e.target.closest&&e.target.
 boot();
 })();
 </script>
-<script src="pass.js"></script><script src="updates.js"></script><script src="sc.js"></script><script src="care.js"></script>
+<script src="pass.js"></script><script src="dayhw.js"></script><script src="updates.js"></script><script src="sc.js"></script><script src="care.js"></script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done){done=true;location.reload()}});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();setInterval(()=>r.update(),30*60e3)}).catch(()=>{})}</script>
