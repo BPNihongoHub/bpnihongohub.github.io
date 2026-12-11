@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11 09:00",
+ "updated": "2026-12-11 21:00",
  "note": "Short summaries in our own easy Japanese, based on NHK headlines. Each item disappears 7 days after its date. Full story: NHK link.",
  "items": [
   {
@@ -80,6 +80,106 @@
    "ne": "गिफुको ताकायामामा नयाँ वर्षको सजावट \"हानामोची\" बनाउने काम चलिरहेको छ।",
    "en": "Making traditional \"hanamochi\" decorations is in full swing in Takayama, Gifu.",
    "u": "https://news.web.nhk/newsweb/na/nd-20261210de89892",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-11",
+   "cat": "economy",
+   "lv": "important",
+   "ja": "円安が7月以来の水準になり、財務大臣たちがけん制しました。",
+   "ne": "येन जुलाईयताकै कमजोर स्तरमा पुग्यो; अर्थमन्त्रीहरूले चेतावनी दिए।",
+   "en": "The yen fell to its weakest since July; finance officials issued warnings.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261211de90282",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-11",
+   "cat": "politics",
+   "lv": "important",
+   "ja": "高市首相は、物価が上がって所得の低い家庭の負担が大きいとして、消費税を下げる法案について話しました。",
+   "ne": "प्रधानमन्त्री ताकाइचीले महँगीले कम आय भएका परिवारलाई ठूलो भार परेको भन्दै उपभोग कर घटाउने विधेयकबारे बोलिन्।",
+   "en": "PM Takaichi said rising prices weigh on low-income households, speaking on the consumption tax cut bill.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261211de89911",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-11",
+   "cat": "safety",
+   "lv": "important",
+   "ja": "スーパーの「トライアル」で、1万人の個人情報が外に出ました。",
+   "ne": "सुपरमार्केट \"ट्रायल\" बाट १०,००० जनाको व्यक्तिगत जानकारी चुहियो।",
+   "en": "Personal data of 10,000 people leaked from the supermarket chain Trial.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261211de90413",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-11",
+   "cat": "safety",
+   "lv": "info",
+   "ja": "東京の葛飾区で強盗があり、たくさんのトレーディングカードがとられました。",
+   "ne": "टोक्योको कात्सुशिकामा डकैती भयो, धेरै ट्रेडिङ कार्ड लुटिए।",
+   "en": "A robbery in Katsushika, Tokyo; a large number of trading cards were stolen.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261211de90440",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-11",
+   "cat": "accident",
+   "lv": "info",
+   "ja": "山形県高畠町の交差点で、お年寄りの男性が車にひかれてなくなりました。",
+   "ne": "यामागाताको ताकाहातामा चोकमा वृद्ध पुरुषलाई गाडीले ठक्कर दिँदा मृत्यु भयो।",
+   "en": "An elderly man was hit and killed at an intersection in Takahata, Yamagata.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261211de90441",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-11",
+   "cat": "safety",
+   "lv": "info",
+   "ja": "名古屋税関は、ケタミンを密輸したうたがいで告発しました。",
+   "ne": "नागोया भन्सारले केटामिन तस्करी गरेको आशंकामा उजुरी दर्ता गर्‍यो।",
+   "en": "Nagoya Customs filed a complaint over alleged ketamine smuggling worth 375 million yen.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261211de90410",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-11",
+   "cat": "transport",
+   "lv": "safety",
+   "ja": "徳島自動車道の一部で、上り下りとも通行止めになりました。",
+   "ne": "तोकुशिमा एक्सप्रेसवेको केही भाग दुवैतर्फ बन्द भयो।",
+   "en": "Part of the Tokushima Expressway was closed in both directions.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261211de90442",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-11",
+   "cat": "safety",
+   "lv": "info",
+   "ja": "徳島の海岸の駐車場で、車の中に3人の遺体がありました。",
+   "ne": "तोकुशिमाको समुद्र किनारको पार्किङमा कारभित्र ३ जनाको शव भेटियो।",
+   "en": "Three bodies were found in a car at a beach parking lot in Tokushima.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261211de90435",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-11",
+   "cat": "health",
+   "lv": "info",
+   "ja": "山形で、看護の研修に申し込んだ3600人以上の住所などがもれたかもしれません。",
+   "ne": "यामागातामा नर्सिङ तालिममा आवेदन दिएका ३६०० भन्दा बढीको ठेगाना चुहिएको हुन सक्छ।",
+   "en": "Addresses of over 3,600 nursing training applicants in Yamagata may have leaked.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261211de90406",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-11",
+   "cat": "safety",
+   "lv": "info",
+   "ja": "福岡県警の警察官が、知り合いに情報をもらしたうたがいで書類送検されました。",
+   "ne": "फुकुओका प्रहरीका एक सदस्यलाई चिनजानलाई सूचना चुहाएको आशंकामा अभियोजनमा पठाइयो।",
+   "en": "A Fukuoka police officer was referred to prosecutors for leaking detention info to an acquaintance.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261211de90432",
    "src": "NHK"
   },
   {
