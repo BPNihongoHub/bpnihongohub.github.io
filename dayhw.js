@@ -72,8 +72,17 @@ const css=`<style id="dhwcss">
 .dh-pa{border:2px solid var(--ok)}.dh-pb{border:2px solid var(--ai)}.dh-pc{border:2px solid var(--gold)}.dh-pd{border:2px solid var(--shu)}
 .dh-vt{font-weight:800;font-size:16px;margin-bottom:6px}.dh-ro .dh-vt{color:var(--ok)}.dh-rs .dh-vt{color:var(--gold)}.dh-rx .dh-vt{color:var(--shu)}
 .dh-row{display:grid;grid-template-columns:130px 1fr;gap:10px;padding:6px 0;border-top:1px solid var(--line);align-items:baseline}.dh-row .l{font-size:12px;color:var(--muted);font-weight:700}
-.dh-row .ne{font-size:15px;line-height:1.7}.dh-row.alt span:last-child{font-family:var(--f-jp);font-size:14px;color:var(--muted)}
+.dh-row .ne{font-size:15px;line-height:1.7}.dh-row.alt span:last-child{font-family:var(--f-jp);font-size:16px;line-height:1.9}
 .dh-kw1{font-family:var(--f-jp);font-size:30px}
+.dh-miss{outline:3px solid var(--shu)!important;outline-offset:2px}.dh-need{color:var(--shu);font-weight:700;align-self:center}
+.dh-vopts{grid-template-columns:1fr!important}
+.dh-kinfo{padding:16px;margin:6px 0 26px;border:2px solid var(--gold)}.dh-kih{display:flex;gap:18px;align-items:center}.dh-kih .l{display:inline-block;min-width:64px;font-size:12px;background:var(--ai-soft);border-radius:5px;padding:1px 6px;margin-right:6px}
+.dh-kih>div{display:flex;flex-direction:column;gap:4px;font-family:var(--f-jp)}.dh-sub{font-weight:800;margin:14px 0 6px;font-family:var(--f-jp)}
+.dh-sos{display:flex;flex-wrap:wrap;gap:6px}.dh-sos>div{display:flex;flex-direction:column;align-items:center}.dh-sos small{color:var(--muted);font-size:11px}
+.dh-so{width:58px;height:58px;background:#fff;border-radius:6px;border:1px solid var(--line)}.dh-so path{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.dh-so .g{stroke:#e3e6f0;stroke-width:1;stroke-dasharray:3 3}.dh-so .p{stroke:#222}.dh-so .n{stroke:#e5193f;stroke-width:5}.dh-so .h{stroke:#d9dce6}
+.dh-kws{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px}.dh-kws>div{display:flex;flex-direction:column;padding:8px 10px;border-radius:10px;background:var(--ai-soft)}
+.dh-kws b{font-size:20px}.dh-kws span{font-size:13px}.dh-cr{font-size:11px;color:var(--muted);margin:10px 0 0}
 .dh-legend{font-size:13px;color:var(--muted)}
 .dh-tests{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin:10px 0 18px}
 .dh-test{display:flex;gap:14px;align-items:center;padding:14px 16px;text-decoration:none;color:inherit;border:2px solid var(--gold)}.dh-test i{font-style:normal;font-family:var(--f-jp);font-size:28px;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--ai-soft)}
@@ -106,6 +115,15 @@ function list(){const res=LSG(LV,{});let h='';
   const tests=`<h2 class="hsec2">テスト · Tests</h2><div class="dh-tests">${TESTS.map(([id,g,t,d])=>`<a class="card dh-test" href="#dhw/t/${id}"><i>${g}</i><div><b>${t}</b><small>${d}</small>${tb[id]?`<small class="pm">Best ${Math.round(tb[id].b/tb[id].t*100)}%</small>`:''}</div><em>→</em></a>`).join('')}</div>`;
   window.PSH.shell('dhw',hdr('Class Homework · Day 1–52')+tests+`<h2 class="hsec2">毎日の宿題 · Every day</h2><div class="dh-days">${h}</div>`)}
 const OPENP=()=>!window.PSH||!window.PSH.open||window.PSH.open(LV);
+function kcard(K){const sp=K.sp||[];
+  const box=m=>`<svg viewBox="0 0 109 109" class="dh-so"><path d="M54.5 0V109M0 54.5H109" class="g"/>${sp.map((d,x)=>`<path d="${d}" class="${x<m-1?'p':x===m-1?'n':'h'}"/>`).join('')}</svg>`;
+  const words=[...K.w.map(w=>[w[0],w[1],w[2]]),...(K.ow||[]).map(w=>[w[0],w[1],w[2]])];
+  return `<section class="card dh-kinfo"><div class="dh-kih"><span class="dh-big">${esc(K.k)}</span><div><div><span class="l">音読み</span> ${esc(K.on||'—')}</div><div><span class="l">訓読み</span> ${esc(K.kun||'—')}</div><div class="ne">${esc(K.m)}</div></div></div>
+    ${sp.length?`<div class="dh-sub">書き順 · How to write (${sp.length} strokes)</div><div class="dh-sos">${sp.map((_,x)=>`<div>${box(x+1)}<small>${x+1}</small></div>`).join('')}</div>`:''}
+    <div class="dh-sub">「${esc(K.k)}」を使う言葉 · Words with this kanji</div><div class="dh-kws">${words.map(w=>`<div><b class="jp">${esc(w[0])}</b><span class="jp">${esc(w[1])}</span><span class="ne">${esc(w[2])}</span></div>`).join('')}</div>
+    <p class="dh-cr">Stroke order: KanjiVG © Ulrich Apel (CC BY-SA 3.0)</p></section>`}
+function needAll(btn,n){let m=btn.parentNode.querySelector('.dh-need');if(!m){m=document.createElement('span');m.className='dh-need';btn.parentNode.appendChild(m)}
+  m.textContent=`Please answer all questions first (${n} left).`;const f=document.querySelector('.dh-miss');if(f)f.scrollIntoView({behavior:'smooth',block:'center'})}
 function kops(w){const o=[w[1],...(w[3]||[])];let h=0;for(const ch of w[0])h=(h*31+ch.charCodeAt(0))%997;const r=[];while(o.length){h=(h*17+7)%997;r.push(o.splice(h%o.length,1)[0])}return r}
 async function page(n){
   if(n>FREE&&!OPENP()){window.PSH.shell('dhw',hdr('Class Homework · Day '+n)+window.PSH.lockCard(LV));return}
@@ -126,11 +144,11 @@ async function page(n){
         let res='';if(v){const [s,m]=diff(A[k]||'',it.a[v.a]);
           const kp=keyParts(it.tk[v.a]),hint=v.v==='x'?((A[k]||'').trim()?(kp?`यो वाक्यमा 「${kp[0]}」 प्रयोग गर्नुपर्छ।`:''):'उत्तर लेखिएको छैन।'):v.v==='s'?'व्याकरण ठीक छ। तर अरू शब्द अलि फरक छन्, तलको सही उत्तरसँग दाँज्नुहोस्।':'';
           res=`<div class="dh-res dh-r${v.v}"><div class="dh-vt">${VJ[v.v]} ${VT[v.v]}</div>
-          ${v.v!=='o'&&(A[k]||'').trim()?`<div class="dh-row"><span class="l">Your answer</span><span class="jp">${s}</span></div>`:''}
-          <div class="dh-row"><span class="l">Correct answer</span><span class="jp">${it.r}</span></div>
+          <div class="dh-row"><span class="l">Answer</span><span class="jp">${it.r}</span></div>
+          ${it.a.length>1?`<div class="dh-row alt"><span class="l">Can also say</span><span>${it.a.slice(1).map(x=>'・'+esc(x)).join('<br>')}</span></div>`:''}
           ${hint?`<div class="dh-row"><span class="l">What to fix</span><span class="ne">${esc(hint)}</span></div>`:''}
           <div class="dh-row"><span class="l">Explanation</span><span class="ne">${esc(it.e)}</span></div>
-          ${it.a.length>1?`<div class="dh-row alt"><span class="l">Also correct</span><span>${it.a.slice(1).map(esc).join('<br>')}</span></div>`:''}</div>`}
+</div>`}
         body+=`<article class="card dh-q ${v?'v-'+v.v:''}">${v?`<div class="stamp">${VJ[v.v]}</div>`:''}<p class="ne"><span class="num">${i}</span>${esc(it.ne)}</p>${inp(k,'日本語で書いてください',1)}${res}</article>`});
       if(c){pts+=gp;done+=g.it.length;
         body+=`<section class="card dh-gx"><div class="dh-gxh"><b>${esc(g.t)}</b><span>${Math.round(gp/g.it.length*100)}%</span></div>${g.x&&g.x.length?`<table>${g.x.map(([h,l])=>`<tr><th>${esc(h)}</th><td class="ne">${esc(l)}</td></tr>`).join('')}</table>`:''}</section>`}
@@ -141,10 +159,11 @@ async function page(n){
   else if(sec==='k'){const c=C.k;let i=0,pts=0;
     body=`<h3 class="dh-part">問題 · ＿＿の言葉の読み方として最もよいものを選びなさい。</h3>`;
     D.kl.forEach((K,ki)=>K.w.forEach((w,j)=>{const k=ki+'_'+j,ops=kops(w),a=A[k],ok=c&&a===w[1];if(ok)pts++;i++;
-      body+=`<article class="card q dh-tq ${c?(ok?'is-ok':'is-ng'):''}"><div class="meta"><span class="num">${i}</span></div>${c?`<div class="stamp">${ok?'〇':'✕'}</div>`:''}
-        <div class="stem"><span class="dh-tg dh-kw1">${esc(w[0])}</span></div><div class="opts">${ops.map((o,x)=>{let cl='';if(c){if(o===w[1])cl='right';else if(a===o)cl='wrong'}else if(a===o)cl='sel';
+      body+=`<article data-kart="${k}" class="card q dh-tq ${c?(ok?'is-ok':'is-ng'):''}"><div class="meta"><span class="num">${i}</span></div>${c?`<div class="stamp">${ok?'〇':'✕'}</div>`:''}
+        <div class="stem"><span class="dh-tg dh-kw1">${esc(w[0])}</span></div><div class="opts dh-vopts">${ops.map((o,x)=>{let cl='';if(c){if(o===w[1])cl='right';else if(a===o)cl='wrong'}else if(a===o)cl='sel';
         return `<button class="opt ${cl}" data-kq="${k}" data-ko="${esc(o)}" ${c?'disabled':''}><span class="c">${x+1}</span><span>${esc(o)}</span></button>`}).join('')}</div>
-        ${c?`<div class="expl ${ok?'ok':'ng'}"><div class="ex-h"><b>${ok?'◯ Correct':a==null?'✕ No answer':'✕ Not correct'}</b><span>Answer: <b>${esc(w[1])}</b></span></div><div class="ex-sec"><span class="jp">${esc(w[0])}（${esc(w[1])}）</span> = <span class="ne">${esc(w[2])}</span> · <span class="jp">${esc(K.k)}</span>: ${esc(K.on||'')}${K.kun?' / '+esc(K.kun):''}</div></div>`:''}</article>`}));
+        ${c?`<div class="expl ${ok?'ok':'ng'}"><div class="ex-h"><b>${ok?'◯ Correct':a==null?'✕ No answer':'✕ Not correct'}</b><span>Answer: <b>${esc(w[1])}</b></span></div><div class="ex-sec"><span class="jp">${esc(w[0])}（${esc(w[1])}）</span> = <span class="ne">${esc(w[2])}</span></div></div>`:''}</article>`;
+      if(c&&j===K.w.length-1)body+=kcard(K)}));
     if(c){const p=Math.round(pts/nk*100);score=pctCard(`Day ${n} · Kanji · 結果`,p,`${pts} of ${nk} correct`);
       const all2=LSG(LV,{}),d=all2[n]||(all2[n]={});if(!d.k||d.k.b<pts)d.k={b:pts,t:nk};LSS(LV,all2)}
     body+=`<div class="dh-chk">${c?`<button class="btn grad" data-dagain="1">Try again</button>`:`<button class="btn grad" data-kchk="1">Check answers · 答え合わせ</button>`}</div>`}
@@ -161,10 +180,14 @@ async function page(n){
     body+=`<div class="dh-chk"><button class="btn grad" data-vchk="1">${c?'Update meanings':'Show meanings · 意味を見る'}</button>${c?`<button class="btn ghost" data-vall="1">Show all meanings</button>`:''}</div>`}
   window.PSH.shell('dhw',hdr('Class Homework · Day '+n)+`<p><a href="#dhw">← All days</a></p>`+tabs+score+body);
   $$('[data-dsec]').forEach(b=>b.onclick=()=>{ST.sec=b.dataset.dsec;page(n);scrollTo(0,0)});
-  $$('[data-dk]').forEach(el=>el.oninput=()=>{A[el.dataset.dk]=el.value});
+  $$('[data-dk]').forEach(el=>el.oninput=()=>{A[el.dataset.dk]=el.value;el.classList.remove('dh-miss')});
   const keep=f=>{const y=scrollY;f();page(n).then(()=>scrollTo(0,y))};
-  $$('[data-gchk]').forEach(b=>b.onclick=()=>{const gi=+b.dataset.gchk,g=D.g[gi];keep(()=>{C['g'+gi]=g.it.map((it,j)=>gradeS(it,A['g'+gi+':'+j]))})});
-  const kc=$('[data-kchk]');if(kc)kc.onclick=()=>{C.k=1;page(n);scrollTo(0,0)};
+  $$('[data-gchk]').forEach(b=>b.onclick=()=>{const gi=+b.dataset.gchk,g=D.g[gi];
+    const miss=g.it.map((it,j)=>j).filter(j=>!(A['g'+gi+':'+j]||'').trim());
+    if(miss.length){miss.forEach(j=>{const el=$(`[data-dk="g${gi}:${j}"]`);if(el)el.classList.add('dh-miss')});needAll(b,miss.length);return}
+    keep(()=>{C['g'+gi]=g.it.map((it,j)=>gradeS(it,A['g'+gi+':'+j]))})});
+  const kc=$('[data-kchk]');if(kc)kc.onclick=()=>{const miss=[];D.kl.forEach((K,ki)=>K.w.forEach((w,j)=>{if(A[ki+'_'+j]==null)miss.push(ki+'_'+j)}));
+    if(miss.length){miss.forEach(k=>{const el=$(`[data-kart="${k}"]`);if(el)el.classList.add('dh-miss')});needAll(kc,miss.length);return}C.k=1;page(n);scrollTo(0,0)};
   $$('[data-kq]').forEach(b=>b.onclick=()=>{A[b.dataset.kq]=b.dataset.ko;const y=scrollY;page(n).then(()=>scrollTo(0,y))});
   $$('[data-kn]').forEach(b=>b.onclick=()=>{const KN=LSG(LV+'_v'+n,{});KN[b.dataset.kn]=b.dataset.v;LSS(LV+'_v'+n,KN);keep(()=>{})});
   const vc=$('[data-vchk]');if(vc)vc.onclick=()=>{C.v=1;page(n);scrollTo(0,0)};
@@ -184,7 +207,7 @@ async function test(name,pg){const T=TESTS.find(t=>t[0]===name);if(!T)return lis
     const head=q.k==='★'&&(i===0||D.q[i-1].k!=='★')?`<h3 class="dh-part">問題2 · ★ に入るものを選びなさい</h3>`:q.k==='文'&&i===from&&i===0?`<h3 class="dh-part">問題1 · （　）に入るものを選びなさい</h3>`:q.k==='読'&&i===0?`<h3 class="dh-part">問題1 · ＿＿の言葉の読み方を選びなさい</h3>`:q.k==='書'&&(i===0||D.q[i-1].k!=='書')?`<h3 class="dh-part">問題2 · ＿＿の言葉を漢字で書くとき、最もよいものを選びなさい</h3>`:'';
     const ops=q.o.map((o,j)=>{let cl='';if(c){if(j===q.a)cl='right';else if(a===j)cl='wrong'}else if(a===j)cl='sel';
       return `<button class="opt ${cl}" data-tq="${i}" data-to="${j}" ${c?'disabled':''}><span class="c">${j+1}</span><span>${q.or_[j]}</span></button>`}).join('');
-    body+=`${head}<article class="card q dh-tq ${c?(ok?'is-ok':'is-ng'):''}"><div class="meta"><span class="num">${i+1}</span></div>${c?`<div class="stamp">${ok?'〇':'✕'}</div>`:''}
+    body+=`${head}<article data-tart="${i}" class="card q dh-tq ${c?(ok?'is-ok':'is-ng'):''}"><div class="meta"><span class="num">${i+1}</span></div>${c?`<div class="stamp">${ok?'〇':'✕'}</div>`:''}
       <div class="stem">${q.qr.replace(/★/,'<b class="dh-star">★</b>')}</div><div class="opts ${q.o.some(o=>o.length>8)?'long':''}">${ops}</div>
       ${c?`<div class="expl ${ok?'ok':'ng'}"><div class="ex-h"><b>${ok?'◯ Correct':a==null?'✕ No answer':'✕ Wrong'}</b><span>Answer: <b>${q.a+1}. ${esc(q.o[q.a])}</b></span></div><div class="ex-sec"><span class="ne">${esc(q.e)}</span></div></div>`:''}</article>`}
   const done=Object.keys(TS.chk).map(Number),tot=done.reduce((s,p)=>{for(let i=p*10;i<Math.min(N,p*10+10);i++)if(TS.ans[i]===D.q[i].a)s++;return s},0),cn=done.reduce((s,p)=>s+Math.min(N,p*10+10)-p*10,0);
@@ -196,7 +219,8 @@ async function test(name,pg){const T=TESTS.find(t=>t[0]===name);if(!T)return lis
     `<div class="dh-chk">${c?(last?`<button class="btn ghost" data-tagain="1">Start again</button>`:`<button class="btn grad" data-tp="${pg+1}">Next: questions ${to+1}–${Math.min(N,to+10)} →</button>`):`<button class="btn grad" data-tchk="1">Check · 答え合わせ</button>`}</div>`);
   $$('[data-tq]').forEach(b=>b.onclick=()=>{TS.ans[+b.dataset.tq]=+b.dataset.to;const y=scrollY;test(name,pg).then(()=>scrollTo(0,y))});
   $$('[data-tp]').forEach(b=>b.onclick=()=>{location.hash='#dhw/t/'+name+'/'+(+b.dataset.tp+1)});
-  const ck=$('[data-tchk]');if(ck)ck.onclick=()=>{TS.chk[pg]=1;test(name,pg);scrollTo(0,0)};
+  const ck=$('[data-tchk]');if(ck)ck.onclick=()=>{const miss=[];for(let i=from;i<to;i++)if(TS.ans[i]==null)miss.push(i);
+    if(miss.length){miss.forEach(i=>{const el=$(`[data-tart="${i}"]`);if(el)el.classList.add('dh-miss')});needAll(ck,miss.length);return}TS.chk[pg]=1;test(name,pg);scrollTo(0,0)};
   const ag=$('[data-tagain]');if(ag)ag.onclick=()=>{TS.ans={};TS.chk={};location.hash='#dhw/t/'+name+'/1'};
 }
 window.renderDHW=r=>{let m=r.match(/^dhw\/t\/(\w+)(?:\/(\d+))?$/);if(m)return test(m[1],(+m[2]||1)-1);m=r.match(/^dhw\/(\d+)$/);if(m)return page(+m[1]);list()};
