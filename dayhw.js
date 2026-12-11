@@ -19,7 +19,9 @@ function matchTk(stu,tk){const memo=new Map();
     const t=tk[j];let ok=false;if(t[2]&&go(i,j+1))ok=true;
     if(!ok)for(const c of [t[0],...t[1]])if(c&&stu.startsWith(c,i)&&go(i+c.length,j+1)){ok=true;break}
     memo.set(key,ok);return ok};return go(0,0)}
-function keyParts(tk){const k=tk.filter(t=>t[3]);if(!k.length)return null;return [k.map(t=>t[0]).join(''),k.map(t=>t[1][0]).join('')]}
+function keyRuns(tk){const R=[];let cur=null;tk.forEach(t=>{if(t[3]){if(!cur){cur=[];R.push(cur)}cur.push(t)}else cur=null});return R.map(r=>[r.map(t=>t[0]).join(''),r.map(t=>t[1][0]).join('')])}
+function keyParts(tk){const R=keyRuns(tk);if(!R.length)return null;return [R.map(r=>r[0]).join('…'),'']}
+const hasKeys=(s,tk)=>{const R=keyRuns(tk);return R.length&&R.every(r=>s.includes(r[0])||s.includes(r[1]))};
 /* character diff on normalised text, shown with original characters */
 function chars(s){return [...String(s||'').normalize('NFKC')].map(c=>({c,n:PUN.test(c)?'':hira(c)})).map(x=>(PUN.lastIndex=0,x))}
 function lcs(a,b){const A=a.filter(x=>x.n),B=b.filter(x=>x.n),n=A.length,m=B.length,L=Array.from({length:n+1},()=>new Uint16Array(m+1));
@@ -32,8 +34,8 @@ function best(stu,list){let bi=0,bv=-1;list.forEach((a,i)=>{const v=lcs(chars(st
 /* grade one sentence item → {v:'o'|'s'|'x', why, a:index of closest answer} */
 function gradeS(it,raw){const s=norm(raw);if(!s)return {v:'x',why:'No answer.',a:0};
   for(let i=0;i<it.tk.length;i++)if(matchTk(s,it.tk[i]))return {v:'o',a:i};
-  const a=best(raw,it.a),kp=keyParts(it.tk[a]),anyKey=it.tk.map(keyParts).filter(Boolean);
-  if(anyKey.some(k=>s.includes(k[0])||s.includes(k[1])))return {v:'s',a,why:'The key part is right. Other words differ from the model answer: compare the red and green parts.'};
+  const a=best(raw,it.a),kp=keyParts(it.tk[a]);
+  if(it.tk.some(tk=>hasKeys(s,tk)))return {v:'s',a,why:'The key part is right. Other words differ from the model answer: compare the red and green parts.'};
   return {v:'x',a,why:kp?`The key part 「${kp[0]}」 is missing or wrong.`:'Different from the model answer.'}}
 function gradeK(it,raw){const s=norm(raw);if(!s)return {v:'x',why:'No answer.'};
   if(it.a.some(a=>norm(a)===s))return {v:'o'};
@@ -85,6 +87,8 @@ const css=`<style id="dhwcss">
 .dh-kws b{font-size:20px}.dh-kws span{font-size:13px}.dh-cr{font-size:11px;color:var(--muted);margin:10px 0 0}
 .dh-teaser{border:2px solid var(--gold);padding:16px 18px;margin:14px 0}.dh-th{font-weight:800;color:var(--gold);letter-spacing:.06em}.dh-teaser ul{margin:6px 0 10px 18px;line-height:1.8}
 .dh-demo{position:relative;border:1px dashed var(--line);border-radius:10px;padding:8px 12px 8px;margin:6px 0 14px;opacity:.85}.dh-dl{position:absolute;right:8px;top:4px;font-size:10px;font-weight:800;color:var(--gold)}
+.dh-modal{position:fixed;inset:0;z-index:9999;background:rgba(5,8,20,.7);display:grid;place-items:center;padding:16px}.dh-mbox{position:relative;max-width:560px;width:100%;background:var(--bg);border-radius:18px}
+.dh-mbox .dh-teaser{margin:0}.dh-mx{position:absolute;right:10px;top:8px;z-index:2;border:0;background:transparent;color:var(--ink);font-size:22px;cursor:pointer}
 .dh-legend{font-size:13px;color:var(--muted)}
 .dh-tests{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin:10px 0 18px}
 .dh-test{display:flex;gap:14px;align-items:center;padding:14px 16px;text-decoration:none;color:inherit;border:2px solid var(--gold)}.dh-test i{font-style:normal;font-family:var(--f-jp);font-size:28px;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--ai-soft)}
@@ -108,8 +112,8 @@ const css=`<style id="dhwcss">
 </style>`;
 function hdr(sub){if(!$('#dhwcss'))document.head.insertAdjacentHTML('beforeend',css);return `<section class="card dhero"><div><div class="eyebrow">JLPT N3 · クラス宿題 CLASS HOMEWORK</div><h2>${sub}</h2>
   <p class="muted">Every class day: grammar sentences, kanji and word meanings. Write your answer in Japanese, then press “Check answers”. You will see what is wrong, why, and the correct answer.</p></div></section>`}
-function list(){const res=LSG(LV,{});let h='';
-  for(let n=1;n<=DAYS;n++){const r=res[n]||{},on=n<=FREE||OPENP();const ready=n<=1;
+async function list(){await loadIdx();const res=LSG(LV,{});let h='';
+  for(let n=1;n<=DAYS;n++){const r=res[n]||{},on=n<=FREE||OPENP();const ready=READY.includes(n);
     const sc=['g','k'].filter(s=>r[s]).map(s=>r[s]),pct=sc.length?Math.round(sc.reduce((a,x)=>a+x.b/x.t,0)/2*100):0;
     h+=ready?`<a class="card dh-day" href="#dhw/${n}"><b>Day ${n}</b><small>${on?(sc.length?'Best '+pct+'%':'Not started'):'🔒 Subscription'}</small><div class="bar"><i style="width:${pct}%;background:${pct>=70?'var(--ok)':'var(--shu)'}"></i></div></a>`
       :`<div class="card dh-day off"><b>Day ${n}</b><small>Coming soon</small></div>`}
@@ -126,12 +130,17 @@ function kcard(K){const sp=K.sp||[];
     <div class="dh-sub">「${esc(K.k)}」を使う言葉 · Words with this kanji</div><div class="dh-kws">${words.map(w=>`<div><b class="jp">${esc(w[0])}</b><span class="jp">${esc(w[1])}</span><span class="ne">${esc(w[2])}</span></div>`).join('')}</div>
     <p class="dh-cr">Stroke order: KanjiVG © Ulrich Apel (CC BY-SA 3.0)</p></section>`}
 function teaser(kind){const L={g:['Full Nepali explanation for every sentence','2–3 other correct ways to say it','What to fix in your answer','Grammar table: meaning, where it is used, how to join'],
-  k:['Correct answer with Nepali meaning','How to write (stroke order, step by step)','音読み and 訓読み','Other words that use the kanji'],v:['Nepali explanation: where and how the word is used','Example use in daily life']}[kind];
+  k:['Correct answer with Nepali meaning','How to write (stroke order, step by step)','音読み and 訓読み','Other words that use the kanji'],w:['Every day: full Nepali explanation for grammar, kanji and words','Kanji: stroke order, 音読み・訓読み and more words','Grammar: other ways to say it and what to fix','All 52 days, unit tests and week tests'],v:['Nepali explanation: where and how the word is used','Example use in daily life']}[kind];
   const demo={g:`<div class="dh-row"><span class="l">Can also say</span><span class="jp">・部長、この書類をチェックしていただけないでしょうか。</span></div><div class="dh-row"><span class="l">Explanation</span><span class="ne">हाकिम माथिल्लो पदको मान्छे भएकोले सबैभन्दा नम्र ていただけませんか प्रयोग गरियो।</span></div>`,
+    w:`<div class="dh-row"><span class="l">駐</span><span class="jp">チュウ · 15 strokes · 駐車・駐車場・駐車禁止</span></div>`,
     k:`<div class="dh-row"><span class="l">書き順</span><span class="jp">駐 · 15 strokes · ① ② ③ …</span></div><div class="dh-row"><span class="l">音読み / 訓読み</span><span class="jp">チュウ / —</span></div>`,
     v:`<div class="dh-row"><span class="l">電子レンジ</span><span class="ne">खाना तताउने मेसिन। बोलचालमा छोटकरीमा レンジ। レンジで温める = माइक्रोवेभमा तताउनु।</span></div>`}[kind];
   return `<section class="card dh-teaser"><div class="dh-th">✦ Subscription · N3</div><p>Subscribers see much more after “Check”:</p><ul>${L.map(x=>`<li>${x}</li>`).join('')}</ul>
   <div class="dh-demo"><span class="dh-dl">DEMO</span>${demo}</div><a class="btn grad" href="#pay" data-subgo="1" data-subc="n3">Subscribe · ¥2,000 / 6 months →</a></section>`}
+/* Binod 12-11: every 10th Check (grammar, kanji, meaning, tests) a free user sees the subscription box once */
+function countCheck(sec){const k=LV+'_cc_'+sec,c=(LSG(k,0)||0)+1;LSS(k,c);if(c%10||PAID())return;
+  setTimeout(()=>{const o=document.createElement('div');o.className='dh-modal';o.innerHTML=`<div class="dh-mbox"><button class="dh-mx" aria-label="Close">✕</button>${teaser(sec==='t'?'w':sec).replace('Subscribers see much more after “Check”:','For better study, subscribers get:').replace(/Subscribe · ¥2,000 \/ 6 months →/,'For better study, click here →')}</div>`;
+    document.body.appendChild(o);o.onclick=e=>{if(e.target===o||e.target.closest('.dh-mx'))o.remove();else if(e.target.closest('a'))o.remove()}},400)}
 function needAll(btn,n){let m=btn.parentNode.querySelector('.dh-need');if(!m){m=document.createElement('span');m.className='dh-need';btn.parentNode.appendChild(m)}
   m.textContent=`Please answer all questions first (${n} left).`;const f=document.querySelector('.dh-miss');if(f)f.scrollIntoView({behavior:'smooth',block:'center'})}
 function kops(w){const o=[w[1],...(w[3]||[])];let h=0;for(const ch of w[0])h=(h*31+ch.charCodeAt(0))%997;const r=[];while(o.length){h=(h*17+7)%997;r.push(o.splice(h%o.length,1)[0])}return r}
@@ -141,7 +150,7 @@ async function page(n){
   if(ST.day!==n){ST.day=n;ST.ans={};ST.chk={}}
   const sec=ST.sec,nk=D.kl.reduce((a,k)=>a+k.w.length,0),nv=D.vl.reduce((a,s)=>a+s.w.length,0);
   const cnt={g:D.g.reduce((a,g)=>a+g.it.length,0),k:nk,v:nv},best=(LSG(LV,{})[n]||{});
-  const tabs=`<div class="dh-tabs" role="tablist">${[['g','文法','Grammar'],['k','漢字','Kanji'],['v','語彙','Meaning']].map(([s,j,e])=>`<button role="tab" aria-selected="${s===sec}" class="${s===sec?'on':''}" data-dsec="${s}"><b>${j} · ${e}</b><small>${cnt[s]} ${s==='v'?'words':'questions'}${best[s]&&s!=='v'?' · best '+Math.round(best[s].b/best[s].t*100)+'%':''}</small></button>`).join('')}</div>`;
+  const tabs=`<div class="dh-tabs" role="tablist">${[['g','文法','Grammar'],['k','漢字','Kanji'],['v','語彙','Meaning']].filter(x=>x[0]!=='v'||D.vl.length).map(([s,j,e])=>`<button role="tab" aria-selected="${s===sec}" class="${s===sec?'on':''}" data-dsec="${s}"><b>${j} · ${e}</b><small>${cnt[s]} ${s==='v'?'words':'questions'}${best[s]&&s!=='v'?' · best '+Math.round(best[s].b/best[s].t*100)+'%':''}</small></button>`).join('')}</div>`;
   const A=ST.ans[sec]||(ST.ans[sec]={}),C=ST.chk;
   const inp=(k,ph,ta)=>{const ro=C[k.split(':')[0]]?'readonly':'';return ta?`<textarea lang="ja" rows="2" data-dk="${k}" placeholder="${ph}" ${ro}>${esc(A[k]||'')}</textarea>`:`<input lang="ja" data-dk="${k}" placeholder="${ph}" value="${esc(A[k]||'')}" ${ro}>`};
   let body='',score='';
@@ -161,11 +170,12 @@ async function page(n){
 </div>`}
         body+=`<article class="card dh-q ${v?'v-'+v.v:''}">${v?`<div class="stamp">${VJ[v.v]}</div>`:''}<p class="ne"><span class="num">${i}</span>${esc(it.ne)}</p>${inp(k,'日本語で書いてください',1)}${res}</article>`});
       if(c){pts+=gp;done+=g.it.length;
-        if(!PAID())body+=`<section class="card dh-gx"><div class="dh-gxh"><b>${esc(g.t)}</b><span>${Math.round(gp/g.it.length*100)}%</span></div></section>`+(gi===D.g.length-1||!C['g'+(gi+1)]?teaser('g'):'');
+        if(!PAID())body+=`<section class="card dh-gx"><div class="dh-gxh"><b>${esc(g.t)}</b><span>${Math.round(gp/g.it.length*100)}%</span></div></section>`;
         else body+=`<section class="card dh-gx"><div class="dh-gxh"><b>${esc(g.t)}</b><span>${Math.round(gp/g.it.length*100)}%</span></div>${g.x&&g.x.length?`<table>${g.x.map(([h,l])=>`<tr><th>${esc(h)}</th><td class="ne">${esc(l)}</td></tr>`).join('')}</table>`:''}</section>`}
       else body+=`<div class="dh-chk"><button class="btn grad" data-gchk="${gi}">Check these ${g.it.length} · 答え合わせ</button></div>`});
     if(done){const all=done===cnt.g,p=Math.round(pts/done*100);score=all?pctCard(`Day ${n} · Grammar · 結果`,p,'◯ correct · △ almost (counts half) · ✕ not correct'):`<section class="card dh-score"><div><div class="eyebrow">Day ${n} · Grammar · so far</div><div class="big">${p}<span style="font-size:22px">%</span></div></div><div class="dh-pm"><span>Finish all ${D.g.length} grammar points to see your result.</span></div></section>`;
       if(all){const all2=LSG(LV,{}),d=all2[n]||(all2[n]={});if(!d.g||d.g.b<pts)d.g={b:pts,t:cnt.g};LSS(LV,all2)}}
+    if(done===cnt.g&&!PAID())body+=teaser('g');
     body+=`<div class="dh-chk"><button class="btn ghost" data-dagain="1">Start again</button></div>`}
   else if(sec==='k'){const c=C.k;let i=0,pts=0;
     body=`<h3 class="dh-part">問題 · ＿＿の言葉の読み方として最もよいものを選びなさい。</h3>`;
@@ -179,7 +189,6 @@ async function page(n){
       if(c&&PAID()&&j===K.w.length-1)body+=kcard(K)}));
     if(c){const p=Math.round(pts/nk*100);score=pctCard(`Day ${n} · Kanji · 結果`,p,`${pts} of ${nk} correct`);
       const all2=LSG(LV,{}),d=all2[n]||(all2[n]={});if(!d.k||d.k.b<pts)d.k={b:pts,t:nk};LSS(LV,all2)}
-    if(c&&!PAID())body+=teaser('k');
     body+=`<div class="dh-chk">${c?`<button class="btn grad" data-dagain="1">Try again</button>`:`<button class="btn grad" data-kchk="1">Check answers · 答え合わせ</button>`}</div>`}
   else{const KN=LSG(LV+'_v'+n,{}),c=C.v;let unk=0;
     body=`<p class="hsub">${esc(D.vt[0])} <span class="ne">(${esc(D.vt[1])})</span>. Mark every word: ◯ I know it / ✕ I don't know it. Then press “Show meanings”: the words you don't know get their meaning and explanation.</p>`;
@@ -191,7 +200,6 @@ async function page(n){
       body+=`</section>`});
     const marked=Object.keys(KN).length;
     score=`<section class="card dh-score"><div><div class="eyebrow">Day ${n} · Meaning</div><div class="big">${marked-unk}<span style="font-size:20px;color:var(--muted)"> know · </span>${unk}<span style="font-size:20px;color:var(--muted)"> don't know · ${nv-marked} not marked</span></div></div></section>`;
-    if(c&&!PAID())body+=teaser('v');
     body+=`<div class="dh-chk"><button class="btn grad" data-vchk="1">${c?'Update meanings':'Show meanings · 意味を見る'}</button>${c?`<button class="btn ghost" data-vall="1">Show all meanings</button>`:''}</div>`}
   window.PSH.shell('dhw',hdr('Class Homework · Day '+n)+`<p><a href="#dhw">← All days</a></p>`+tabs+score+body);
   $$('[data-dsec]').forEach(b=>b.onclick=()=>{ST.sec=b.dataset.dsec;page(n);scrollTo(0,0)});
@@ -200,20 +208,21 @@ async function page(n){
   $$('[data-gchk]').forEach(b=>b.onclick=()=>{const gi=+b.dataset.gchk,g=D.g[gi];
     const miss=g.it.map((it,j)=>j).filter(j=>!(A['g'+gi+':'+j]||'').trim());
     if(miss.length){miss.forEach(j=>{const el=$(`[data-dk="g${gi}:${j}"]`);if(el)el.classList.add('dh-miss')});needAll(b,miss.length);return}
-    keep(()=>{C['g'+gi]=g.it.map((it,j)=>gradeS(it,A['g'+gi+':'+j]))})});
+    keep(()=>{C['g'+gi]=g.it.map((it,j)=>gradeS(it,A['g'+gi+':'+j]))});countCheck('g')});
   const kc=$('[data-kchk]');if(kc)kc.onclick=()=>{const miss=[];D.kl.forEach((K,ki)=>K.w.forEach((w,j)=>{if(A[ki+'_'+j]==null)miss.push(ki+'_'+j)}));
-    if(miss.length){miss.forEach(k=>{const el=$(`[data-kart="${k}"]`);if(el)el.classList.add('dh-miss')});needAll(kc,miss.length);return}C.k=1;page(n);scrollTo(0,0)};
+    if(miss.length){miss.forEach(k=>{const el=$(`[data-kart="${k}"]`);if(el)el.classList.add('dh-miss')});needAll(kc,miss.length);return}C.k=1;page(n);scrollTo(0,0);countCheck('k')};
   $$('[data-kq]').forEach(b=>b.onclick=()=>{A[b.dataset.kq]=b.dataset.ko;const y=scrollY;page(n).then(()=>scrollTo(0,y))});
   $$('[data-kn]').forEach(b=>b.onclick=()=>{const KN=LSG(LV+'_v'+n,{});KN[b.dataset.kn]=b.dataset.v;LSS(LV+'_v'+n,KN);keep(()=>{})});
-  const vc=$('[data-vchk]');if(vc)vc.onclick=()=>{C.v=1;page(n);scrollTo(0,0)};
+  const vc=$('[data-vchk]');if(vc)vc.onclick=()=>{C.v=1;page(n);scrollTo(0,0);countCheck('v')};
   const va=$('[data-vall]');if(va)va.onclick=()=>keep(()=>{const KN={};D.vl.forEach((S,si)=>S.w.forEach((w,j)=>KN[si+'_'+j]='x'));LSS(LV+'_v'+n,KN)});
   $$('[data-dagain]').forEach(b=>b.onclick=()=>{if(sec==='g')Object.keys(C).filter(k=>k[0]==='g').forEach(k=>delete C[k]);else delete C[sec];ST.ans[sec]={};page(n);scrollTo(0,0)});
 }
 
 /* ---------- Unit (grammar) and Week (kanji) tests: 10 questions per page, check, then the next 10 ---------- */
-const TESTS=[['unit01','文','Unit 1 · Grammar test','After Day 3 · Lesson 1 grammar · new JLPT-style questions'],['week01','漢','Week 1 · Kanji test','After Day 5 · all kanji of Days 1–5 · 読み + 表記']];
+let TESTS=[],READY=[1];let IDX=null;
+async function loadIdx(){if(!IDX)try{IDX=await fetch('dayhw/index.json').then(r=>r.json());TESTS=IDX.tests;READY=IDX.days}catch(e){IDX={}}}
 const TS={name:null,ans:{},pg:0,chk:{}};const TD={};
-async function test(name,pg){const T=TESTS.find(t=>t[0]===name);if(!T)return list();
+async function test(name,pg){await loadIdx();const T=TESTS.find(t=>t[0]===name);if(!T)return list();
   if(!TD[name])try{TD[name]=await fetch('dayhw/'+name+'.json').then(r=>{if(!r.ok)throw 0;return r.json()})}catch(e){window.PSH.shell('dhw',hdr(T[2])+'<section class="card empty">Coming soon.</section>');return}
   const D=TD[name],N=D.q.length,P=Math.ceil(N/10);if(TS.name!==name){TS.name=name;TS.ans={};TS.chk={}}
   pg=Math.max(0,Math.min(P-1,pg||0));TS.pg=pg;const c=TS.chk[pg],from=pg*10,to=Math.min(N,from+10);
@@ -230,12 +239,13 @@ async function test(name,pg){const T=TESTS.find(t=>t[0]===name);if(!T)return lis
   if(allDone){const b=LSG(LV+'_t',{});if(!b[name]||b[name].b<tot){b[name]={b:tot,t:N};LSS(LV+'_t',b)}}
   const pager=`<div class="dh-pager">${Array.from({length:P},(_,p)=>`<button class="${p===pg?'on':''} ${TS.chk[p]?'done':''}" data-tp="${p}">${p*10+1}–${Math.min(N,p*10+10)}</button>`).join('')}</div>`;
   const score=c?(allDone?pctCard(T[2]+' · 結果',Math.round(tot/N*100),`${tot} of ${N} correct`):`<section class="card dh-score"><div><div class="eyebrow">Questions ${from+1}–${to}</div><div class="big">${Math.round(right/(to-from)*100)}<span style="font-size:22px">%</span></div></div><div class="dh-pm"><span>So far: ${Math.round(tot/cn*100)}% · Finish all ${N} questions to see your result.</span></div></section>`):'';
+  const ad=allDone&&last&&name.startsWith('week')&&!PAID()?teaser('w'):'';
   window.PSH.shell('dhw',hdr(T[2])+`<p><a href="#dhw">← Class Homework</a></p><p class="hsub">${esc(T[3])} · ${N} questions · 10 at a time. Choose the answers, press “Check”, then go to the next 10.</p>`+pager+score+body+
-    `<div class="dh-chk">${c?(last?`<button class="btn ghost" data-tagain="1">Start again</button>`:`<button class="btn grad" data-tp="${pg+1}">Next: questions ${to+1}–${Math.min(N,to+10)} →</button>`):`<button class="btn grad" data-tchk="1">Check · 答え合わせ</button>`}</div>`);
+    ad+`<div class="dh-chk">${c?(last?`<button class="btn ghost" data-tagain="1">Start again</button>`:`<button class="btn grad" data-tp="${pg+1}">Next: questions ${to+1}–${Math.min(N,to+10)} →</button>`):`<button class="btn grad" data-tchk="1">Check · 答え合わせ</button>`}</div>`);
   $$('[data-tq]').forEach(b=>b.onclick=()=>{TS.ans[+b.dataset.tq]=+b.dataset.to;const y=scrollY;test(name,pg).then(()=>scrollTo(0,y))});
   $$('[data-tp]').forEach(b=>b.onclick=()=>{location.hash='#dhw/t/'+name+'/'+(+b.dataset.tp+1)});
   const ck=$('[data-tchk]');if(ck)ck.onclick=()=>{const miss=[];for(let i=from;i<to;i++)if(TS.ans[i]==null)miss.push(i);
-    if(miss.length){miss.forEach(i=>{const el=$(`[data-tart="${i}"]`);if(el)el.classList.add('dh-miss')});needAll(ck,miss.length);return}TS.chk[pg]=1;test(name,pg);scrollTo(0,0)};
+    if(miss.length){miss.forEach(i=>{const el=$(`[data-tart="${i}"]`);if(el)el.classList.add('dh-miss')});needAll(ck,miss.length);return}TS.chk[pg]=1;test(name,pg);scrollTo(0,0);countCheck(name.startsWith('week')?'t':'g')};
   const ag=$('[data-tagain]');if(ag)ag.onclick=()=>{TS.ans={};TS.chk={};location.hash='#dhw/t/'+name+'/1'};
 }
 window.renderDHW=r=>{let m=r.match(/^dhw\/t\/(\w+)(?:\/(\d+))?$/);if(m)return test(m[1],(+m[2]||1)-1);m=r.match(/^dhw\/(\d+)$/);if(m)return page(+m[1]);list()};
