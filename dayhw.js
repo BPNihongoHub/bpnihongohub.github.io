@@ -66,6 +66,12 @@ const css=`<style id="dhwcss">
 .dh-res .why{font-weight:700}.dh-res .alt{font-family:var(--f-jp);font-size:14px}
 .dh-score{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.dh-score .big{font-size:40px;font-weight:800}
 .dh-legend{font-size:13px;color:var(--muted)}
+.dh-tests{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin:10px 0 18px}
+.dh-test{display:flex;gap:14px;align-items:center;padding:14px 16px;text-decoration:none;color:inherit;border:2px solid var(--gold)}.dh-test i{font-style:normal;font-family:var(--f-jp);font-size:28px;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--ai-soft)}
+.dh-test div{flex:1;display:flex;flex-direction:column}.dh-test small{color:var(--muted)}.dh-test em{font-style:normal;font-size:22px}
+.dh-pager{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.dh-pager button{padding:6px 12px;border-radius:999px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;cursor:pointer}.dh-pager button.on{border-color:var(--ai);background:var(--ai-soft)}.dh-pager button.done{border-color:var(--ok)}
+.dh-part{font-family:var(--f-jp);font-size:16px;margin:18px 0 6px;padding:8px 12px;border-radius:10px;background:var(--ai-soft)}
+.dh-tq .stem{font-family:var(--f-jp);font-size:20px;line-height:2.1}.dh-tg{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}.dh-star{color:var(--shu)}
 .dh-chk{display:flex;gap:10px;margin:12px 0 22px}
 .dh-gx{margin:6px 0 24px;padding:12px 16px;border:2px solid var(--ai)}.dh-gxh{display:flex;justify-content:space-between;font-family:var(--f-jp);margin-bottom:6px}.dh-gxh span{font-weight:800}
 .dh-gx table{width:100%;border-collapse:collapse}.dh-gx th{background:transparent!important;border:0;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap;padding:6px 10px 6px 0;color:var(--ai);font-family:'Noto Sans Devanagari',sans-serif;vertical-align:top;width:1%}.dh-gx td{padding:6px 0;border-bottom:1px solid var(--line);font-family:var(--f-jp),'Noto Sans Devanagari',sans-serif}
@@ -87,7 +93,9 @@ function list(){const res=LSG(LV,{});let h='';
     const sc=['g','k','v'].filter(s=>r[s]).map(s=>r[s]),pct=sc.length?Math.round(sc.reduce((a,x)=>a+x.b/x.t,0)/3*100):0;
     h+=ready?`<a class="card dh-day" href="#dhw/${n}"><b>Day ${n}</b><small>${on?(sc.length?'Best '+pct+'%':'Not started'):'🔒 Subscription'}</small><div class="bar"><i style="width:${pct}%;background:${pct>=70?'var(--ok)':'var(--shu)'}"></i></div></a>`
       :`<div class="card dh-day off"><b>Day ${n}</b><small>Coming soon</small></div>`}
-  window.PSH.shell('dhw',hdr('Class Homework · Day 1–52')+`<div class="dh-days">${h}</div>`)}
+  const tb=LSG(LV+'_t',{});
+  const tests=`<h2 class="hsec2">テスト · Tests</h2><div class="dh-tests">${TESTS.map(([id,g,t,d])=>`<a class="card dh-test" href="#dhw/t/${id}"><i>${g}</i><div><b>${t}</b><small>${d}</small>${tb[id]?`<small class="pm">Best ${tb[id].b} / ${tb[id].t}</small>`:''}</div><em>→</em></a>`).join('')}</div>`;
+  window.PSH.shell('dhw',hdr('Class Homework · Day 1–52')+tests+`<h2 class="hsec2">毎日の宿題 · Every day</h2><div class="dh-days">${h}</div>`)}
 const OPENP=()=>!window.PSH||!window.PSH.open||window.PSH.open(LV);
 async function page(n){
   if(n>FREE&&!OPENP()){window.PSH.shell('dhw',hdr('Class Homework · Day '+n)+window.PSH.lockCard(LV));return}
@@ -151,6 +159,34 @@ async function page(n){
   const va=$('[data-vall]');if(va)va.onclick=()=>keep(()=>{const KN={};D.vl.forEach((S,si)=>S.w.forEach((w,j)=>KN[si+'_'+j]='x'));LSS(LV+'_v'+n,KN)});
   $$('[data-dagain]').forEach(b=>b.onclick=()=>{if(sec==='g')Object.keys(C).filter(k=>k[0]==='g').forEach(k=>delete C[k]);else delete C[sec];ST.ans[sec]={};page(n);scrollTo(0,0)});
 }
-window.renderDHW=r=>{const m=r.match(/^dhw\/(\d+)$/);if(m)return page(+m[1]);list()};
+
+/* ---------- Unit (grammar) and Week (kanji) tests: 10 questions per page, check, then the next 10 ---------- */
+const TESTS=[['unit01','文','Unit 1 · Grammar test','After Day 3 · Lesson 1 grammar · new JLPT-style questions'],['week01','漢','Week 1 · Kanji test','After Day 5 · all kanji of Days 1–5 · 読み + 表記']];
+const TS={name:null,ans:{},pg:0,chk:{}};const TD={};
+async function test(name,pg){const T=TESTS.find(t=>t[0]===name);if(!T)return list();
+  if(!TD[name])try{TD[name]=await fetch('dayhw/'+name+'.json').then(r=>{if(!r.ok)throw 0;return r.json()})}catch(e){window.PSH.shell('dhw',hdr(T[2])+'<section class="card empty">Coming soon.</section>');return}
+  const D=TD[name],N=D.q.length,P=Math.ceil(N/10);if(TS.name!==name){TS.name=name;TS.ans={};TS.chk={}}
+  pg=Math.max(0,Math.min(P-1,pg||0));TS.pg=pg;const c=TS.chk[pg],from=pg*10,to=Math.min(N,from+10);
+  let right=0,body='';
+  for(let i=from;i<to;i++){const q=D.q[i],a=TS.ans[i],ok=c&&a===q.a;if(ok)right++;
+    const head=q.k==='★'&&(i===0||D.q[i-1].k!=='★')?`<h3 class="dh-part">問題2 · ★ に入るものを選びなさい</h3>`:q.k==='文'&&i===from&&i===0?`<h3 class="dh-part">問題1 · （　）に入るものを選びなさい</h3>`:q.k==='読'&&i===0?`<h3 class="dh-part">問題1 · ＿＿の言葉の読み方を選びなさい</h3>`:q.k==='書'&&(i===0||D.q[i-1].k!=='書')?`<h3 class="dh-part">問題2 · ＿＿の言葉を漢字で書くとき、最もよいものを選びなさい</h3>`:'';
+    const ops=q.o.map((o,j)=>{let cl='';if(c){if(j===q.a)cl='right';else if(a===j)cl='wrong'}else if(a===j)cl='sel';
+      return `<button class="opt ${cl}" data-tq="${i}" data-to="${j}" ${c?'disabled':''}><span class="c">${j+1}</span><span>${q.or_[j]}</span></button>`}).join('');
+    body+=`${head}<article class="card q dh-tq ${c?(ok?'is-ok':'is-ng'):''}"><div class="meta"><span class="num">${i+1}</span></div>${c?`<div class="stamp">${ok?'〇':'✕'}</div>`:''}
+      <div class="stem">${q.qr.replace(/★/,'<b class="dh-star">★</b>')}</div><div class="opts ${q.o.some(o=>o.length>8)?'long':''}">${ops}</div>
+      ${c?`<div class="expl ${ok?'ok':'ng'}"><div class="ex-h"><b>${ok?'◯ Correct':a==null?'✕ No answer':'✕ Wrong'}</b><span>Answer: <b>${q.a+1}. ${esc(q.o[q.a])}</b></span></div><div class="ex-sec"><span class="ne">${esc(q.e)}</span></div></div>`:''}</article>`}
+  const done=Object.keys(TS.chk).map(Number),tot=done.reduce((s,p)=>{for(let i=p*10;i<Math.min(N,p*10+10);i++)if(TS.ans[i]===D.q[i].a)s++;return s},0),cn=done.reduce((s,p)=>s+Math.min(N,p*10+10)-p*10,0);
+  const last=pg===P-1,allDone=done.length===P;
+  if(allDone){const b=LSG(LV+'_t',{});if(!b[name]||b[name].b<tot){b[name]={b:tot,t:N};LSS(LV+'_t',b)}}
+  const pager=`<div class="dh-pager">${Array.from({length:P},(_,p)=>`<button class="${p===pg?'on':''} ${TS.chk[p]?'done':''}" data-tp="${p}">${p*10+1}–${Math.min(N,p*10+10)}</button>`).join('')}</div>`;
+  const score=c?`<section class="card dh-score"><div><div class="eyebrow">Questions ${from+1}–${to} · 結果</div><div class="big">${right}<span style="font-size:20px;color:var(--muted)"> / ${to-from}</span></div></div><div class="dh-legend">Total so far: <b>${tot} / ${cn}</b>${allDone?` · Final: <b>${Math.round(tot/N*100)}%</b> ${tot/N>=.7?'🎉 Pass':'· 70% to pass'}`:''}</div></section>`:'';
+  window.PSH.shell('dhw',hdr(T[2])+`<p><a href="#dhw">← Class Homework</a></p><p class="hsub">${esc(T[3])} · ${N} questions · 10 at a time. Choose the answers, press “Check”, then go to the next 10.</p>`+pager+score+body+
+    `<div class="dh-chk">${c?(last?`<button class="btn ghost" data-tagain="1">Start again</button>`:`<button class="btn grad" data-tp="${pg+1}">Next: questions ${to+1}–${Math.min(N,to+10)} →</button>`):`<button class="btn grad" data-tchk="1">Check · 答え合わせ</button>`}</div>`);
+  $$('[data-tq]').forEach(b=>b.onclick=()=>{TS.ans[+b.dataset.tq]=+b.dataset.to;const y=scrollY;test(name,pg).then(()=>scrollTo(0,y))});
+  $$('[data-tp]').forEach(b=>b.onclick=()=>{location.hash='#dhw/t/'+name+'/'+(+b.dataset.tp+1)});
+  const ck=$('[data-tchk]');if(ck)ck.onclick=()=>{TS.chk[pg]=1;test(name,pg);scrollTo(0,0)};
+  const ag=$('[data-tagain]');if(ag)ag.onclick=()=>{TS.ans={};TS.chk={};location.hash='#dhw/t/'+name+'/1'};
+}
+window.renderDHW=r=>{let m=r.match(/^dhw\/t\/(\w+)(?:\/(\d+))?$/);if(m)return test(m[1],(+m[2]||1)-1);m=r.match(/^dhw\/(\d+)$/);if(m)return page(+m[1]);list()};
 window.DHW={grade:gradeS,gradeK,norm};
 })();
