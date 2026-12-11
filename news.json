@@ -1,7 +1,87 @@
 {
- "updated": "2026-12-10 21:00",
+ "updated": "2026-12-11 09:00",
  "note": "Short summaries in our own easy Japanese, based on NHK headlines. Each item disappears 7 days after its date. Full story: NHK link.",
  "items": [
+  {
+   "d": "2026-12-11",
+   "cat": "safety",
+   "lv": "important",
+   "ja": "全国銀行協会で、約8000人の借りたお金の情報がもれたおそれがあります。",
+   "ne": "जापान बैंकर्स संघबाट करिब ८००० जनाको ऋण रकमको जानकारी चुहिएको हुन सक्छ।",
+   "en": "Loan information of about 8,000 people may have leaked from the Japanese Bankers Association.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261210de89901",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-11",
+   "cat": "transport",
+   "lv": "safety",
+   "ja": "大雪で新千歳空港に人が残らないように、関係する機関が会議をしました。",
+   "ne": "भारी हिमपातमा न्यू चितोसे विमानस्थलमा यात्रु अड्किन नदिन सम्बन्धित निकायहरूले बैठक गरे।",
+   "en": "Agencies met to prevent passengers getting stranded at New Chitose Airport in heavy snow.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261210de89532",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-11",
+   "cat": "economy",
+   "lv": "info",
+   "ja": "四国4県で、物価高や円安のため企業の景気判断が悪くなりました。",
+   "ne": "महँगी र कमजोर येनका कारण शिकोकुका ४ प्रिफेक्चरमा कम्पनीहरूको आर्थिक मूल्याङ्कन बिग्रियो।",
+   "en": "Business sentiment worsened in all four Shikoku prefectures due to high prices and a weak yen.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261210de89900",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-11",
+   "cat": "economy",
+   "lv": "info",
+   "ja": "会計に問題があった「エア・ウォーター」が、伊藤忠商事と資本提携します。",
+   "ne": "लेखामा समस्या देखिएको \"एयर वाटर\" ले इतोचुसँग पुँजी साझेदारी गर्ने भयो।",
+   "en": "Air Water, hit by an accounting scandal, will form a capital tie-up with Itochu.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261210de89875",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-11",
+   "cat": "culture",
+   "lv": "info",
+   "ja": "ノーベル賞の授賞式で、北川進さんがメダルを受け取りました。",
+   "ne": "नोबेल पुरस्कार समारोहमा कितागावा सुसुमुले पदक ग्रहण गर्नुभयो।",
+   "en": "Susumu Kitagawa received his medal at the Nobel ceremony.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261208de88371",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-11",
+   "cat": "transport",
+   "lv": "info",
+   "ja": "リニア新幹線について、JR東海が静岡県に調査の状況を報告しました。",
+   "ne": "लिनियर रेलबारे JR सेन्ट्रलले शिजुओकालाई अनुसन्धानको अवस्था बतायो।",
+   "en": "JR Central reported its survey progress on the maglev line to a Shizuoka panel.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261210de89898",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-11",
+   "cat": "safety",
+   "lv": "info",
+   "ja": "浜松市の中学校の先生が、わいせつ目的で会うことを求めたうたがいで逮捕されました。",
+   "ne": "हामामात्सुका एक माध्यमिक शिक्षकलाई अश्लील उद्देश्यले भेट माग्ने आशंकामा पक्राउ गरियो।",
+   "en": "A Hamamatsu junior high teacher was arrested for allegedly demanding a meeting for indecent purposes.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261210de89870",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-11",
+   "cat": "culture",
+   "lv": "info",
+   "ja": "岐阜県高山市で、正月かざりの「花もち」づくりがさかんです。",
+   "ne": "गिफुको ताकायामामा नयाँ वर्षको सजावट \"हानामोची\" बनाउने काम चलिरहेको छ।",
+   "en": "Making traditional \"hanamochi\" decorations is in full swing in Takayama, Gifu.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261210de89892",
+   "src": "NHK"
+  },
   {
    "d": "2026-12-10",
    "cat": "economy",
@@ -690,196 +770,6 @@
    "ne": "पाकिस्तानको खानीमा आक्रमण हुँदा ५ जनाको मृत्यु भयो र विदेशी सहित करिब २० जना बन्धक बनाइए।",
    "en": "Attack on a Pakistan mine: 5 dead, about 20 hostages including foreigners.",
    "u": "https://news.web.nhk/newsweb/na/nd-20261205de86734",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-04",
-   "cat": "foreigners",
-   "lv": "important",
-   "ja": "職場でのトラブルについて、外国人労働者から全国で300件以上の相談がありました。困ったときは相談窓口に連絡しましょう。",
-   "ne": "कार्यस्थलका समस्याबारे विदेशी कामदारबाट देशभर ३०० भन्दा बढी उजुरी आए। समस्या परे परामर्श केन्द्रमा सम्पर्क गर्नुहोस्।",
-   "en": "Foreign workers filed over 300 complaints nationwide about workplace trouble. Contact a consultation desk if you need help.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261203de85512",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-04",
-   "cat": "weather",
-   "lv": "safety",
-   "ja": "北海道では雪が多く積もりました。4日はふぶきにも気をつけてください。",
-   "ne": "होक्काइडोमा धेरै हिउँ थुप्रियो। ४ गते हिउँ आँधी (ふぶき) बाट पनि सावधान रहनुहोस्।",
-   "en": "Snow has piled up across Hokkaido; watch for blizzards on the 4th.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261204de86045",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-04",
-   "cat": "accident",
-   "lv": "safety",
-   "ja": "千葉県市川市で家が火事になり、遺体が見つかりました。8歳の男の子と連絡がとれていません。",
-   "ne": "चिबाको इचिकावामा घरमा आगलागी भई शव भेटियो। ८ वर्षका एक बालकसँग सम्पर्क हुन सकेको छैन।",
-   "en": "Ichikawa, Chiba: a body was found after a house fire; an 8-year-old boy cannot be reached.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261204de86049",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-04",
-   "cat": "transport",
-   "lv": "important",
-   "ja": "広島自動車道の広島北ICから広島西風新都ICまでが通行止めになりました。",
-   "ne": "हिरोसिमा एक्सप्रेसवेको हिरोसिमा-किता IC देखि हिरोसिमा-निसिफुसिन्तो IC सम्म बाटो बन्द भयो।",
-   "en": "Hiroshima Expressway closed between Hiroshima-Kita IC and Hiroshima-Nishi-Fushinto IC.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261204de86050",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-04",
-   "cat": "society",
-   "lv": "info",
-   "ja": "兵庫県尼崎市が、外国で結婚した同性のカップルの結婚を認める判断をしました。国内で初めてとみられます。",
-   "ne": "ह्योगोको आमागासाकी सहरले विदेशमा विवाह गरेका समलिङ्गी जोडीको विवाह मान्यता दिने निर्णय गर्‍यो, जुन जापानमा पहिलो हुन सक्छ।",
-   "en": "Amagasaki City recognized a same-sex couple married abroad — possibly a first in Japan.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261203de85999",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-04",
-   "cat": "health",
-   "lv": "info",
-   "ja": "遺伝で乳がんになりやすい女性が、受精卵を調べる検査（着床前診断）を申し込み、学会が審査します。",
-   "ne": "वंशाणुगत स्तन क्यान्सरको जोखिम भएकी महिलाले भ्रूण जाँच (着床前診断) को निवेदन दिइन्, विशेषज्ञ संघले जाँच गर्नेछ।",
-   "en": "A woman with hereditary breast-cancer risk applied for pre-implantation genetic testing; a medical society will review it.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261203de86000",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-04",
-   "cat": "politics",
-   "lv": "info",
-   "ja": "立憲民主党ともう一つの党の代表たちが会い、これからの協力について話し合いました。",
-   "ne": "CDP र अर्को दलका नेताहरूले भेटेर अबको सहकार्यबारे छलफल गरे।",
-   "en": "Leaders of the CDP and another opposition party met to discuss future cooperation.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261204de86012",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-04",
-   "cat": "economy",
-   "lv": "info",
-   "ja": "エヌビディアのCEOは、半導体がほかの国を通って輸出されている可能性を認めました。",
-   "ne": "एनभिडियाका CEO ले सेमिकन्डक्टर अर्को देश हुँदै निर्यात भइरहेको हुन सक्ने स्वीकार गरे।",
-   "en": "Nvidia's CEO acknowledged chips may be re-exported via other countries.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261204de86031",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-04",
-   "cat": "world",
-   "lv": "info",
-   "ja": "韓国の高官は、中国と北朝鮮の首脳会談について、日本と話し合って対応するべきだと言いました。",
-   "ne": "दक्षिण कोरियाका उच्च अधिकारीले चीन-उत्तर कोरिया शिखर वार्ताबारे जापानसँग छलफल गरेर कदम चाल्नुपर्ने बताए।",
-   "en": "A senior South Korean official said Seoul should consult Japan on the China–North Korea summit.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261204de86025",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-04",
-   "cat": "economy",
-   "lv": "important",
-   "ja": "円安が進み、約4か月ぶりの水準になりました。日本とアメリカの財務大臣が会い、為替に強く注意することで一致しました。",
-   "ne": "येन करिब ४ महिनायताकै कमजोर भयो। जापान र अमेरिकाका अर्थमन्त्रीले भेटेर विनिमय दरमा कडा निगरानी राख्न सहमति गरे।",
-   "en": "The yen fell to a roughly 4-month low; Japan's and the US finance chiefs agreed to stay highly alert on currencies.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261203de85995",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-04",
-   "cat": "safety",
-   "lv": "important",
-   "ja": "SNSで知り合った人に投資をすすめられ、山口県の女性が1460万円をだまし取られました。SNSの投資話に気をつけてください。",
-   "ne": "सामाजिक सञ्जालमा चिनेको व्यक्तिले लगानी गर्न लगाएर यामागुचीकी एक महिलाबाट १ करोड ४६ लाख येन ठगियो। सामाजिक सञ्जालका लगानी प्रस्तावबाट सावधान रहनुहोस्।",
-   "en": "A woman in Yamaguchi lost ¥14.6 million to a social-media investment scam. Beware of investment offers on SNS.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261204de86584",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-04",
-   "cat": "safety",
-   "lv": "important",
-   "ja": "ホテルの会社に不正アクセスがあり、個人情報がもれました。",
-   "ne": "होटल व्यवसाय गर्ने कम्पनीमा अनधिकृत पहुँच भई व्यक्तिगत विवरण चुहियो।",
-   "en": "A hotel company suffered unauthorized access and personal data was leaked.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261204de86628",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-04",
-   "cat": "weather",
-   "lv": "safety",
-   "ja": "長野で、ふつうのタイヤで雪の道を走る危なさを体験するイベントがありました。雪の日は冬用タイヤを使ってください。",
-   "ne": "नागानोमा साधारण टायरले हिउँको बाटोमा गाडी चलाउँदाको खतरा अनुभव गराउने कार्यक्रम भयो। हिउँमा जाडोको टायर प्रयोग गर्नुहोस्।",
-   "en": "Nagano event let drivers feel the danger of normal tyres on snow. Use winter tyres in snow.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261204de86353",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-04",
-   "cat": "accident",
-   "lv": "safety",
-   "ja": "秋田県三種町の家で火事があり、1人が亡くなって見つかりました。",
-   "ne": "अकिताको मितानेमा घरमा आगलागी हुँदा एक जनाको शव भेटियो।",
-   "en": "Mitane, Akita: one person found dead after a house fire.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261204de86612",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-04",
-   "cat": "accident",
-   "lv": "info",
-   "ja": "大阪府藤井寺市で長屋が焼ける火事がありましたが、けが人はいませんでした。",
-   "ne": "ओसाकाको फुजिइदेरामा लहरै जोडिएका घरमा आगलागी भयो, तर कोही घाइते भएनन्।",
-   "en": "Fujiidera, Osaka: row houses burned; no injuries reported.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261204de86419",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-04",
-   "cat": "society",
-   "lv": "info",
-   "ja": "高知県の空き家で古い砲弾が見つかりました。爆発する危険は低いとみられています。",
-   "ne": "कोचीको एउटा खाली घरमा पुरानो तोपको गोला भेटियो, विस्फोटको खतरा कम भएको अनुमान छ।",
-   "en": "An old artillery shell was found in an empty house in Kochi; explosion risk is thought to be low.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261204de86622",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-04",
-   "cat": "politics",
-   "lv": "info",
-   "ja": "馬喰町駅の事件で大学生が亡くなったことについて、小野田大臣は「国民の命がうばわれたことに怒りを感じる」と話しました。",
-   "ne": "बाकुरोचो स्टेशन घटनामा विश्वविद्यालयकी छात्राको मृत्युबारे मन्त्री ओनोदाले \"नागरिकको ज्यान लिइएकोमा आक्रोश छ\" भनिन्।",
-   "en": "Minister Onoda expressed anger over the student killed in the Bakurocho Station case.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261204de86223",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-04",
-   "cat": "culture",
-   "lv": "info",
-   "ja": "埼玉県の「秩父夜祭」で、大きな山車が夜の町を進み、たくさんの人でにぎわいました。",
-   "ne": "साइतामाको \"चिचिबु रात्रि उत्सव\" मा ठूला रथ रातिको सहरमा घुमे र धेरै मानिस जम्मा भए।",
-   "en": "Saitama's Chichibu Night Festival drew crowds as large floats paraded at night.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261204de86219",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-04",
-   "cat": "culture",
-   "lv": "info",
-   "ja": "香川県高松市でクリスマスマーケットが始まり、花火も上がりました。",
-   "ne": "कागावाको ताकामात्सुमा क्रिसमस मार्केट सुरु भयो र आतिशबाजी पनि भयो।",
-   "en": "Takamatsu's Christmas market opened with fireworks.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261204de86101",
    "src": "NHK"
   }
  ]
