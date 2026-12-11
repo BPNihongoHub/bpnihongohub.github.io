@@ -90,6 +90,7 @@ const css=`<style id="dhwcss">
 .dh-modal{position:fixed;inset:0;z-index:9999;background:rgba(5,8,20,.7);display:grid;place-items:center;padding:16px}.dh-mbox{position:relative;max-width:560px;width:100%;background:var(--bg);border-radius:18px}
 .dh-mbox .dh-teaser{margin:0}.dh-mx{position:absolute;right:10px;top:8px;z-index:2;border:0;background:transparent;color:var(--ink);font-size:22px;cursor:pointer}
 .dh-legend{font-size:13px;color:var(--muted)}
+.dh-fold{margin:10px 0;padding:0}.dh-fold summary{display:flex;gap:12px;align-items:center;padding:14px 16px;cursor:pointer;font-size:17px}.dh-fold summary i{font-style:normal;font-size:24px}.dh-fold summary small{color:var(--muted);margin-left:auto}.dh-fold[open] summary{border-bottom:1px solid var(--line)}.dh-fold .dh-tests{padding:0 12px 12px}
 .dh-tests{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin:10px 0 18px}
 .dh-test{display:flex;gap:14px;align-items:center;padding:14px 16px;text-decoration:none;color:inherit;border:2px solid var(--gold)}.dh-test i{font-style:normal;font-family:var(--f-jp);font-size:28px;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--ai-soft)}
 .dh-test div{flex:1;display:flex;flex-direction:column}.dh-test small{color:var(--muted)}.dh-test em{font-style:normal;font-size:22px}
@@ -116,10 +117,14 @@ async function list(){await loadIdx();const res=LSG(LV,{});let h='';
   for(let n=1;n<=DAYS;n++){const r=res[n]||{},on=n<=FREE||OPENP();const ready=READY.includes(n);
     const sc=['g','k'].filter(s=>r[s]).map(s=>r[s]),pct=sc.length?Math.round(sc.reduce((a,x)=>a+x.b/x.t,0)/2*100):0;
     h+=ready?`<a class="card dh-day" href="#dhw/${n}"><b>Day ${n}</b><small>${on?(sc.length?'Best '+pct+'%':'Not started'):'🔒 Subscription'}</small><div class="bar"><i style="width:${pct}%;background:${pct>=70?'var(--ok)':'var(--shu)'}"></i></div></a>`
-      :`<div class="card dh-day off"><b>Day ${n}</b><small>Coming soon</small></div>`}
+      :''}  /* Binod 12-12: days not made yet are hidden */
   const tb=LSG(LV+'_t',{});
-  const tests=`<h2 class="hsec2">テスト · Tests</h2><div class="dh-tests">${TESTS.map(([id,g,t,d])=>`<a class="card dh-test" href="#dhw/t/${id}"><i>${g}</i><div><b>${t}</b><small>${d}</small>${tb[id]?`<small class="pm">Best ${Math.round(tb[id].b/tb[id].t*100)}%</small>`:''}</div><em>→</em></a>`).join('')}</div>`;
-  window.PSH.shell('dhw',hdr('Class Homework · Day 1–52')+tests+`<h2 class="hsec2">毎日の宿題 · Every day</h2><div class="dh-days">${h}</div>`)}
+  const card=([id,g,t,d])=>`<a class="card dh-test" href="#dhw/t/${id}"><i>${g}</i><div><b>${t}</b><small>${d}</small>${tb[id]?`<small class="pm">Best ${Math.round(tb[id].b/tb[id].t*100)}%</small>`:''}</div><em>→</em></a>`;
+  /* Binod 12-12: days on top, tests below in folders Grammar / Kanji / Meaning */
+  const F=[['文','文法 · Grammar tests','Unit 1–12'],['漢','漢字 · Kanji tests','Soumatome kanji book Week 1–6'],['語','語彙 · Meaning tests','Soumatome 語彙 book Week 1–6']];
+  const tests=`<h2 class="hsec2">テスト · Tests</h2>`+F.map(([g,t,s])=>{const L=TESTS.filter(x=>x[1]==g);return L.length?`<details class="card dh-fold"><summary><i>📁</i><b>${t}</b><small>${s} · ${L.length} tests</small></summary><div class="dh-tests">${L.map(card).join('')}</div></details>`:''}).join('');
+  const last=Math.max(0,...READY);
+  window.PSH.shell('dhw',hdr('Class Homework · Day 1–'+last)+`<h2 class="hsec2">毎日の宿題 · Every day</h2><div class="dh-days">${h}</div>`+tests)}
 const PAID=()=>{try{return !!(window.PSH&&window.PSH.open&&window.PSH.open(LV))}catch(e){return false}};
 const OPENP=()=>!window.PSH||!window.PSH.open||window.PSH.open(LV);
 function kcard(K){const sp=K.sp||[];
