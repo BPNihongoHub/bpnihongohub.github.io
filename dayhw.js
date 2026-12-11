@@ -5,7 +5,7 @@
 // Checking: ◯ = matches an accepted answer (kanji or kana, optional parts may be left out),
 //           △ = the grammar / key word is right but the rest differs from the model, ✕ = key part missing.
 (function(){
-const DAYS=52,FREE=1,LV='n3';
+const DAYS=52,FREE=52,LV='n3';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const DD={};const ST={day:0,sec:'g',ans:{},chk:{}};
@@ -135,7 +135,7 @@ function kcard(K){const sp=K.sp||[];
     <div class="dh-sub">「${esc(K.k)}」を使う言葉 · Words with this kanji</div><div class="dh-kws">${words.map(w=>`<div><b class="jp">${esc(w[0])}</b><span class="jp">${esc(w[1])}</span><span class="ne">${esc(w[2])}</span></div>`).join('')}</div>
     <p class="dh-cr">Stroke order: KanjiVG © Ulrich Apel (CC BY-SA 3.0)</p></section>`}
 function teaser(kind){const L={g:['Full Nepali explanation for every sentence','2–3 other correct ways to say it','What to fix in your answer','Grammar table: meaning, where it is used, how to join'],
-  k:['Correct answer with Nepali meaning','How to write (stroke order, step by step)','音読み and 訓読み','Other words that use the kanji'],w:['Every day: full Nepali explanation for grammar, kanji and words','Kanji: stroke order, 音読み・訓読み and more words','Grammar: other ways to say it and what to fix','All 52 days, unit tests and week tests'],v:['Nepali explanation: where and how the word is used','Example use in daily life']}[kind];
+  k:['Correct answer with Nepali meaning','How to write (stroke order, step by step)','音読み and 訓読み','Other words that use the kanji'],w:['Every day: full Nepali explanation for grammar, kanji and words','Kanji: stroke order, 音読み・訓読み and more words','Grammar: other ways to say it and what to fix'],v:['Nepali explanation: where and how the word is used','Example use in daily life']}[kind];
   const demo={g:`<div class="dh-row"><span class="l">Can also say</span><span class="jp">・部長、この書類をチェックしていただけないでしょうか。</span></div><div class="dh-row"><span class="l">Explanation</span><span class="ne">हाकिम माथिल्लो पदको मान्छे भएकोले सबैभन्दा नम्र ていただけませんか प्रयोग गरियो।</span></div>`,
     w:`<div class="dh-row"><span class="l">駐</span><span class="jp">チュウ · 15 strokes · 駐車・駐車場・駐車禁止</span></div>`,
     k:`<div class="dh-row"><span class="l">書き順</span><span class="jp">駐 · 15 strokes · ① ② ③ …</span></div><div class="dh-row"><span class="l">音読み / 訓読み</span><span class="jp">チュウ / —</span></div>`,
