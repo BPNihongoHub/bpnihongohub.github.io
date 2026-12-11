@@ -228,7 +228,7 @@ async function test(name,pg){await loadIdx();const T=TESTS.find(t=>t[0]===name);
   pg=Math.max(0,Math.min(P-1,pg||0));TS.pg=pg;const c=TS.chk[pg],from=pg*10,to=Math.min(N,from+10);
   let right=0,body='';
   for(let i=from;i<to;i++){const q=D.q[i],a=TS.ans[i],ok=c&&a===q.a;if(ok)right++;
-    const head=q.k==='★'&&(i===0||D.q[i-1].k!=='★')?`<h3 class="dh-part">問題2 · ★ に入るものを選びなさい</h3>`:q.k==='文'&&i===from&&i===0?`<h3 class="dh-part">問題1 · （　）に入るものを選びなさい</h3>`:q.k==='読'&&i===0?`<h3 class="dh-part">問題1 · ＿＿の言葉の読み方を選びなさい</h3>`:q.k==='書'&&(i===0||D.q[i-1].k!=='書')?`<h3 class="dh-part">問題2 · ＿＿の言葉を漢字で書くとき、最もよいものを選びなさい</h3>`:'';
+    const head=q.k==='★'&&(i===0||D.q[i-1].k!=='★')?`<h3 class="dh-part">問題2 · ★ に入るものを選びなさい</h3>`:q.k==='文'&&i===from&&i===0?`<h3 class="dh-part">問題1 · （　）に入るものを選びなさい</h3>`:q.k==='読'&&i===0?`<h3 class="dh-part">問題1 · ＿＿の言葉の読み方を選びなさい</h3>`:q.k==='書'&&(i===0||D.q[i-1].k!=='書')?`<h3 class="dh-part">問題2 · ＿＿の言葉を漢字で書くとき、最もよいものを選びなさい</h3>`:q.k==='脈'&&(i===0||D.q[i-1].k!=='脈')?`<h3 class="dh-part">問題1 · （　）に入れるのに最もよいものを選びなさい</h3>`:q.k==='換'&&(i===0||D.q[i-1].k!=='換')?`<h3 class="dh-part">問題2 · ＿＿に意味が最も近いものを選びなさい</h3>`:'';
     const ops=q.o.map((o,j)=>{let cl='';if(c){if(j===q.a)cl='right';else if(a===j)cl='wrong'}else if(a===j)cl='sel';
       return `<button class="opt ${cl}" data-tq="${i}" data-to="${j}" ${c?'disabled':''}><span class="c">${j+1}</span><span>${q.or_[j]}</span></button>`}).join('');
     body+=`${head}<article data-tart="${i}" class="card q dh-tq ${c?(ok?'is-ok':'is-ng'):''}"><div class="meta"><span class="num">${i+1}</span></div>${c?`<div class="stamp">${ok?'〇':'✕'}</div>`:''}
@@ -245,7 +245,7 @@ async function test(name,pg){await loadIdx();const T=TESTS.find(t=>t[0]===name);
   $$('[data-tq]').forEach(b=>b.onclick=()=>{TS.ans[+b.dataset.tq]=+b.dataset.to;const y=scrollY;test(name,pg).then(()=>scrollTo(0,y))});
   $$('[data-tp]').forEach(b=>b.onclick=()=>{location.hash='#dhw/t/'+name+'/'+(+b.dataset.tp+1)});
   const ck=$('[data-tchk]');if(ck)ck.onclick=()=>{const miss=[];for(let i=from;i<to;i++)if(TS.ans[i]==null)miss.push(i);
-    if(miss.length){miss.forEach(i=>{const el=$(`[data-tart="${i}"]`);if(el)el.classList.add('dh-miss')});needAll(ck,miss.length);return}TS.chk[pg]=1;test(name,pg);scrollTo(0,0);countCheck(name.startsWith('week')?'t':'g')};
+    if(miss.length){miss.forEach(i=>{const el=$(`[data-tart="${i}"]`);if(el)el.classList.add('dh-miss')});needAll(ck,miss.length);return}TS.chk[pg]=1;test(name,pg);scrollTo(0,0);countCheck(name.startsWith('week')?'t':name.startsWith('voc')?'v':'g')};
   const ag=$('[data-tagain]');if(ag)ag.onclick=()=>{TS.ans={};TS.chk={};location.hash='#dhw/t/'+name+'/1'};
 }
 window.renderDHW=r=>{let m=r.match(/^dhw\/t\/(\w+)(?:\/(\d+))?$/);if(m)return test(m[1],(+m[2]||1)-1);m=r.match(/^dhw\/(\d+)$/);if(m)return page(+m[1]);list()};
