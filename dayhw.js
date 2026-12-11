@@ -110,8 +110,8 @@ const css=`<style id="dhwcss">
 .dh-kb button.on{border-color:var(--ok);background:var(--ok-soft)}.dh-kb button.on.x{border-color:var(--shu);background:var(--shu-soft)}
 .dh-vw.m-x .dh-vj .jp{color:var(--shu)}.dh-vm{grid-column:1/3;background:var(--shu-soft);border-radius:10px;padding:8px 12px;line-height:1.6}
 </style>`;
-function hdr(sub){if(!$('#dhwcss'))document.head.insertAdjacentHTML('beforeend',css);return `<section class="card dhero"><div><div class="eyebrow">JLPT N3 · クラス宿題 CLASS HOMEWORK</div><h2>${sub}</h2>
-  <p class="muted">Every class day: grammar sentences, kanji and word meanings. Write your answer in Japanese, then press “Check answers”. You will see what is wrong, why, and the correct answer.</p></div></section>`}
+function hdr(sub,txt){if(!$('#dhwcss'))document.head.insertAdjacentHTML('beforeend',css);return `<section class="card dhero"><div><div class="eyebrow">JLPT N3 · クラス宿題 CLASS HOMEWORK</div><h2>${sub}</h2>
+  <p class="muted">${txt||'Every class day: grammar sentences, kanji and word meanings. Write your answer in Japanese, then press “Check”. You will see what is wrong, why, and the correct answer.'}</p></div></section>`}
 async function list(){await loadIdx();const res=LSG(LV,{});let h='';
   for(let n=1;n<=DAYS;n++){const r=res[n]||{},on=n<=FREE||OPENP();const ready=READY.includes(n);
     const sc=['g','k'].filter(s=>r[s]).map(s=>r[s]),pct=sc.length?Math.round(sc.reduce((a,x)=>a+x.b/x.t,0)/2*100):0;
@@ -240,7 +240,7 @@ async function test(name,pg){await loadIdx();const T=TESTS.find(t=>t[0]===name);
   const pager=`<div class="dh-pager">${Array.from({length:P},(_,p)=>`<button class="${p===pg?'on':''} ${TS.chk[p]?'done':''}" data-tp="${p}">${p*10+1}–${Math.min(N,p*10+10)}</button>`).join('')}</div>`;
   const score=c?(allDone?pctCard(T[2]+' · 結果',Math.round(tot/N*100),`${tot} of ${N} correct`):`<section class="card dh-score"><div><div class="eyebrow">Questions ${from+1}–${to}</div><div class="big">${Math.round(right/(to-from)*100)}<span style="font-size:22px">%</span></div></div><div class="dh-pm"><span>So far: ${Math.round(tot/cn*100)}% · Finish all ${N} questions to see your result.</span></div></section>`):'';
   const ad=allDone&&last&&name.startsWith('week')&&!PAID()?teaser('w'):'';
-  window.PSH.shell('dhw',hdr(T[2])+`<p><a href="#dhw">← Class Homework</a></p><p class="hsub">${esc(T[3])} · ${N} questions · 10 at a time. Choose the answers, press “Check”, then go to the next 10.</p>`+pager+score+body+
+  window.PSH.shell('dhw',hdr(T[2],'JLPT-style test. Choose the right answer for every question, like the real exam.')+`<p><a href="#dhw">← Class Homework</a></p><p class="hsub">${esc(T[3])} · ${N} questions · 10 at a time. Choose the answers, press “Check”, then go to the next 10.</p>`+pager+score+body+
     ad+`<div class="dh-chk">${c?(last?`<button class="btn ghost" data-tagain="1">Start again</button>`:`<button class="btn grad" data-tp="${pg+1}">Next: questions ${to+1}–${Math.min(N,to+10)} →</button>`):`<button class="btn grad" data-tchk="1">Check · 答え合わせ</button>`}</div>`);
   $$('[data-tq]').forEach(b=>b.onclick=()=>{TS.ans[+b.dataset.tq]=+b.dataset.to;const y=scrollY;test(name,pg).then(()=>scrollTo(0,y))});
   $$('[data-tp]').forEach(b=>b.onclick=()=>{location.hash='#dhw/t/'+name+'/'+(+b.dataset.tp+1)});
