@@ -39,7 +39,10 @@ function gradeK(it,raw){const s=norm(raw);if(!s)return {v:'x',why:'No answer.'};
   if(it.a.some(a=>norm(a)===s))return {v:'o'};
   if(s===norm(it.rd))return {v:'x',why:'You wrote it in hiragana. Write it in kanji.'};
   return {v:'x',why:'Wrong kanji. Compare with the correct answer.'}}
-const VJ={o:'◯',s:'△',x:'✕'},VT={o:'Correct',s:'Almost',x:'Wrong'};
+const VJ={o:'◯',s:'△',x:'✕'},VT={o:'Correct',s:'Almost correct',x:'Not correct'};
+/* score message (Binod 12-11): 100 / 90+ praise, 70+ good effort, 60+ okay, 50+ a bit more, under 50 not enough */
+function praise(p){return p>=100?['🎉','満点！ Perfect!','Excellent work. Keep it up!']:p>=90?['🌟','すばらしい！ Excellent!','You studied very well. Great job!']:p>=70?['👍','よくがんばりました！ Good effort!','You worked hard. Keep going like this!']:p>=60?['🙂','まあまあです · Okay','Not bad. Review the wrong answers once more.']:p>=50?['💪','もう少し！ A little more','A bit more practice is needed. Try again.']:['📚','もっと練習しましょう · Study more','Not enough practice yet. Study this part again and try once more.']}
+function pctCard(label,p,sub){const [ic,h,m]=praise(p);return `<section class="card dh-score dh-p${p>=90?'a':p>=70?'b':p>=60?'c':'d'}"><div><div class="eyebrow">${label}</div><div class="big">${p}<span style="font-size:22px">%</span></div></div><div class="dh-pm"><b>${ic} ${h}</b><span>${m}</span>${sub?`<small>${sub}</small>`:''}</div></section>`}
 async function load(n){if(!DD[n])DD[n]=await fetch('dayhw/d'+String(n).padStart(2,'0')+'.json').then(r=>{if(!r.ok)throw 0;return r.json()});return DD[n]}
 const css=`<style id="dhwcss">
 .dh-days{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}
@@ -65,6 +68,12 @@ const css=`<style id="dhwcss">
 .dh-key{color:var(--shu);background:var(--shu-soft);border-radius:4px;padding:0 2px}.dh-op{color:var(--muted)}.dh-op::before{content:'('}.dh-op::after{content:')'}
 .dh-res .why{font-weight:700}.dh-res .alt{font-family:var(--f-jp);font-size:14px}
 .dh-score{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.dh-score .big{font-size:40px;font-weight:800}
+.dh-pm{display:flex;flex-direction:column;gap:4px;flex:1;min-width:220px}.dh-pm b{font-size:20px}.dh-pm small{color:var(--muted)}
+.dh-pa{border:2px solid var(--ok)}.dh-pb{border:2px solid var(--ai)}.dh-pc{border:2px solid var(--gold)}.dh-pd{border:2px solid var(--shu)}
+.dh-vt{font-weight:800;font-size:16px;margin-bottom:6px}.dh-ro .dh-vt{color:var(--ok)}.dh-rs .dh-vt{color:var(--gold)}.dh-rx .dh-vt{color:var(--shu)}
+.dh-row{display:grid;grid-template-columns:130px 1fr;gap:10px;padding:6px 0;border-top:1px solid var(--line);align-items:baseline}.dh-row .l{font-size:12px;color:var(--muted);font-weight:700}
+.dh-row .ne{font-size:15px;line-height:1.7}.dh-row.alt span:last-child{font-family:var(--f-jp);font-size:14px;color:var(--muted)}
+.dh-kw1{font-family:var(--f-jp);font-size:30px}
 .dh-legend{font-size:13px;color:var(--muted)}
 .dh-tests{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin:10px 0 18px}
 .dh-test{display:flex;gap:14px;align-items:center;padding:14px 16px;text-decoration:none;color:inherit;border:2px solid var(--gold)}.dh-test i{font-style:normal;font-family:var(--f-jp);font-size:28px;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--ai-soft)}
@@ -90,20 +99,21 @@ function hdr(sub){if(!$('#dhwcss'))document.head.insertAdjacentHTML('beforeend',
   <p class="muted">Every class day: grammar sentences, kanji and word meanings. Write your answer in Japanese, then press “Check answers”. You will see what is wrong, why, and the correct answer.</p></div></section>`}
 function list(){const res=LSG(LV,{});let h='';
   for(let n=1;n<=DAYS;n++){const r=res[n]||{},on=n<=FREE||OPENP();const ready=n<=1;
-    const sc=['g','k','v'].filter(s=>r[s]).map(s=>r[s]),pct=sc.length?Math.round(sc.reduce((a,x)=>a+x.b/x.t,0)/3*100):0;
+    const sc=['g','k'].filter(s=>r[s]).map(s=>r[s]),pct=sc.length?Math.round(sc.reduce((a,x)=>a+x.b/x.t,0)/2*100):0;
     h+=ready?`<a class="card dh-day" href="#dhw/${n}"><b>Day ${n}</b><small>${on?(sc.length?'Best '+pct+'%':'Not started'):'🔒 Subscription'}</small><div class="bar"><i style="width:${pct}%;background:${pct>=70?'var(--ok)':'var(--shu)'}"></i></div></a>`
       :`<div class="card dh-day off"><b>Day ${n}</b><small>Coming soon</small></div>`}
   const tb=LSG(LV+'_t',{});
-  const tests=`<h2 class="hsec2">テスト · Tests</h2><div class="dh-tests">${TESTS.map(([id,g,t,d])=>`<a class="card dh-test" href="#dhw/t/${id}"><i>${g}</i><div><b>${t}</b><small>${d}</small>${tb[id]?`<small class="pm">Best ${tb[id].b} / ${tb[id].t}</small>`:''}</div><em>→</em></a>`).join('')}</div>`;
+  const tests=`<h2 class="hsec2">テスト · Tests</h2><div class="dh-tests">${TESTS.map(([id,g,t,d])=>`<a class="card dh-test" href="#dhw/t/${id}"><i>${g}</i><div><b>${t}</b><small>${d}</small>${tb[id]?`<small class="pm">Best ${Math.round(tb[id].b/tb[id].t*100)}%</small>`:''}</div><em>→</em></a>`).join('')}</div>`;
   window.PSH.shell('dhw',hdr('Class Homework · Day 1–52')+tests+`<h2 class="hsec2">毎日の宿題 · Every day</h2><div class="dh-days">${h}</div>`)}
 const OPENP=()=>!window.PSH||!window.PSH.open||window.PSH.open(LV);
+function kops(w){const o=[w[1],...(w[3]||[])];let h=0;for(const ch of w[0])h=(h*31+ch.charCodeAt(0))%997;const r=[];while(o.length){h=(h*17+7)%997;r.push(o.splice(h%o.length,1)[0])}return r}
 async function page(n){
   if(n>FREE&&!OPENP()){window.PSH.shell('dhw',hdr('Class Homework · Day '+n)+window.PSH.lockCard(LV));return}
   let D;try{D=await load(n)}catch(e){window.PSH.shell('dhw',hdr('Class Homework · Day '+n)+'<section class="card empty">Coming soon.</section>');return}
   if(ST.day!==n){ST.day=n;ST.ans={};ST.chk={}}
   const sec=ST.sec,nk=D.kl.reduce((a,k)=>a+k.w.length,0),nv=D.vl.reduce((a,s)=>a+s.w.length,0);
   const cnt={g:D.g.reduce((a,g)=>a+g.it.length,0),k:nk,v:nv},best=(LSG(LV,{})[n]||{});
-  const tabs=`<div class="dh-tabs" role="tablist">${[['g','文法','Grammar'],['k','漢字','Kanji'],['v','語彙','Meaning']].map(([s,j,e])=>`<button role="tab" aria-selected="${s===sec}" class="${s===sec?'on':''}" data-dsec="${s}"><b>${j} · ${e}</b><small>${cnt[s]} ${s==='v'?'words':'questions'}${best[s]&&s!=='v'?' · best '+best[s].b+'/'+cnt[s]:''}</small></button>`).join('')}</div>`;
+  const tabs=`<div class="dh-tabs" role="tablist">${[['g','文法','Grammar'],['k','漢字','Kanji'],['v','語彙','Meaning']].map(([s,j,e])=>`<button role="tab" aria-selected="${s===sec}" class="${s===sec?'on':''}" data-dsec="${s}"><b>${j} · ${e}</b><small>${cnt[s]} ${s==='v'?'words':'questions'}${best[s]&&s!=='v'?' · best '+Math.round(best[s].b/best[s].t*100)+'%':''}</small></button>`).join('')}</div>`;
   const A=ST.ans[sec]||(ST.ans[sec]={}),C=ST.chk;
   const inp=(k,ph,ta)=>{const ro=C[k.split(':')[0]]?'readonly':'';return ta?`<textarea lang="ja" rows="2" data-dk="${k}" placeholder="${ph}" ${ro}>${esc(A[k]||'')}</textarea>`:`<input lang="ja" data-dk="${k}" placeholder="${ph}" value="${esc(A[k]||'')}" ${ro}>`};
   let body='',score='';
@@ -114,27 +124,28 @@ async function page(n){
       let gp=0;
       g.it.forEach((it,j)=>{i++;const k=gk+':'+j,v=c&&c[j];if(v)gp+=v.v==='o'?1:v.v==='s'?.5:0;
         let res='';if(v){const [s,m]=diff(A[k]||'',it.a[v.a]);
-          res=`<div class="dh-res"><div class="why">${VJ[v.v]} ${VT[v.v]}${v.why?' — '+esc(v.why):''}</div>
-          ${v.v!=='o'&&(A[k]||'').trim()?`<div><span class="l">Your answer</span><span class="jp">${s}</span></div><div><span class="l">Model answer</span><span class="jp">${m}</span></div>`:''}
-          <div><span class="l">Correct answer</span><span class="jp">${it.r}</span></div>
-          ${it.a.length>1?`<div class="alt"><span class="l">Also correct</span>${it.a.slice(1).map(esc).join(' ／ ')}</div>`:''}
-          <div><span class="l">Why</span><span class="ne">${esc(it.e)}</span></div></div>`}
+          const kp=keyParts(it.tk[v.a]),hint=v.v==='x'?((A[k]||'').trim()?(kp?`यो वाक्यमा 「${kp[0]}」 प्रयोग गर्नुपर्छ।`:''):'उत्तर लेखिएको छैन।'):v.v==='s'?'व्याकरण ठीक छ। तर अरू शब्द अलि फरक छन्, तलको सही उत्तरसँग दाँज्नुहोस्।':'';
+          res=`<div class="dh-res dh-r${v.v}"><div class="dh-vt">${VJ[v.v]} ${VT[v.v]}</div>
+          ${v.v!=='o'&&(A[k]||'').trim()?`<div class="dh-row"><span class="l">Your answer</span><span class="jp">${s}</span></div>`:''}
+          <div class="dh-row"><span class="l">Correct answer</span><span class="jp">${it.r}</span></div>
+          ${hint?`<div class="dh-row"><span class="l">What to fix</span><span class="ne">${esc(hint)}</span></div>`:''}
+          <div class="dh-row"><span class="l">Explanation</span><span class="ne">${esc(it.e)}</span></div>
+          ${it.a.length>1?`<div class="dh-row alt"><span class="l">Also correct</span><span>${it.a.slice(1).map(esc).join('<br>')}</span></div>`:''}</div>`}
         body+=`<article class="card dh-q ${v?'v-'+v.v:''}">${v?`<div class="stamp">${VJ[v.v]}</div>`:''}<p class="ne"><span class="num">${i}</span>${esc(it.ne)}</p>${inp(k,'日本語で書いてください',1)}${res}</article>`});
       if(c){pts+=gp;done+=g.it.length;
-        body+=`<section class="card dh-gx"><div class="dh-gxh"><b>${esc(g.t)}</b><span>${gp} / ${g.it.length}</span></div>${g.x&&g.x.length?`<table>${g.x.map(([h,l])=>`<tr><th>${esc(h)}</th><td class="ne">${esc(l)}</td></tr>`).join('')}</table>`:''}</section>`}
+        body+=`<section class="card dh-gx"><div class="dh-gxh"><b>${esc(g.t)}</b><span>${Math.round(gp/g.it.length*100)}%</span></div>${g.x&&g.x.length?`<table>${g.x.map(([h,l])=>`<tr><th>${esc(h)}</th><td class="ne">${esc(l)}</td></tr>`).join('')}</table>`:''}</section>`}
       else body+=`<div class="dh-chk"><button class="btn grad" data-gchk="${gi}">Check these ${g.it.length} · 答え合わせ</button></div>`});
-    if(done){const all=done===cnt.g;score=`<section class="card dh-score"><div><div class="eyebrow">Day ${n} · Grammar · ${all?'結果':'checked so far'}</div><div class="big">${pts}<span style="font-size:20px;color:var(--muted)"> / ${done}</span></div></div>
-      <div class="dh-legend">◯ Correct = 1 · △ Almost (grammar right, other words differ) = ½ · ✕ Wrong = 0<br><span style="color:var(--shu)">Red</span> = wrong or extra in your answer · <span style="color:var(--ok)">Green</span> = missing part.</div></section>`;
+    if(done){const all=done===cnt.g,p=Math.round(pts/done*100);score=all?pctCard(`Day ${n} · Grammar · 結果`,p,'◯ correct · △ almost (counts half) · ✕ not correct'):`<section class="card dh-score"><div><div class="eyebrow">Day ${n} · Grammar · so far</div><div class="big">${p}<span style="font-size:22px">%</span></div></div><div class="dh-pm"><span>Finish all ${D.g.length} grammar points to see your result.</span></div></section>`;
       if(all){const all2=LSG(LV,{}),d=all2[n]||(all2[n]={});if(!d.g||d.g.b<pts)d.g={b:pts,t:cnt.g};LSS(LV,all2)}}
     body+=`<div class="dh-chk"><button class="btn ghost" data-dagain="1">Start again</button></div>`}
   else if(sec==='k'){const c=C.k;let i=0,pts=0;
-    body=`<p class="hsub">All kanji of Day ${n}. Write each word in kanji from its hiragana. Then press “Check answers”.</p>`;
-    D.kl.forEach((K,ki)=>{body+=`<section class="card dh-kc"><div class="dh-kh"><span class="dh-big">${esc(K.k)}</span><div><div><span class="l">音</span> ${esc(K.on||'—')}　<span class="l">訓</span> ${esc(K.kun||'—')}</div><div class="ne">${esc(K.m)}</div></div></div>`;
-      K.w.forEach((w,j)=>{i++;const k='k:'+ki+'_'+j,v=c&&c[ki+'_'+j];if(v&&v.v==='o')pts++;
-        body+=`<div class="dh-kw ${v?'v-'+v.v:''}"><span class="num">${i}</span><span class="dh-rd">${esc(w[1])}</span>${inp(k,'漢字',0)}${v?`<span class="dh-ks">${VJ[v.v]}</span>`:''}
-        ${v?`<div class="dh-kr">${v.v!=='o'?`<span class="why">${esc(v.why)}</span> `:''}<b class="jp">${esc(w[0])}</b>（${esc(w[1])}） = <span class="ne">${esc(w[2])}</span></div>`:''}</div>`});
-      body+=`</section>`});
-    if(c){score=`<section class="card dh-score"><div><div class="eyebrow">Day ${n} · Kanji · 結果</div><div class="big">${pts}<span style="font-size:20px;color:var(--muted)"> / ${nk}</span></div></div><div class="dh-legend">◯ Correct · ✕ Wrong. The correct kanji and the meaning are shown under every word.</div></section>`;
+    body=`<h3 class="dh-part">問題 · ＿＿の言葉の読み方として最もよいものを選びなさい。</h3>`;
+    D.kl.forEach((K,ki)=>K.w.forEach((w,j)=>{const k=ki+'_'+j,ops=kops(w),a=A[k],ok=c&&a===w[1];if(ok)pts++;i++;
+      body+=`<article class="card q dh-tq ${c?(ok?'is-ok':'is-ng'):''}"><div class="meta"><span class="num">${i}</span></div>${c?`<div class="stamp">${ok?'〇':'✕'}</div>`:''}
+        <div class="stem"><span class="dh-tg dh-kw1">${esc(w[0])}</span></div><div class="opts">${ops.map((o,x)=>{let cl='';if(c){if(o===w[1])cl='right';else if(a===o)cl='wrong'}else if(a===o)cl='sel';
+        return `<button class="opt ${cl}" data-kq="${k}" data-ko="${esc(o)}" ${c?'disabled':''}><span class="c">${x+1}</span><span>${esc(o)}</span></button>`}).join('')}</div>
+        ${c?`<div class="expl ${ok?'ok':'ng'}"><div class="ex-h"><b>${ok?'◯ Correct':a==null?'✕ No answer':'✕ Not correct'}</b><span>Answer: <b>${esc(w[1])}</b></span></div><div class="ex-sec"><span class="jp">${esc(w[0])}（${esc(w[1])}）</span> = <span class="ne">${esc(w[2])}</span> · <span class="jp">${esc(K.k)}</span>: ${esc(K.on||'')}${K.kun?' / '+esc(K.kun):''}</div></div>`:''}</article>`}));
+    if(c){const p=Math.round(pts/nk*100);score=pctCard(`Day ${n} · Kanji · 結果`,p,`${pts} of ${nk} correct`);
       const all2=LSG(LV,{}),d=all2[n]||(all2[n]={});if(!d.k||d.k.b<pts)d.k={b:pts,t:nk};LSS(LV,all2)}
     body+=`<div class="dh-chk">${c?`<button class="btn grad" data-dagain="1">Try again</button>`:`<button class="btn grad" data-kchk="1">Check answers · 答え合わせ</button>`}</div>`}
   else{const KN=LSG(LV+'_v'+n,{}),c=C.v;let unk=0;
@@ -153,7 +164,8 @@ async function page(n){
   $$('[data-dk]').forEach(el=>el.oninput=()=>{A[el.dataset.dk]=el.value});
   const keep=f=>{const y=scrollY;f();page(n).then(()=>scrollTo(0,y))};
   $$('[data-gchk]').forEach(b=>b.onclick=()=>{const gi=+b.dataset.gchk,g=D.g[gi];keep(()=>{C['g'+gi]=g.it.map((it,j)=>gradeS(it,A['g'+gi+':'+j]))})});
-  const kc=$('[data-kchk]');if(kc)kc.onclick=()=>{const r={};D.kl.forEach((K,ki)=>K.w.forEach((w,j)=>{r[ki+'_'+j]=gradeK({a:[w[0]],rd:w[1]},A['k:'+ki+'_'+j])}));C.k=r;page(n);scrollTo(0,0)};
+  const kc=$('[data-kchk]');if(kc)kc.onclick=()=>{C.k=1;page(n);scrollTo(0,0)};
+  $$('[data-kq]').forEach(b=>b.onclick=()=>{A[b.dataset.kq]=b.dataset.ko;const y=scrollY;page(n).then(()=>scrollTo(0,y))});
   $$('[data-kn]').forEach(b=>b.onclick=()=>{const KN=LSG(LV+'_v'+n,{});KN[b.dataset.kn]=b.dataset.v;LSS(LV+'_v'+n,KN);keep(()=>{})});
   const vc=$('[data-vchk]');if(vc)vc.onclick=()=>{C.v=1;page(n);scrollTo(0,0)};
   const va=$('[data-vall]');if(va)va.onclick=()=>keep(()=>{const KN={};D.vl.forEach((S,si)=>S.w.forEach((w,j)=>KN[si+'_'+j]='x'));LSS(LV+'_v'+n,KN)});
@@ -179,7 +191,7 @@ async function test(name,pg){const T=TESTS.find(t=>t[0]===name);if(!T)return lis
   const last=pg===P-1,allDone=done.length===P;
   if(allDone){const b=LSG(LV+'_t',{});if(!b[name]||b[name].b<tot){b[name]={b:tot,t:N};LSS(LV+'_t',b)}}
   const pager=`<div class="dh-pager">${Array.from({length:P},(_,p)=>`<button class="${p===pg?'on':''} ${TS.chk[p]?'done':''}" data-tp="${p}">${p*10+1}–${Math.min(N,p*10+10)}</button>`).join('')}</div>`;
-  const score=c?`<section class="card dh-score"><div><div class="eyebrow">Questions ${from+1}–${to} · 結果</div><div class="big">${right}<span style="font-size:20px;color:var(--muted)"> / ${to-from}</span></div></div><div class="dh-legend">Total so far: <b>${tot} / ${cn}</b>${allDone?` · Final: <b>${Math.round(tot/N*100)}%</b> ${tot/N>=.7?'🎉 Pass':'· 70% to pass'}`:''}</div></section>`:'';
+  const score=c?(allDone?pctCard(T[2]+' · 結果',Math.round(tot/N*100),`${tot} of ${N} correct`):`<section class="card dh-score"><div><div class="eyebrow">Questions ${from+1}–${to}</div><div class="big">${Math.round(right/(to-from)*100)}<span style="font-size:22px">%</span></div></div><div class="dh-pm"><span>So far: ${Math.round(tot/cn*100)}% · Finish all ${N} questions to see your result.</span></div></section>`):'';
   window.PSH.shell('dhw',hdr(T[2])+`<p><a href="#dhw">← Class Homework</a></p><p class="hsub">${esc(T[3])} · ${N} questions · 10 at a time. Choose the answers, press “Check”, then go to the next 10.</p>`+pager+score+body+
     `<div class="dh-chk">${c?(last?`<button class="btn ghost" data-tagain="1">Start again</button>`:`<button class="btn grad" data-tp="${pg+1}">Next: questions ${to+1}–${Math.min(N,to+10)} →</button>`):`<button class="btn grad" data-tchk="1">Check · 答え合わせ</button>`}</div>`);
   $$('[data-tq]').forEach(b=>b.onclick=()=>{TS.ans[+b.dataset.tq]=+b.dataset.to;const y=scrollY;test(name,pg).then(()=>scrollTo(0,y))});
