@@ -1,7 +1,87 @@
 {
- "updated": "2026-12-11 21:00",
+ "updated": "2026-12-12 09:00",
  "note": "Short summaries in our own easy Japanese, based on NHK headlines. Each item disappears 7 days after its date. Full story: NHK link.",
  "items": [
+  {
+   "d": "2026-12-12",
+   "cat": "accident",
+   "lv": "important",
+   "ja": "愛媛県の佐田岬の沖で小さな飛行機が落ちました。3人が行方不明で、さがしています。",
+   "ne": "एहिमेको सादामिसाकी नजिक समुद्रमा सानो विमान खस्यो; ३ जना बेपत्ता, खोजी जारी।",
+   "en": "A small plane crashed off Cape Sada, Ehime; three people are missing and a search is under way.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261211de90482",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-12",
+   "cat": "transport",
+   "lv": "safety",
+   "ja": "九州自動車道と東九州自動車道で、事故のため一部が通行止めです。",
+   "ne": "दुर्घटनाका कारण क्युशु र पूर्वी क्युशु एक्सप्रेसवेको केही भाग बन्द छ।",
+   "en": "Parts of the Kyushu and Higashi-Kyushu Expressways are closed due to accidents.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261212de90503",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-12",
+   "cat": "politics",
+   "lv": "important",
+   "ja": "防衛費は5年間で66.3兆円です。政府と与党は安全保障の3つの文書を変える準備をいそいでいます。",
+   "ne": "रक्षा खर्च ५ वर्षमा ६६.३ ट्रिलियन येन; सरकार र सत्तापक्ष सुरक्षा सम्बन्धी ३ दस्तावेज परिमार्जनको तयारीमा छन्।",
+   "en": "Defense spending is 66.3 trillion yen over 5 years; the government is speeding up revision of three security documents.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261212de90493",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-12",
+   "cat": "politics",
+   "lv": "info",
+   "ja": "政府の有識者会議が、安全保障の3つの文書について高市首相に報告書を出しました。",
+   "ne": "सरकारी विज्ञ समितिले सुरक्षा दस्तावेजबारे प्रधानमन्त्री ताकाइचीलाई प्रतिवेदन बुझायो।",
+   "en": "A government expert panel submitted its report on the three security documents to PM Takaichi.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261212de90491",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-12",
+   "cat": "education",
+   "lv": "info",
+   "ja": "文部科学省は、東京大学を「国際卓越研究大学」にえらびませんでした。",
+   "ne": "शिक्षा मन्त्रालयले टोक्यो विश्वविद्यालयलाई \"अन्तर्राष्ट्रिय उत्कृष्ट अनुसन्धान विश्वविद्यालय\" मा छानेन।",
+   "en": "The education ministry did not certify the University of Tokyo as an \"international research excellence university\".",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261211de90236",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-12",
+   "cat": "safety",
+   "lv": "info",
+   "ja": "宮城県の山で見つかった女子大学生は、行方不明になってすぐになくなったかもしれません。",
+   "ne": "मियागीको पहाडमा भेटिएकी विश्वविद्यालय छात्राको बेपत्ता भएको केही समयमै मृत्यु भएको हुन सक्छ।",
+   "en": "The university student found in Miyagi mountains may have died soon after going missing.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261212de90492",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-12",
+   "cat": "world",
+   "lv": "info",
+   "ja": "ロシアでつかまっている北海道新聞の記者について、国際的な団体が抗議しました。",
+   "ne": "रुसमा पक्राउ परेका होक्काइडो शिम्बुनका पत्रकारको हिरासत लम्बिएकोमा अन्तर्राष्ट्रिय संस्थाहरूले विरोध गरे।",
+   "en": "International press groups protested the extended detention of a Hokkaido Shimbun reporter in Russia.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261212de90501",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-12",
+   "cat": "world",
+   "lv": "info",
+   "ja": "イランは電気をせつやくするため、平日を休みにしました。",
+   "ne": "इरानले बिजुली बचत गर्न कार्यदिवसलाई बिदा बनायो।",
+   "en": "Iran made a weekday a holiday to save electricity, with classes moved online.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261212de90504",
+   "src": "NHK"
+  },
   {
    "d": "2026-12-11",
    "cat": "safety",
@@ -840,36 +920,6 @@
    "ne": "वायुमण्डल धेरै अस्थिर छ, ८ गते बिहानसम्म चट्याङ र हावाहुरीबाट सावधान रहनुहोस्।",
    "en": "Very unstable air: watch for lightning and gusts until the morning of the 8th.",
    "u": "https://news.web.nhk/newsweb/na/nd-20261206de87229",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-05",
-   "cat": "foreigners",
-   "lv": "info",
-   "ja": "長野県の上高地に来た人は180万人以上で、外国人の宿泊者は過去最多になりました。",
-   "ne": "नागानोको कामिकोचीमा १८ लाखभन्दा बढी मानिस आए, विदेशी बास बस्नेको संख्या रेकर्ड भयो।",
-   "en": "Kamikochi, Nagano, drew over 1.8 million visitors; foreign overnight stays hit a record.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261205de86826",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-05",
-   "cat": "foreigners",
-   "lv": "important",
-   "ja": "海外のアカウントが日本人のふりをしてSNSに体験談をたくさん投稿し、外国人差別の内容もありました。SNSの情報に気をつけましょう。",
-   "ne": "विदेशी खाताहरूले जापानी भएको बहाना गरी सामाजिक सञ्जालमा धेरै पोस्ट गरे, जसमा विदेशीविरुद्ध भेदभावका कुरा पनि थिए। सामाजिक सञ्जालका सूचनामा होसियार हुनुहोस्।",
-   "en": "Overseas accounts posing as Japanese flooded SNS with \"experience\" posts, some discriminating against foreigners. Be careful with SNS info.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261201de84134",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-05",
-   "cat": "world",
-   "lv": "info",
-   "ja": "パキスタンの鉱山の施設がおそわれ、5人が亡くなり、外国人をふくむ約20人が人質になりました。",
-   "ne": "पाकिस्तानको खानीमा आक्रमण हुँदा ५ जनाको मृत्यु भयो र विदेशी सहित करिब २० जना बन्धक बनाइए।",
-   "en": "Attack on a Pakistan mine: 5 dead, about 20 hostages including foreigners.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261205de86734",
    "src": "NHK"
   }
  ]
