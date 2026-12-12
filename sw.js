@@ -2,7 +2,7 @@
 // - Pages and small data: ask the server first, but if it has not answered in 3.5 s use the saved copy (slow mobile data).
 // - Big files (locked data, book pages, Pass lists, pictures): show the saved copy at once and refresh it in the background.
 // - A file is written to the cache only when it really changed (same ETag = skip): the 7 MB files were rewritten on every visit.
-const C='bp-v137';const CORE=['./','index.html','data.json','units.json','units-n5.json','data-n5.json','keys-n5.json','ex5-ne.json','ex5-en.json','units-n4.json','data-n4.json','keys-n4.json','ex4-ne.json','ex4-en.json','units-n2.json','data-n2.json','keys-n2.json','ex2-ne.json','ex2-en.json','ex-ne.json','ex-en.json','icon-192.png'];
+const C='bp-v138';const CORE=['./','index.html','data.json','units.json','units-n5.json','data-n5.json','keys-n5.json','ex5-ne.json','ex5-en.json','units-n4.json','data-n4.json','keys-n4.json','ex4-ne.json','ex4-en.json','units-n2.json','data-n2.json','keys-n2.json','ex2-ne.json','ex2-en.json','ex-ne.json','ex-en.json','icon-192.png'];
 const BIG=/\.(bin|jpe?g|png|webp|mp3|woff2?)$|locked|\/pass\/|\/books\/|\/lib\/|\/sc\/[^/]+\/book\/|kanji\.json$/;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!=='bp-books').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

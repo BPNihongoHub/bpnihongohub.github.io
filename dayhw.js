@@ -7,7 +7,10 @@
 (function(){
 const DAYS=52,FREE=0,LV='n3';
 /* Binod 12-12: free users see only the days whose link the teacher shared (opened once = stays open); subscribers see every day */
-const GOT=()=>LSG(LV+'_got',[]),GIVE=n=>{const g=GOT();if(!g.includes(n)){g.push(n);LSS(LV+'_got',g)}};
+const GOT=()=>LSG(LV+'_gk',{}),GIVE=(n,t)=>{const g=GOT();if(g[n]!==t){g[n]=t;LSS(LV+'_gk',g)}};
+let PT=null;async function ptoks(){if(!PT)try{const j=await fetch('dayhw/p.json').then(r=>r.json());PT=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.z),c=>c.charCodeAt(0)).reverse()))}catch(e){PT={}}return PT}
+async function tokOf(n){const g=GOT();if(g[n])return g[n];if(OPENP())return (await ptoks())[n]||null;return null}
+const ADMIN=()=>{try{return !!window.PSH.be().admin}catch(e){return false}};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const DD={};const ST={day:0,sec:'g',ans:{},chk:{}};
@@ -47,7 +50,7 @@ const VJ={o:'◯',s:'△',x:'✕'},VT={o:'Correct',s:'Almost correct',x:'Not cor
 /* score message (Binod 12-11): 100 / 90+ praise, 70+ good effort, 60+ okay, 50+ a bit more, under 50 not enough */
 function praise(p){return p>=100?['🎉','満点！ Perfect!','Excellent work. Keep it up!']:p>=90?['🌟','すばらしい！ Excellent!','You studied very well. Great job!']:p>=70?['👍','よくがんばりました！ Good effort!','You worked hard. Keep going like this!']:p>=60?['🙂','まあまあです · Okay','Not bad. Review the wrong answers once more.']:p>=50?['💪','もう少し！ A little more','A bit more practice is needed. Try again.']:['📚','もっと練習しましょう · Study more','Not enough practice yet. Study this part again and try once more.']}
 function pctCard(label,p,sub){const [ic,h,m]=praise(p);return `<section class="card dh-score dh-p${p>=90?'a':p>=70?'b':p>=60?'c':'d'}"><div><div class="eyebrow">${label}</div><div class="big">${p}<span style="font-size:22px">%</span></div></div><div class="dh-pm"><b>${ic} ${h}</b><span>${m}</span>${sub?`<small>${sub}</small>`:''}</div></section>`}
-async function load(n){if(!DD[n])DD[n]=await fetch('dayhw/d'+String(n).padStart(2,'0')+'.json').then(r=>{if(!r.ok)throw 0;return r.json()});return DD[n]}
+async function load(n){if(!DD[n]){const t=await tokOf(n);if(!t)throw 'nokey';const j=await fetch('dayhw/x/'+t+'.json').then(r=>r.ok?r.json():null).catch(()=>null);if(!j||j.day!==n){const g=GOT();delete g[n];LSS(LV+'_gk',g);throw 'nokey'}DD[n]=j}return DD[n]}
 const css=`<style id="dhwcss">
 .dh-days{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}
 .dh-day{display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:14px;text-decoration:none;color:inherit}
@@ -92,6 +95,7 @@ const css=`<style id="dhwcss">
 .dh-modal{position:fixed;inset:0;z-index:9999;background:rgba(5,8,20,.7);display:grid;place-items:center;padding:16px}.dh-mbox{position:relative;max-width:560px;width:100%;background:var(--bg);border-radius:18px}
 .dh-mbox .dh-teaser{margin:0}.dh-mx{position:absolute;right:10px;top:8px;z-index:2;border:0;background:transparent;color:var(--ink);font-size:22px;cursor:pointer}
 .dh-legend{font-size:13px;color:var(--muted)}
+.dh-cl{margin-top:6px;padding:4px 10px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--ink);font:inherit;font-size:12px;cursor:pointer}
 .dh-fold{margin:10px 0;padding:0}.dh-fold summary{display:flex;gap:12px;align-items:center;padding:14px 16px;cursor:pointer;font-size:17px}.dh-fold summary i{font-style:normal;font-size:24px}.dh-fold summary small{color:var(--muted);margin-left:auto}.dh-fold[open] summary{border-bottom:1px solid var(--line)}.dh-fold .dh-tests{padding:0 12px 12px}
 .dh-tests{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin:10px 0 18px}
 .dh-test{display:flex;gap:14px;align-items:center;padding:14px 16px;text-decoration:none;color:inherit;border:2px solid var(--gold)}.dh-test i{font-style:normal;font-family:var(--f-jp);font-size:28px;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--ai-soft)}
@@ -116,10 +120,10 @@ const css=`<style id="dhwcss">
 function hdr(sub,txt){if(!$('#dhwcss'))document.head.insertAdjacentHTML('beforeend',css);return `<section class="card dhero"><div><div class="eyebrow">JLPT N3 · クラス宿題 CLASS HOMEWORK</div><h2>${sub}</h2>
   <p class="muted">${txt||'Every class day: grammar sentences, kanji and word meanings. Write your answer in Japanese, then press “Check”. You will see what is wrong, why, and the correct answer.'}</p></div></section>`}
 async function list(){await loadIdx();const res=LSG(LV,{});let h='';
-  const got=GOT(),all=OPENP();
-  for(let n=1;n<=DAYS;n++){const r=res[n]||{},on=true;const ready=READY.includes(n)&&(all||got.includes(n));
+  const got=GOT(),all=OPENP(),adm=ADMIN();
+  for(let n=1;n<=DAYS;n++){const r=res[n]||{},on=true;const ready=READY.includes(n)&&(all||!!got[n]);
     const sc=['g','k'].filter(s=>r[s]).map(s=>r[s]),pct=sc.length?Math.round(sc.reduce((a,x)=>a+x.b/x.t,0)/2*100):0;
-    h+=ready?`<a class="card dh-day" href="#dhw/${n}"><b>Day ${n}</b><small>${on?(sc.length?'Best '+pct+'%':'Not started'):'🔒 Subscription'}</small><div class="bar"><i style="width:${pct}%;background:${pct>=70?'var(--ok)':'var(--shu)'}"></i></div></a>`
+    h+=ready?`<a class="card dh-day" href="#dhw/${n}"><b>Day ${n}</b><small>${on?(sc.length?'Best '+pct+'%':'Not started'):'🔒 Subscription'}</small><div class="bar"><i style="width:${pct}%;background:${pct>=70?'var(--ok)':'var(--shu)'}"></i></div>${adm?`<button class="dh-cl" data-cl="${n}">🔗 Copy link</button>`:''}</a>`
       :''}  /* Binod 12-12: days not made yet are hidden */
   const tb=LSG(LV+'_t',{});
   const card=([id,g,t,d])=>`<a class="card dh-test" href="#dhw/t/${id}"><i>${g}</i><div><b>${t}</b><small>${d}</small>${tb[id]?`<small class="pm">Best ${Math.round(tb[id].b/tb[id].t*100)}%</small>`:''}</div><em>→</em></a>`;
@@ -127,7 +131,9 @@ async function list(){await loadIdx();const res=LSG(LV,{});let h='';
   const F=[['文','文法 · Grammar tests','Unit 1–12'],['漢','漢字 · Kanji tests','Soumatome kanji book Week 1–6'],['語','語彙 · Meaning tests','Soumatome 語彙 book Week 1–6']];
   const tests=`<h2 class="hsec2">テスト · Tests</h2>`+F.map(([g,t,s])=>{const L=TESTS.filter(x=>x[1]==g);return L.length?`<details class="card dh-fold"><summary><i>📁</i><b>${t}</b><small>${s} · ${L.length} tests</small></summary><div class="dh-tests">${L.map(card).join('')}</div></details>`:''}).join('');
   const last=Math.max(0,...READY);
-  window.PSH.shell('dhw',hdr(all?'Class Homework · Day 1–'+last:'Class Homework')+`<h2 class="hsec2">毎日の宿題 · Every day</h2>`+(h?`<div class="dh-days">${h}</div>`:`<section class="card empty">Open the day link your teacher sends after each class. Days you open stay here.</section>`)+tests)}
+  window.PSH.shell('dhw',hdr(all?'Class Homework · Day 1–'+last:'Class Homework')+`<h2 class="hsec2">毎日の宿題 · Every day</h2>`+(h?`<div class="dh-days">${h}</div>`:`<section class="card empty">Open the day link your teacher sends after each class. Days you open stay here.</section>`)+tests);
+  $$('[data-cl]').forEach(b=>b.onclick=async e=>{e.preventDefault();e.stopPropagation();const n=+b.dataset.cl,t=(await ptoks())[n];const u=location.origin+location.pathname+'#dhw/'+n+'/'+t;
+    try{await navigator.clipboard.writeText(u);b.textContent='✓ Copied'}catch(_){prompt('Day '+n+' link',u)}})}
 const PAID=()=>{try{return !!(window.PSH&&window.PSH.open&&window.PSH.open(LV))}catch(e){return false}};
 const OPENP=()=>!window.PSH||!window.PSH.open||window.PSH.open(LV);
 function kcard(K){const sp=K.sp||[];
@@ -152,9 +158,9 @@ function countCheck(sec){const k=LV+'_cc_'+sec,c=(LSG(k,0)||0)+1;LSS(k,c);if(c%1
 function needAll(btn,n){let m=btn.parentNode.querySelector('.dh-need');if(!m){m=document.createElement('span');m.className='dh-need';btn.parentNode.appendChild(m)}
   m.textContent=`Please answer all questions first (${n} left).`;const f=document.querySelector('.dh-miss');if(f)f.scrollIntoView({behavior:'smooth',block:'center'})}
 function kops(w){const o=[w[1],...(w[3]||[])];let h=0;for(const ch of w[0])h=(h*31+ch.charCodeAt(0))%997;const r=[];while(o.length){h=(h*17+7)%997;r.push(o.splice(h%o.length,1)[0])}return r}
-async function page(n){
-  GIVE(n);
-  let D;try{D=await load(n)}catch(e){window.PSH.shell('dhw',hdr('Class Homework · Day '+n)+'<section class="card empty">Coming soon.</section>');return}
+async function page(n,K){
+  if(K&&/^[0-9a-f]{16}$/.test(K)){GIVE(n,K);history.replaceState(null,'','#dhw/'+n)}
+  let D;try{D=await load(n)}catch(e){window.PSH.shell('dhw',hdr('Class Homework · Day '+n)+(e==='nokey'?'<section class="card empty">This day opens only from the link your teacher sends. Please open that link.</section>':'<section class="card empty">Coming soon.</section>'));return}
   if(ST.day!==n){ST.day=n;ST.ans={};ST.chk={}}
   const sec=ST.sec,nk=D.kl.reduce((a,k)=>a+k.w.length,0),nv=D.vl.reduce((a,s)=>a+s.w.length,0);
   const cnt={g:D.g.reduce((a,g)=>a+g.it.length,0),k:nk,v:nv},best=(LSG(LV,{})[n]||{});
@@ -256,6 +262,6 @@ async function test(name,pg){await loadIdx();const T=TESTS.find(t=>t[0]===name);
     if(miss.length){miss.forEach(i=>{const el=$(`[data-tart="${i}"]`);if(el)el.classList.add('dh-miss')});needAll(ck,miss.length);return}TS.chk[pg]=1;test(name,pg);scrollTo(0,0);countCheck(name.startsWith('week')?'t':name.startsWith('voc')?'v':'g')};
   const ag=$('[data-tagain]');if(ag)ag.onclick=()=>{TS.ans={};TS.chk={};location.hash='#dhw/t/'+name+'/1'};
 }
-window.renderDHW=r=>{let m=r.match(/^dhw\/t\/(\w+)(?:\/(\d+))?$/);if(m)return test(m[1],(+m[2]||1)-1);m=r.match(/^dhw\/(\d+)$/);if(m)return page(+m[1]);list()};
+window.renderDHW=r=>{let m=r.match(/^dhw\/t\/(\w+)(?:\/(\d+))?$/);if(m)return test(m[1],(+m[2]||1)-1);m=r.match(/^dhw\/(\d+)(?:\/([0-9a-f]{16}))?$/);if(m)return page(+m[1],m[2]);list()};
 window.DHW={grade:gradeS,gradeK,norm};
 })();
