@@ -254,7 +254,7 @@ async function test(name,pg){await loadIdx();const jd=name.match(/^jd(\d+)$/);
       return `<button class="opt ${cl}" data-tq="${i}" data-to="${j}" ${c?'disabled':''}><span class="c">${j+1}</span><span>${q.or_[j]}</span></button>`}).join('');
     body+=`${head}<article data-tart="${i}" class="card q dh-tq ${c?(ok?'is-ok':'is-ng'):''}"><div class="meta"><span class="num">${i+1}</span></div>${c?`<div class="stamp">${ok?'〇':'✕'}</div>`:''}
       <div class="stem">${q.qr.replace(/★/,'<b class="dh-star">★</b>')}</div><div class="opts ${q.o.some(o=>o.length>8)?'long':''}">${ops}</div>
-      ${c?`<div class="expl ${ok?'ok':'ng'}"><div class="ex-h"><b>${ok?'◯ Correct':a==null?'✕ No answer':'✕ Wrong'}</b><span>Answer: <b>${q.a+1}. ${esc(q.o[q.a])}</b></span></div><div class="ex-sec"><span class="ne">${esc(q.e)}</span></div></div>`:''}</article>`}
+      ${c?`<div class="expl ${ok?'ok':'ng'}"><div class="ex-h"><b>${ok?'◯ Correct':a==null?'✕ No answer':'✕ Wrong'}</b><span>Answer: <b>${q.a+1}. ${esc(q.o[q.a])}</b></span></div>${jd&&!PAID()?'':`<div class="ex-sec"><span class="ne">${esc(q.e)}</span></div>`}</div>`:''}</article>`}
   const done=Object.keys(TS.chk).map(Number),tot=done.reduce((s,p)=>{for(let i=p*10;i<Math.min(N,p*10+10);i++)if(TS.ans[i]===D.q[i].a)s++;return s},0),cn=done.reduce((s,p)=>s+Math.min(N,p*10+10)-p*10,0);
   const last=pg===P-1,allDone=done.length===P;
   if(allDone){const b=LSG(LV+'_t',{});if(!b[name]||b[name].b<tot){b[name]={b:tot,t:N};LSS(LV+'_t',b)}}
