@@ -160,7 +160,7 @@ function needAll(btn,n){let m=btn.parentNode.querySelector('.dh-need');if(!m){m=
 function kops(w){const o=[w[1],...(w[3]||[])];let h=0;for(const ch of w[0])h=(h*31+ch.charCodeAt(0))%997;const r=[];while(o.length){h=(h*17+7)%997;r.push(o.splice(h%o.length,1)[0])}return r}
 async function page(n,K){
   if(K&&/^[0-9a-f]{16}$/.test(K)){GIVE(n,K);history.replaceState(null,'','#dhw/'+n)}
-  let D;try{D=await load(n)}catch(e){window.PSH.shell('dhw',hdr('Class Homework · Day '+n)+(e==='nokey'?'<section class="card empty">This day opens only from the link your teacher sends. Please open that link.</section>':'<section class="card empty">Coming soon.</section>'));return}
+  let D;try{D=await load(n)}catch(e){if(e==='nokey'){location.replace(location.pathname+'#home');return}window.PSH.shell('dhw',hdr('Class Homework · Day '+n)+(e==='nokey'?'<section class="card empty">This day opens only from the link your teacher sends. Please open that link.</section>':'<section class="card empty">Coming soon.</section>'));return}
   if(ST.day!==n){ST.day=n;ST.ans={};ST.chk={}}
   const sec=ST.sec,nk=D.kl.reduce((a,k)=>a+k.w.length,0),nv=D.vl.reduce((a,s)=>a+s.w.length,0);
   const cnt={g:D.g.reduce((a,g)=>a+g.it.length,0),k:nk,v:nv},best=(LSG(LV,{})[n]||{});
