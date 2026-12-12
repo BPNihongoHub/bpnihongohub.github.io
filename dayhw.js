@@ -10,6 +10,7 @@ const DAYS=52,FREE=0,LV='n3';
 const GOT=()=>LSG(LV+'_gk',{}),GIVE=(n,t)=>{const g=GOT();if(g[n]!==t){g[n]=t;LSS(LV+'_gk',g)}};
 let PT=null;async function ptoks(){if(!PT)try{const j=await fetch('dayhw/p.json').then(r=>r.json());PT=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.z),c=>c.charCodeAt(0)).reverse()))}catch(e){PT={}}return PT}
 async function tokOf(n){const g=GOT();if(g[n])return g[n];if(OPENP())return (await ptoks())[n]||null;return null}
+const SHORT=id=>({unit:'gu',week:'kw',voc:'mw'}[id.match(/^[a-z]+/)[0]])+(+id.match(/\d+/)[0]),LONG=sn=>({gu:'unit',kw:'week',mw:'voc'}[sn.slice(0,2)])+String(+sn.slice(2)).padStart(2,'0');
 const ADMIN=()=>{try{return !!window.PSH.be().admin}catch(e){return false}};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -126,14 +127,14 @@ async function list(){await loadIdx();const res=LSG(LV,{});let h='';
     h+=ready?`<a class="card dh-day" href="#dhw/${n}"><b>Day ${n}</b><small>${on?(sc.length?'Best '+pct+'%':'Not started'):'🔒 Subscription'}</small><div class="bar"><i style="width:${pct}%;background:${pct>=70?'var(--ok)':'var(--shu)'}"></i></div>${adm?`<button class="dh-cl" data-cl="${n}">🔗 Copy link</button>`:''}</a>`
       :''}  /* Binod 12-12: days not made yet are hidden */
   const tb=LSG(LV+'_t',{});
-  const card=([id,g,t,d])=>`<a class="card dh-test" href="#dhw/t/${id}"><i>${g}</i><div><b>${t}</b><small>${d}</small>${tb[id]?`<small class="pm">Best ${Math.round(tb[id].b/tb[id].t*100)}%</small>`:''}</div><em>→</em></a>`;
+  const card=([id,g,t,d])=>`<a class="card dh-test" href="#dhw/t/${id}"><i>${g}</i><div><b>${t}</b><small>${d}</small>${tb[id]?`<small class="pm">Best ${Math.round(tb[id].b/tb[id].t*100)}%</small>`:''}${adm?`<button class="dh-cl" data-cl="${id}">🔗 Copy link (${SHORT(id)})</button>`:''}</div><em>→</em></a>`;
   /* Binod 12-12: days on top, tests below in folders Grammar / Kanji / Meaning */
   const F=[['文','文法 · Grammar tests','Unit 1–12'],['漢','漢字 · Kanji tests','Soumatome kanji book Week 1–6'],['語','語彙 · Meaning tests','Soumatome 語彙 book Week 1–6']];
-  const tests=`<h2 class="hsec2">テスト · Tests</h2>`+F.map(([g,t,s])=>{const L=TESTS.filter(x=>x[1]==g);return L.length?`<details class="card dh-fold"><summary><i>📁</i><b>${t}</b><small>${s} · ${L.length} tests</small></summary><div class="dh-tests">${L.map(card).join('')}</div></details>`:''}).join('');
+  const tests=`<h2 class="hsec2">テスト · Tests</h2>`+F.map(([g,t,s])=>{const L=TESTS.filter(x=>x[1]==g&&(all||got[x[0]]));return L.length?`<details class="card dh-fold"><summary><i>📁</i><b>${t}</b><small>${s} · ${L.length} tests</small></summary><div class="dh-tests">${L.map(card).join('')}</div></details>`:''}).join('');
   const last=Math.max(0,...READY);
   window.PSH.shell('dhw',hdr(all?'Class Homework · Day 1–'+last:'Class Homework')+`<h2 class="hsec2">毎日の宿題 · Every day</h2>`+(h?`<div class="dh-days">${h}</div>`:`<section class="card empty">Open the day link your teacher sends after each class. Days you open stay here.</section>`)+tests);
-  $$('[data-cl]').forEach(b=>b.onclick=async e=>{e.preventDefault();e.stopPropagation();const n=+b.dataset.cl,t=(await ptoks())[n];const u=location.origin+location.pathname+'#dhw/'+n+'/'+t;
-    try{await navigator.clipboard.writeText(u);b.textContent='✓ Copied'}catch(_){prompt('Day '+n+' link',u)}})}
+  $$('[data-cl]').forEach(b=>b.onclick=async e=>{e.preventDefault();e.stopPropagation();const n=b.dataset.cl,t=(await ptoks())[n];const u=location.origin+location.pathname+'#dhw/'+(/^\d+$/.test(n)?n:SHORT(n))+'/'+t;
+    try{await navigator.clipboard.writeText(u);b.textContent='✓ Copied'}catch(_){prompt('Link',u)}})}
 const PAID=()=>{try{return !!(window.PSH&&window.PSH.open&&window.PSH.open(LV))}catch(e){return false}};
 const OPENP=()=>!window.PSH||!window.PSH.open||window.PSH.open(LV);
 function kcard(K){const sp=K.sp||[];
@@ -237,7 +238,8 @@ let TESTS=[],READY=[1];let IDX=null;
 async function loadIdx(){if(!IDX)try{IDX=await fetch('dayhw/index.json').then(r=>r.json());TESTS=IDX.tests;READY=IDX.days}catch(e){IDX={}}}
 const TS={name:null,ans:{},pg:0,chk:{}};const TD={};
 async function test(name,pg){await loadIdx();const T=TESTS.find(t=>t[0]===name);if(!T)return list();
-  if(!TD[name])try{TD[name]=await fetch('dayhw/'+name+'.json').then(r=>{if(!r.ok)throw 0;return r.json()})}catch(e){window.PSH.shell('dhw',hdr(T[2])+'<section class="card empty">Coming soon.</section>');return}
+  if(!TD[name]){const t=await tokOf(name);const j=t?await fetch('dayhw/x/'+t+'.json').then(r=>r.ok?r.json():null).catch(()=>null):null;
+    if(!j||j.t!==T[2]){const g=GOT();delete g[name];LSS(LV+'_gk',g);location.replace(location.pathname+'#home');return}TD[name]=j}
   const D=TD[name],N=D.q.length,P=Math.ceil(N/10);if(TS.name!==name){TS.name=name;TS.ans={};TS.chk={}}
   pg=Math.max(0,Math.min(P-1,pg||0));TS.pg=pg;const c=TS.chk[pg],from=pg*10,to=Math.min(N,from+10);
   let right=0,body='';
@@ -262,6 +264,8 @@ async function test(name,pg){await loadIdx();const T=TESTS.find(t=>t[0]===name);
     if(miss.length){miss.forEach(i=>{const el=$(`[data-tart="${i}"]`);if(el)el.classList.add('dh-miss')});needAll(ck,miss.length);return}TS.chk[pg]=1;test(name,pg);scrollTo(0,0);countCheck(name.startsWith('week')?'t':name.startsWith('voc')?'v':'g')};
   const ag=$('[data-tagain]');if(ag)ag.onclick=()=>{TS.ans={};TS.chk={};location.hash='#dhw/t/'+name+'/1'};
 }
-window.renderDHW=r=>{let m=r.match(/^dhw\/t\/(\w+)(?:\/(\d+))?$/);if(m)return test(m[1],(+m[2]||1)-1);m=r.match(/^dhw\/(\d+)(?:\/([0-9a-f]{16}))?$/);if(m)return page(+m[1],m[2]);list()};
+window.renderDHW=r=>{let s=r.match(/^dhw\/((?:gu|kw|mw)\d+)\/([0-9a-f]{16})$/);if(s){const id=LONG(s[1]);GIVE(id,s[2]);location.replace(location.pathname+'#dhw/t/'+id);return}
+  s=r.match(/^dhw\/t\/(\w+)/);if(s&&!OPENP()&&!GOT()[s[1]]){location.replace(location.pathname+'#home');return}
+  let m=r.match(/^dhw\/t\/(\w+)(?:\/(\d+))?$/);if(m)return test(m[1],(+m[2]||1)-1);m=r.match(/^dhw\/(\d+)(?:\/([0-9a-f]{16}))?$/);if(m)return page(+m[1],m[2]);list()};
 window.DHW={grade:gradeS,gradeK,norm};
 })();
