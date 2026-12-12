@@ -96,6 +96,7 @@ const css=`<style id="dhwcss">
 .dh-modal{position:fixed;inset:0;z-index:9999;background:rgba(5,8,20,.7);display:grid;place-items:center;padding:16px}.dh-mbox{position:relative;max-width:560px;width:100%;background:var(--bg);border-radius:18px}
 .dh-mbox .dh-teaser{margin:0}.dh-mx{position:absolute;right:10px;top:8px;z-index:2;border:0;background:transparent;color:var(--ink);font-size:22px;cursor:pointer}
 .dh-legend{font-size:13px;color:var(--muted)}
+.dh-tabs a.dh-jt{flex:1;min-width:120px;padding:10px;border-radius:12px;background:var(--paper);text-align:center;text-decoration:none;color:var(--ink);border:2px solid var(--gold)}
 .dh-cl{margin-top:6px;padding:4px 10px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--ink);font:inherit;font-size:12px;cursor:pointer}
 .dh-fold{margin:10px 0;padding:0}.dh-fold summary{display:flex;gap:12px;align-items:center;padding:14px 16px;cursor:pointer;font-size:17px}.dh-fold summary i{font-style:normal;font-size:24px}.dh-fold summary small{color:var(--muted);margin-left:auto}.dh-fold[open] summary{border-bottom:1px solid var(--line)}.dh-fold .dh-tests{padding:0 12px 12px}
 .dh-tests{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin:10px 0 18px}
@@ -165,7 +166,8 @@ async function page(n,K){
   if(ST.day!==n){ST.day=n;ST.ans={};ST.chk={}}
   const sec=ST.sec,nk=D.kl.reduce((a,k)=>a+k.w.length,0),nv=D.vl.reduce((a,s)=>a+s.w.length,0);
   const cnt={g:D.g.reduce((a,g)=>a+g.it.length,0),k:nk,v:nv},best=(LSG(LV,{})[n]||{});
-  const tabs=`<div class="dh-tabs" role="tablist">${[['g','文法','Grammar'],['k','漢字','Kanji'],['v','語彙','Meaning']].filter(x=>x[0]!=='v'||D.vl.length).map(([s,j,e])=>`<button role="tab" aria-selected="${s===sec}" class="${s===sec?'on':''}" data-dsec="${s}"><b>${j} · ${e}</b><small>${cnt[s]} ${s==='v'?'words':'questions'}${best[s]&&s!=='v'?' · best '+Math.round(best[s].b/best[s].t*100)+'%':''}</small></button>`).join('')}</div>`;
+  const jt=D.j&&D.j.length?`<a role="tab" class="dh-jt" href="#dhw/t/jd${n}"><b>問題 · JLPT</b><small>${D.j.length} questions</small></a>`:'';
+  const tabs=`<div class="dh-tabs" role="tablist">${[['g','文法','Grammar'],['k','漢字','Kanji'],['v','語彙','Meaning']].filter(x=>x[0]!=='v'||D.vl.length).map(([s,j,e])=>`<button role="tab" aria-selected="${s===sec}" class="${s===sec?'on':''}" data-dsec="${s}"><b>${j} · ${e}</b><small>${cnt[s]} ${s==='v'?'words':'questions'}${best[s]&&s!=='v'?' · best '+Math.round(best[s].b/best[s].t*100)+'%':''}</small></button>`).join('')}${jt}</div>`;
   const A=ST.ans[sec]||(ST.ans[sec]={}),C=ST.chk;
   const inp=(k,ph,ta)=>{const ro=C[k.split(':')[0]]?'readonly':'';return ta?`<textarea lang="ja" rows="2" data-dk="${k}" placeholder="${ph}" ${ro}>${esc(A[k]||'')}</textarea>`:`<input lang="ja" data-dk="${k}" placeholder="${ph}" value="${esc(A[k]||'')}" ${ro}>`};
   let body='',score='';
@@ -237,7 +239,9 @@ async function page(n,K){
 let TESTS=[],READY=[1];let IDX=null;
 async function loadIdx(){if(!IDX)try{IDX=await fetch('dayhw/index.json').then(r=>r.json());TESTS=IDX.tests;READY=IDX.days}catch(e){IDX={}}}
 const TS={name:null,ans:{},pg:0,chk:{}};const TD={};
-async function test(name,pg){await loadIdx();const T=TESTS.find(t=>t[0]===name);if(!T)return list();
+async function test(name,pg){await loadIdx();const jd=name.match(/^jd(\d+)$/);
+  if(jd&&!TD[name]){const n=+jd[1];let D;try{D=await load(n)}catch(e){location.replace(location.pathname+'#home');return}if(!D.j||!D.j.length)return page(n);TD[name]={t:'Day '+n+' · JLPT grammar',q:D.j}}
+  const T=jd?[name,'問','Day '+jd[1]+' · JLPT grammar','Day '+jd[1]+' grammar · JLPT-style questions']:TESTS.find(t=>t[0]===name);if(!T)return list();
   if(!TD[name]){const t=await tokOf(name);const j=t?await fetch('dayhw/x/'+t+'.json').then(r=>r.ok?r.json():null).catch(()=>null):null;
     if(!j||j.t!==T[2]){const g=GOT();delete g[name];LSS(LV+'_gk',g);location.replace(location.pathname+'#home');return}TD[name]=j}
   const D=TD[name],N=D.q.length,P=Math.ceil(N/10);if(TS.name!==name){TS.name=name;TS.ans={};TS.chk={}}
@@ -256,7 +260,7 @@ async function test(name,pg){await loadIdx();const T=TESTS.find(t=>t[0]===name);
   const pager=`<div class="dh-pager">${Array.from({length:P},(_,p)=>`<button class="${p===pg?'on':''} ${TS.chk[p]?'done':''}" data-tp="${p}">${p*10+1}–${Math.min(N,p*10+10)}</button>`).join('')}</div>`;
   const score=c?(allDone?pctCard(T[2]+' · 結果',Math.round(tot/N*100),`${tot} of ${N} correct`):`<section class="card dh-score"><div><div class="eyebrow">Questions ${from+1}–${to}</div><div class="big">${Math.round(right/(to-from)*100)}<span style="font-size:22px">%</span></div></div><div class="dh-pm"><span>So far: ${Math.round(tot/cn*100)}% · Finish all ${N} questions to see your result.</span></div></section>`):'';
   const ad=allDone&&last&&name.startsWith('week')&&!PAID()?teaser('w'):'';
-  window.PSH.shell('dhw',hdr(T[2],'JLPT-style test. Choose the right answer for every question, like the real exam.')+`<p><a href="#dhw">← Class Homework</a></p><p class="hsub">${esc(T[3])} · ${N} questions · 10 at a time. Choose the answers, press “Check”, then go to the next 10.</p>`+pager+score+body+
+  window.PSH.shell('dhw',hdr(T[2],'JLPT-style test. Choose the right answer for every question, like the real exam.')+`<p>${jd?`<a href="#dhw/${jd[1]}">← Day ${jd[1]}</a>`:'<a href="#dhw">← Class Homework</a>'}</p><p class="hsub">${esc(T[3])} · ${N} questions · 10 at a time. Choose the answers, press “Check”, then go to the next 10.</p>`+pager+score+body+
     ad+`<div class="dh-chk">${c?(last?`<button class="btn ghost" data-tagain="1">Start again</button>`:`<button class="btn grad" data-tp="${pg+1}">Next: questions ${to+1}–${Math.min(N,to+10)} →</button>`):`<button class="btn grad" data-tchk="1">Check · 答え合わせ</button>`}</div>`);
   $$('[data-tq]').forEach(b=>b.onclick=()=>{TS.ans[+b.dataset.tq]=+b.dataset.to;const y=scrollY;test(name,pg).then(()=>scrollTo(0,y))});
   $$('[data-tp]').forEach(b=>b.onclick=()=>{location.hash='#dhw/t/'+name+'/'+(+b.dataset.tp+1)});
@@ -265,7 +269,7 @@ async function test(name,pg){await loadIdx();const T=TESTS.find(t=>t[0]===name);
   const ag=$('[data-tagain]');if(ag)ag.onclick=()=>{TS.ans={};TS.chk={};location.hash='#dhw/t/'+name+'/1'};
 }
 window.renderDHW=r=>{let s=r.match(/^dhw\/((?:gu|kw|mw)\d+)\/([0-9a-f]{16})$/);if(s){const id=LONG(s[1]);GIVE(id,s[2]);location.replace(location.pathname+'#dhw/t/'+id);return}
-  s=r.match(/^dhw\/t\/(\w+)/);if(s&&!OPENP()&&!GOT()[s[1]]){location.replace(location.pathname+'#home');return}
+  s=r.match(/^dhw\/t\/(\w+)/);if(s&&!/^jd\d+$/.test(s[1])&&!OPENP()&&!GOT()[s[1]]){location.replace(location.pathname+'#home');return}
   let m=r.match(/^dhw\/t\/(\w+)(?:\/(\d+))?$/);if(m)return test(m[1],(+m[2]||1)-1);m=r.match(/^dhw\/(\d+)(?:\/([0-9a-f]{16}))?$/);if(m)return page(+m[1],m[2]);list()};
 window.DHW={grade:gradeS,gradeK,norm};
 })();
