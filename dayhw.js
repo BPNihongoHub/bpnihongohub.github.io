@@ -134,7 +134,7 @@ async function list(){await loadIdx();const res=LSG(LV,{});let h='';
   const tests=`<h2 class="hsec2">テスト · Tests</h2>`+F.map(([g,t,s])=>{const L=TESTS.filter(x=>x[1]==g&&(all||got[x[0]]));return L.length?`<details class="card dh-fold"><summary><i>📁</i><b>${t}</b><small>${s} · ${L.length} tests</small></summary><div class="dh-tests">${L.map(card).join('')}</div></details>`:''}).join('');
   const last=Math.max(0,...READY);
   window.PSH.shell('dhw',hdr(all?'Class Homework · Day 1–'+last:'Class Homework')+`<h2 class="hsec2">毎日の宿題 · Every day</h2>`+(h?`<div class="dh-days">${h}</div>`:`<section class="card empty">Open the day link your teacher sends after each class. Days you open stay here.</section>`)+tests);
-  $$('[data-cl]').forEach(b=>b.onclick=async e=>{e.preventDefault();e.stopPropagation();const n=b.dataset.cl,t=(await ptoks())[n];const u=location.origin+location.pathname+'#dhw/'+(/^\d+$/.test(n)?n:SHORT(n))+'/'+t;
+  $$('[data-cl]').forEach(b=>b.onclick=async e=>{e.preventDefault();e.stopPropagation();const n=b.dataset.cl,t=(await ptoks())[n];const u=location.origin+location.pathname+'#dhw/'+(/^\d+$/.test(n)?n:SHORT(n));
     try{await navigator.clipboard.writeText(u);b.textContent='✓ Copied'}catch(_){prompt('Link',u)}})}
 const PAID=()=>{try{return !!(window.PSH&&window.PSH.open&&window.PSH.open(LV))}catch(e){return false}};
 const OPENP=()=>!window.PSH||!window.PSH.open||window.PSH.open(LV);
@@ -162,6 +162,7 @@ function needAll(btn,n){let m=btn.parentNode.querySelector('.dh-need');if(!m){m=
 function kops(w){const o=[w[1],...(w[3]||[])];let h=0;for(const ch of w[0])h=(h*31+ch.charCodeAt(0))%997;const r=[];while(o.length){h=(h*17+7)%997;r.push(o.splice(h%o.length,1)[0])}return r}
 async function page(n,K){
   if(K&&/^[0-9a-f]{16}$/.test(K)){GIVE(n,K);history.replaceState(null,'','#dhw/'+n)}
+  else if(!GOT()[n]){const t=(await ptoks())[n];if(t)GIVE(n,t)}
   let D;try{D=await load(n)}catch(e){if(e==='nokey'){location.replace(location.pathname+'#home');return}window.PSH.shell('dhw',hdr('Class Homework · Day '+n)+(e==='nokey'?'<section class="card empty">This day opens only from the link your teacher sends. Please open that link.</section>':'<section class="card empty">Coming soon.</section>'));return}
   if(ST.day!==n){ST.day=n;ST.ans={};ST.chk={}}
   const sec=ST.sec,nk=D.kl.reduce((a,k)=>a+k.w.length,0),nv=D.vl.reduce((a,s)=>a+s.w.length,0);
@@ -268,7 +269,7 @@ async function test(name,pg){await loadIdx();const jd=name.match(/^jd(\d+)$/);
     if(miss.length){miss.forEach(i=>{const el=$(`[data-tart="${i}"]`);if(el)el.classList.add('dh-miss')});needAll(ck,miss.length);return}TS.chk[pg]=1;test(name,pg);scrollTo(0,0);countCheck(name.startsWith('week')?'t':name.startsWith('voc')?'v':'g')};
   const ag=$('[data-tagain]');if(ag)ag.onclick=()=>{TS.ans={};TS.chk={};location.hash='#dhw/t/'+name+'/1'};
 }
-window.renderDHW=r=>{let s=r.match(/^dhw\/((?:gu|kw|mw)\d+)\/([0-9a-f]{16})$/);if(s){const id=LONG(s[1]);GIVE(id,s[2]);location.replace(location.pathname+'#dhw/t/'+id);return}
+window.renderDHW=r=>{let s=r.match(/^dhw\/((?:gu|kw|mw)\d+)(?:\/([0-9a-f]{16}))?$/);if(s){const id=LONG(s[1]);ptoks().then(T=>{const t=s[2]||T[id];if(t)GIVE(id,t);location.replace(location.pathname+'#dhw/t/'+id)});return}
   s=r.match(/^dhw\/t\/(\w+)/);if(s&&!/^jd\d+$/.test(s[1])&&!OPENP()&&!GOT()[s[1]]){location.replace(location.pathname+'#home');return}
   let m=r.match(/^dhw\/t\/(\w+)(?:\/(\d+))?$/);if(m)return test(m[1],(+m[2]||1)-1);m=r.match(/^dhw\/(\d+)(?:\/([0-9a-f]{16}))?$/);if(m)return page(+m[1],m[2]);list()};
 window.DHW={grade:gradeS,gradeK,norm};
