@@ -1137,6 +1137,7 @@ function outro(){
   T.push(setTimeout(()=>el.classList.add('dive'),3300),setTimeout(end,4300));el.onclick=end;
 }
 function splash(){
+  if(/^#dhw\/(\d+|gu\d+|kw\d+|mw\d+)\/[0-9a-f]{16}$/.test(location.hash))return;/* Binod 12-12: a class link opens the day straight away, no welcome screen, no sign-in */
   const first=!LS.get('lang_ok',false);
   if(SS.get('splash')&&!first)return;SS.set('splash','1');
   const kana='あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん漢字語彙日本語先生'.split('');
