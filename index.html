@@ -16,6 +16,13 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@700;900&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@700;900&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap"></noscript>
 <script>/* Binod 12-12: class links also as ?d=2 / ?t=kw1 (safe in WhatsApp/Messenger) → #dhw/2, #dhw/kw1 */
+/* Binod 12-12: opened inside Messenger/Facebook/Instagram/LINE → open in the phone's own browser (Android: Chrome; iPhone: banner with steps) */
+(function(){try{const ua=navigator.userAgent||'';if(!/FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram|Line\/|MicroMessenger/i.test(ua))return;
+  let q=location.search;const m=location.hash.match(/^#dhw\/(\d+|gu\d+|kw\d+|mw\d+)$/);if(m&&!q)q=/^\d+$/.test(m[1])?'?d='+m[1]:'?t='+m[1];
+  if(/Android/i.test(ua)&&!sessionStorage.getItem('bp_iab')){sessionStorage.setItem('bp_iab','1');location.href='intent://'+location.host+location.pathname+q+'#Intent;scheme=https;package=com.android.chrome;end'}
+  window.BP_IAB=1;addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.style.cssText='position:fixed;left:0;right:0;top:0;z-index:99999;background:#e5193f;color:#fff;padding:12px 14px;font:600 15px/1.5 sans-serif;text-align:center';
+    b.innerHTML=/iPhone|iPad|iPod/i.test(ua)?'Please open this page in Safari: tap <b>•••</b> (top or bottom right) → <b>Open in Safari / ブラウザで開く</b>':'Please open this page in Chrome: tap <b>⋮</b> → <b>Open in Chrome / ブラウザで開く</b>';
+    b.onclick=()=>b.remove();document.body.appendChild(b)})}catch(e){}})();
 (function(){try{const q=new URLSearchParams(location.search),d=q.get('d'),t=q.get('t');let h='';if(d&&/^\d{1,2}$/.test(d))h='#dhw/'+(+d);else if(t&&/^(gu|kw|mw)\d{1,2}$/i.test(t))h='#dhw/'+t.toLowerCase();if(h)history.replaceState(null,'',location.pathname+h)}catch(e){}})();
 </script>
 <script>/* fonts: main text fonts load without blocking the first paint; logo/certificate fonts after load; Myanmar only when chosen */
