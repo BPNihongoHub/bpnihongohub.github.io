@@ -5,7 +5,9 @@
 // Checking: ◯ = matches an accepted answer (kanji or kana, optional parts may be left out),
 //           △ = the grammar / key word is right but the rest differs from the model, ✕ = key part missing.
 (function(){
-const DAYS=52,FREE=52,LV='n3';
+const DAYS=52,FREE=0,LV='n3';
+/* Binod 12-12: free users see only the days whose link the teacher shared (opened once = stays open); subscribers see every day */
+const GOT=()=>LSG(LV+'_got',[]),GIVE=n=>{const g=GOT();if(!g.includes(n)){g.push(n);LSS(LV+'_got',g)}};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const DD={};const ST={day:0,sec:'g',ans:{},chk:{}};
@@ -114,7 +116,8 @@ const css=`<style id="dhwcss">
 function hdr(sub,txt){if(!$('#dhwcss'))document.head.insertAdjacentHTML('beforeend',css);return `<section class="card dhero"><div><div class="eyebrow">JLPT N3 · クラス宿題 CLASS HOMEWORK</div><h2>${sub}</h2>
   <p class="muted">${txt||'Every class day: grammar sentences, kanji and word meanings. Write your answer in Japanese, then press “Check”. You will see what is wrong, why, and the correct answer.'}</p></div></section>`}
 async function list(){await loadIdx();const res=LSG(LV,{});let h='';
-  for(let n=1;n<=DAYS;n++){const r=res[n]||{},on=n<=FREE||OPENP();const ready=READY.includes(n);
+  const got=GOT(),all=OPENP();
+  for(let n=1;n<=DAYS;n++){const r=res[n]||{},on=true;const ready=READY.includes(n)&&(all||got.includes(n));
     const sc=['g','k'].filter(s=>r[s]).map(s=>r[s]),pct=sc.length?Math.round(sc.reduce((a,x)=>a+x.b/x.t,0)/2*100):0;
     h+=ready?`<a class="card dh-day" href="#dhw/${n}"><b>Day ${n}</b><small>${on?(sc.length?'Best '+pct+'%':'Not started'):'🔒 Subscription'}</small><div class="bar"><i style="width:${pct}%;background:${pct>=70?'var(--ok)':'var(--shu)'}"></i></div></a>`
       :''}  /* Binod 12-12: days not made yet are hidden */
@@ -124,7 +127,7 @@ async function list(){await loadIdx();const res=LSG(LV,{});let h='';
   const F=[['文','文法 · Grammar tests','Unit 1–12'],['漢','漢字 · Kanji tests','Soumatome kanji book Week 1–6'],['語','語彙 · Meaning tests','Soumatome 語彙 book Week 1–6']];
   const tests=`<h2 class="hsec2">テスト · Tests</h2>`+F.map(([g,t,s])=>{const L=TESTS.filter(x=>x[1]==g);return L.length?`<details class="card dh-fold"><summary><i>📁</i><b>${t}</b><small>${s} · ${L.length} tests</small></summary><div class="dh-tests">${L.map(card).join('')}</div></details>`:''}).join('');
   const last=Math.max(0,...READY);
-  window.PSH.shell('dhw',hdr('Class Homework · Day 1–'+last)+`<h2 class="hsec2">毎日の宿題 · Every day</h2><div class="dh-days">${h}</div>`+tests)}
+  window.PSH.shell('dhw',hdr(all?'Class Homework · Day 1–'+last:'Class Homework')+`<h2 class="hsec2">毎日の宿題 · Every day</h2>`+(h?`<div class="dh-days">${h}</div>`:`<section class="card empty">Open the day link your teacher sends after each class. Days you open stay here.</section>`)+tests)}
 const PAID=()=>{try{return !!(window.PSH&&window.PSH.open&&window.PSH.open(LV))}catch(e){return false}};
 const OPENP=()=>!window.PSH||!window.PSH.open||window.PSH.open(LV);
 function kcard(K){const sp=K.sp||[];
@@ -150,7 +153,7 @@ function needAll(btn,n){let m=btn.parentNode.querySelector('.dh-need');if(!m){m=
   m.textContent=`Please answer all questions first (${n} left).`;const f=document.querySelector('.dh-miss');if(f)f.scrollIntoView({behavior:'smooth',block:'center'})}
 function kops(w){const o=[w[1],...(w[3]||[])];let h=0;for(const ch of w[0])h=(h*31+ch.charCodeAt(0))%997;const r=[];while(o.length){h=(h*17+7)%997;r.push(o.splice(h%o.length,1)[0])}return r}
 async function page(n){
-  if(n>FREE&&!OPENP()){window.PSH.shell('dhw',hdr('Class Homework · Day '+n)+window.PSH.lockCard(LV));return}
+  GIVE(n);
   let D;try{D=await load(n)}catch(e){window.PSH.shell('dhw',hdr('Class Homework · Day '+n)+'<section class="card empty">Coming soon.</section>');return}
   if(ST.day!==n){ST.day=n;ST.ans={};ST.chk={}}
   const sec=ST.sec,nk=D.kl.reduce((a,k)=>a+k.w.length,0),nv=D.vl.reduce((a,s)=>a+s.w.length,0);
