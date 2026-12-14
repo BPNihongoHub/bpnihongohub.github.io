@@ -23,6 +23,8 @@
   window.BP_IAB=1;addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.style.cssText='position:fixed;left:0;right:0;top:0;z-index:99999;background:#e5193f;color:#fff;padding:12px 14px;font:600 15px/1.5 sans-serif;text-align:center';
     b.innerHTML=/iPhone|iPad|iPod/i.test(ua)?'Please open this page in Safari: tap <b>•••</b> (top or bottom right) → <b>Open in Safari / ブラウザで開く</b>':'Please open this page in Chrome: tap <b>⋮</b> → <b>Open in Chrome / ブラウザで開く</b>';
     b.onclick=()=>b.remove();document.body.appendChild(b)})}catch(e){}})();
+/* Binod 12-12: when a student comes from a class link, the header says only "Nihongo Hub" (this visit) */
+(function(){try{const q=new URLSearchParams(location.search);if(q.get('d')||q.get('t')||/^#dhw\/(\d+|gu\d+|kw\d+|mw\d+)(\/[0-9a-f]{16})?$/.test(location.hash))sessionStorage.setItem('bp_cl','1');window.BP_CL=!!sessionStorage.getItem('bp_cl')}catch(e){}})();
 (function(){try{const q=new URLSearchParams(location.search),d=q.get('d'),t=q.get('t');let h='';if(d&&/^\d{1,2}$/.test(d))h='#dhw/'+(+d);else if(t&&/^(gu|kw|mw)\d{1,2}$/i.test(t))h='#dhw/'+t.toLowerCase();if(h)history.replaceState(null,'',location.pathname+h)}catch(e){}})();
 </script>
 <script>/* fonts: main text fonts load without blocking the first paint; logo/certificate fonts after load; Myanmar only when chosen */
@@ -1333,7 +1335,7 @@ function shell(active,inner){
   const nav=cls=>`<nav class="${cls}">${tabs.map(lnk).join('')}</nav>`;
   const mainT=tabs.filter(x=>(uB?['home','books','units','dhw','quiz','mock']:['home','pass','quiz','mock','srs']).includes(x[0])),moreT=tabs.filter(x=>!mainT.includes(x));
   const bnav=`<nav class="bnav">${mainT.map(lnk).join('')}<button class="${moreT.some(x=>x[0]===active)?'on':''}" id="moreBtn" aria-expanded="false"><i aria-hidden="true">⋯</i><span>${LANGS[LI][0]==='ne'?'More':MORE[LANGS[LI][0]]||'More'}</span></button></nav><div class="moresheet" id="moreSheet" hidden><div class="ms-in">${moreT.map(lnk).join('')}</div></div>`;
-  $('#app').innerHTML=`<header class="top"><div class="in"><a class="brand" href="#home">${hanko('hk')}<div><b>BP Nihongo <em>Hub</em></b><small>日本語 · <strong>JLPT</strong></small></div></a>
+  $('#app').innerHTML=`<header class="top"><div class="in"><a class="brand" href="#home">${hanko('hk')}<div><b>${window.BP_CL?'':'BP '}Nihongo <em>Hub</em></b><small>日本語 · <strong>JLPT</strong></small></div></a>
   <div class="tools">${langSel('langTop')}<button class="iconbtn" id="themeBtn" aria-label="${t('theme')}">◐</button><a class="iconbtn accbtn ${BE.user?'in':''}" href="#acc" aria-label="${at('acc')}">${BE.user?esc(((BE.prof&&BE.prof.name)||BE.user.email||'?').trim().charAt(0).toUpperCase()||'人'):'人'}</a>${UNL?'':`<a class="iconbtn lockbtn" href="#unlock" aria-label="${t('unlockT')}">🔒</a>`}</div>
   ${nav('tabs')}</div></header>${stBar(active)}${crumbBar((h=>SECL[h]&&h!=='home'&&active!=='home'?h:active)((location.hash||'#home').slice(1).split('/')[0]))}<main class="wrap">${inner}${nextStep(active)}</main>
   <footer class="wrap foot-note">© BP Nihongo Hub · Binod Paudel · <a href="lists/" style="color:inherit">Free JLPT N5–N1 lists</a> · <a href="legal.html" style="color:inherit">Terms · Privacy · 特定商取引法</a></footer>${bnav}`;

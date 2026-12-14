@@ -249,7 +249,8 @@ async function test(name,pg){await loadIdx();const jd=name.match(/^jd(\d+)$/);
   pg=Math.max(0,Math.min(P-1,pg||0));TS.pg=pg;const c=TS.chk[pg],from=pg*10,to=Math.min(N,from+10);
   let right=0,body='';
   for(let i=from;i<to;i++){const q=D.q[i],a=TS.ans[i],ok=c&&a===q.a;if(ok)right++;
-    const head=q.k==='★'&&(i===0||D.q[i-1].k!=='★')?`<h3 class="dh-part">問題2 · ★ に入るものを選びなさい</h3>`:q.k==='文'&&i===from&&i===0?`<h3 class="dh-part">問題1 · （　）に入るものを選びなさい</h3>`:q.k==='読'&&i===0?`<h3 class="dh-part">問題1 · ＿＿の言葉の読み方を選びなさい</h3>`:q.k==='書'&&(i===0||D.q[i-1].k!=='書')?`<h3 class="dh-part">問題2 · ＿＿の言葉を漢字で書くとき、最もよいものを選びなさい</h3>`:q.k==='脈'&&(i===0||D.q[i-1].k!=='脈')?`<h3 class="dh-part">問題1 · （　）に入れるのに最もよいものを選びなさい</h3>`:q.k==='換'&&(i===0||D.q[i-1].k!=='換')?`<h3 class="dh-part">問題2 · ＿＿に意味が最も近いものを選びなさい</h3>`:'';
+    const HL={'読':'漢字 · ＿＿の言葉の読み方を選びなさい','書':'漢字 · ＿＿の言葉を漢字で書くとき、最もよいものを選びなさい','脈':'語彙 · （　）に入れるのに最もよいものを選びなさい','換':'語彙 · ＿＿に意味が最も近いものを選びなさい','文':'文法 · （　）に入るものを選びなさい','★':'文法 · ★ に入るものを選びなさい'};
+    const head=(i===from||D.q[i-1].k!==q.k)&&HL[q.k]?`<h3 class="dh-part">${HL[q.k]}</h3>`:'';
     const ops=q.o.map((o,j)=>{let cl='';if(c){if(j===q.a)cl='right';else if(a===j)cl='wrong'}else if(a===j)cl='sel';
       return `<button class="opt ${cl}" data-tq="${i}" data-to="${j}" ${c?'disabled':''}><span class="c">${j+1}</span><span>${q.or_[j]}</span></button>`}).join('');
     body+=`${head}<article data-tart="${i}" class="card q dh-tq ${c?(ok?'is-ok':'is-ng'):''}"><div class="meta"><span class="num">${i+1}</span></div>${c?`<div class="stamp">${ok?'〇':'✕'}</div>`:''}
