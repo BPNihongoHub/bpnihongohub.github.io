@@ -1,15 +1,6 @@
 {
- "checked": "2026-12-12",
+ "checked": "2026-12-14",
  "ev": [
-  {
-   "cat": "JLPT",
-   "kind": "test",
-   "date": "2026-12-06",
-   "t": "JLPT December 2026 test (N1–N5)",
-   "s": "Test day in Japan and overseas. Your admission voucher (受験票) shows the time and place. Results come online about two months later (usually late January).",
-   "u": "https://www.jlpt.jp/e/",
-   "src": "jlpt.jp"
-  },
   {
    "cat": "介護",
    "kind": "test",
