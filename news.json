@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15 09:00",
+ "updated": "2026-12-15 21:00",
  "note": "Short summaries in our own easy Japanese, based on NHK headlines. Each item disappears 7 days after its date. Full story: NHK link.",
  "items": [
   {
@@ -100,6 +100,96 @@
    "ne": "जापान–इटाली शिखर वार्तामा EV सुविधाबारे गम्भीर चिन्ता व्यक्त गरिएको देखिन्छ।",
    "en": "At the Japan-Italy summit, strong concern was apparently conveyed about EV incentives.",
    "u": "https://news.web.nhk/newsweb/na/nd-20261215de91565",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-15",
+   "cat": "foreigners",
+   "lv": "important",
+   "ja": "外国にルーツがある子どもたちが集まり、学校生活でなやんだ経験を話しました。",
+   "ne": "विदेशी पृष्ठभूमिका बालबालिका भेला भए र विद्यालय जीवनमा भोगेका समस्याबारे बताए।",
+   "en": "Children with foreign roots met and shared their struggles in school life.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261215de91659",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-15",
+   "cat": "accident",
+   "lv": "important",
+   "ja": "内閣府の公用車の事故で7人が死傷し、70歳の運転手が書類送検されました。",
+   "ne": "मन्त्रिपरिषद् कार्यालयको सरकारी गाडी दुर्घटनामा ७ जना हताहत; ७० वर्षीय चालकलाई अभियोजनमा पठाइयो।",
+   "en": "The 70-year-old driver of a Cabinet Office car in an accident that killed or hurt 7 was referred to prosecutors.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261215de91692",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-15",
+   "cat": "transport",
+   "lv": "info",
+   "ja": "JR八戸線で運転士がねむくなり、電車が駅を75mすぎて止まりました。4人が降りられませんでした。",
+   "ne": "JR हाचिनोहे लाइनमा चालक निदाउँदा रेल स्टेसनभन्दा ७५ मिटर अघि रोकियो; ४ जना ओर्लन सकेनन्।",
+   "en": "A drowsy driver on the JR Hachinohe Line overshot a station by 75 m; four passengers could not get off.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261215de92108",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-15",
+   "cat": "safety",
+   "lv": "safety",
+   "ja": "名古屋市瑞穂区の家で火事があり、近くの女性がけむりを吸って病院に運ばれました。",
+   "ne": "नागोयाको मिजुहो वडामा घरमा आगलागी; छिमेकी महिलालाई धुवाँले अस्पताल लगियो।",
+   "en": "A house fire in Mizuho Ward, Nagoya; a neighbor was taken to hospital after inhaling smoke.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261215de92132",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-15",
+   "cat": "safety",
+   "lv": "safety",
+   "ja": "奈良県五條市で、わなにかかったクマを緊急に銃でうちました。",
+   "ne": "नाराको गोजोमा पासोमा परेको भालुलाई आपतकालीन रूपमा गोली हानियो।",
+   "en": "A bear caught in a trap in Gojo, Nara, was shot under emergency rules.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261215de92111",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-15",
+   "cat": "safety",
+   "lv": "info",
+   "ja": "リードが切れた犬が女性をかんで大けがをさせ、飼い主が逮捕されました。",
+   "ne": "पट्टा चुँडिएको कुकुरले महिलालाई टोकेर गम्भीर घाइते बनायो; मालिक पक्राउ।",
+   "en": "A dog whose leash broke badly bit a woman; the owner was arrested.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261215de91576",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-15",
+   "cat": "politics",
+   "lv": "info",
+   "ja": "高市首相は、中国の甘粛省の地震について、中国の主席と首相に手紙を送りました。",
+   "ne": "प्रधानमन्त्री ताकाइचीले चीनको गान्सु भूकम्पबारे चिनियाँ राष्ट्रपति र प्रधानमन्त्रीलाई पत्र पठाइन्।",
+   "en": "PM Takaichi sent messages to China's leaders over the Gansu earthquake.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261215de91553",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-15",
+   "cat": "society",
+   "lv": "info",
+   "ja": "大阪・北新地のクリニック放火事件から5年で、遺族が会見しました。",
+   "ne": "ओसाका कितासिन्चीको क्लिनिक आगजनी घटनाको ५ वर्षमा पीडित परिवारले पत्रकार सम्मेलन गरे।",
+   "en": "Five years after the Kitashinchi clinic arson in Osaka, a bereaved family spoke to reporters.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261215de92004",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-15",
+   "cat": "society",
+   "lv": "info",
+   "ja": "陸上自衛隊の「私的訓練」の事件で、警察は病院からの連絡で知ったようです。",
+   "ne": "स्थल आत्मरक्षा बलको \"निजी तालिम\" मृत्यु घटनाबारे प्रहरीले अस्पतालको सूचनाबाट थाहा पाएको देखिन्छ।",
+   "en": "Police apparently learned of the GSDF \"private training\" death via a hospital request.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261215de92064",
    "src": "NHK"
   },
   {
