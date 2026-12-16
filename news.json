@@ -1,7 +1,97 @@
 {
- "updated": "2026-12-15 21:00",
+ "updated": "2026-12-16 09:00",
  "note": "Short summaries in our own easy Japanese, based on NHK headlines. Each item disappears 7 days after its date. Full story: NHK link.",
  "items": [
+  {
+   "d": "2026-12-16",
+   "cat": "foreigners",
+   "lv": "important",
+   "ja": "病院などの給食の仕事で、外国人材の受け入れがまた始まります。国が運用の方針をきめました。",
+   "ne": "अस्पताल आदिमा खाना तयार गर्ने काममा विदेशी कामदार फेरि लिन थालिने भयो; सरकारले नीति तय गर्‍यो।",
+   "en": "Japan will resume accepting foreign workers for meal-service work at hospitals and similar places; the operating policy was decided.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261215de91607",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-16",
+   "cat": "politics",
+   "lv": "important",
+   "ja": "高市首相が記者会見をしました。",
+   "ne": "प्रधानमन्त्री ताकाइचीले पत्रकार सम्मेलन गरिन्।",
+   "en": "PM Takaichi held a press conference.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261216de92208",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-16",
+   "cat": "world",
+   "lv": "info",
+   "ja": "G20がおわりました。ロシアに「戦争をやめて」という声が多く出ました。",
+   "ne": "G20 सम्पन्न भयो; रुसलाई \"युद्ध रोक\" भन्ने आलोचना धेरै भयो।",
+   "en": "The G20 closed, with many calls on Russia to stop the war.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261216de92193",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-16",
+   "cat": "economy",
+   "lv": "info",
+   "ja": "シャープは、亀山の第2工場を850億円でルネサスに売ります。",
+   "ne": "शार्पले कामेयामाको दोस्रो कारखाना ८५ अर्ब येनमा रेनेसासलाई बेच्ने भयो।",
+   "en": "Sharp will sell its Kameyama No.2 plant to Renesas for 85 billion yen.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261215de92155",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-16",
+   "cat": "transport",
+   "lv": "safety",
+   "ja": "山口県のJR山陽線、厚狭駅と小月駅の間で電車が止まっています。",
+   "ne": "यामागुचीमा JR सान्यो लाइन आसा र ओजुकी स्टेसनबीच रेल रोकिएको छ।",
+   "en": "JR Sanyo Line trains are suspended between Asa and Ozuki stations in Yamaguchi.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261216de92196",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-16",
+   "cat": "transport",
+   "lv": "info",
+   "ja": "年末年始に、中国地方の高速道路でこむ予測が出ました。",
+   "ne": "वर्षान्त र नयाँ वर्षमा चुगोकु क्षेत्रका एक्सप्रेसवेमा जाम हुने अनुमान सार्वजनिक भयो।",
+   "en": "Traffic jam forecasts for Chugoku-region expressways over the New Year holidays were released.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261215de92158",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-16",
+   "cat": "society",
+   "lv": "info",
+   "ja": "陸上自衛隊の隊員がなくなった事件で、もう1人の参加者にもたくさんの傷がありました。",
+   "ne": "स्थल आत्मरक्षा बल सदस्यको मृत्यु घटनामा अर्का सहभागीको शरीरमा पनि धेरै घाउ भेटिए।",
+   "en": "In the GSDF death case, another participant also had many whip-like wounds.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261216de92177",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-16",
+   "cat": "world",
+   "lv": "info",
+   "ja": "ベネズエラが1000人以上に恩赦を出しました。",
+   "ne": "भेनेजुएलाले १००० भन्दा बढीलाई आममाफी दियो।",
+   "en": "Venezuela granted amnesty to over 1,000 people.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261216de92180",
+   "src": "NHK"
+  },
+  {
+   "d": "2026-12-16",
+   "cat": "culture",
+   "lv": "info",
+   "ja": "三重県が、全国3位の生産量の伊勢茶をPRしています。",
+   "ne": "मिएले देशमै तेस्रो धेरै उत्पादन हुने इसे चियाको प्रचार गर्दैछ।",
+   "en": "Mie is promoting Ise tea, Japan's third-largest tea crop.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20261215de92166",
+   "src": "NHK"
+  },
   {
    "d": "2026-12-15",
    "cat": "foreigners",
@@ -770,216 +860,6 @@
    "ne": "स्थल आत्मरक्षा बलका सदस्यको मृत्युबारे सहभागीले \"अस्पताल जान मन छैन भनेका थिए\" भने।",
    "en": "In the GSDF member death, a participant said he had been told the member did not want to go to hospital.",
    "u": "https://news.web.nhk/newsweb/na/nd-20261210de89460",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-09",
-   "cat": "politics",
-   "lv": "important",
-   "ja": "政府は、防衛費のお金について、しばらくは増税しない案を考えています。",
-   "ne": "सरकारले रक्षा खर्चको लागि केही समय कर नबढाउने योजनाबारे विचार गर्दैछ।",
-   "en": "The government is considering a plan not to raise taxes for defense spending for now.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261208de88698",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-09",
-   "cat": "transport",
-   "lv": "important",
-   "ja": "都営バスで、自転車が原因の急ブレーキがふえています。",
-   "ne": "टोक्यो महानगरका बसमा साइकलका कारण अचानक ब्रेक लगाउनुपर्ने घटना बढेका छन्।",
-   "en": "Sudden braking on Toei buses caused by bicycles is increasing.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261209de88717",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-09",
-   "cat": "transport",
-   "lv": "safety",
-   "ja": "西武鉄道の池袋線などで電車が止まっています。",
-   "ne": "सेइबु रेलवेको इकेबुकुरो लाइनलगायतमा रेल सेवा रोकिएको छ।",
-   "en": "Trains on the Seibu Ikebukuro Line and others are suspended.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261209de88743",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-09",
-   "cat": "culture",
-   "lv": "info",
-   "ja": "ノーベル賞の坂口志文さんが、滋賀県の母校で話をしました。",
-   "ne": "नोबेल पुरस्कार विजेता साकागुची शिमोनले शिगाको आफ्नो पुरानो विद्यालयमा प्रवचन दिनुभयो।",
-   "en": "Nobel laureate Shimon Sakaguchi gave a talk at his old school in Shiga.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261209de88711",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-09",
-   "cat": "culture",
-   "lv": "info",
-   "ja": "ノーベル賞の北川進さんが記念講演をしました。",
-   "ne": "नोबेल पुरस्कार विजेता कितागावा सुसुमुले स्मारक प्रवचन दिनुभयो।",
-   "en": "Nobel laureate Susumu Kitagawa gave his Nobel lecture.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261209de88707",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-09",
-   "cat": "society",
-   "lv": "info",
-   "ja": "広島で被爆者たちが、非核三原則を守るようにすわりこみをしました。",
-   "ne": "हिरोशिमामा परमाणु बम पीडितहरूले \"तीन गैर-आणविक सिद्धान्त\" जोगाउन धर्ना दिए।",
-   "en": "Atomic bomb survivors in Hiroshima held a sit-in to keep the three non-nuclear principles.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261209de88713",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-09",
-   "cat": "safety",
-   "lv": "info",
-   "ja": "宮城県の山で女性2人の遺体が見つかった事件で、調べがつづいています。",
-   "ne": "मियागीको पहाडमा दुई महिलाको शव भेटिएको घटनाको अनुसन्धान जारी छ।",
-   "en": "Investigation continues into the case of two women found dead in the mountains in Miyagi.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261209de88742",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-09",
-   "cat": "society",
-   "lv": "info",
-   "ja": "陸上自衛隊の隊員が「私的な訓練」のあと、なくなりました。",
-   "ne": "स्थल आत्मरक्षा बलका एक सदस्यको \"निजी तालिम\" पछि मृत्यु भयो।",
-   "en": "A Ground Self-Defense Force member died after \"private training\".",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261209de88722",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-09",
-   "cat": "education",
-   "lv": "info",
-   "ja": "四国で去年のいじめの数は1万4340件でした。",
-   "ne": "शिकोकुमा गत वर्ष १४,३४० वटा बुलिङका घटना पहिचान भए।",
-   "en": "Shikoku recorded 14,340 bullying cases last school year.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261209de88739",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-09",
-   "cat": "world",
-   "lv": "info",
-   "ja": "パキスタンがアフガニスタンを攻撃しました。",
-   "ne": "पाकिस्तानले सीमा पार गरेर अफगानिस्तानमा आक्रमण गर्‍यो।",
-   "en": "Pakistan launched a cross-border attack on Afghanistan.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261209de88726",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-09",
-   "cat": "world",
-   "lv": "info",
-   "ja": "アメリカの国務省は、国際刑事裁判所（ICC）について、加盟国に対応を求めました。",
-   "ne": "अमेरिकी विदेश विभागले अन्तर्राष्ट्रिय फौजदारी अदालत (ICC) बारे सदस्य देशहरूलाई कदम चाल्न आग्रह गर्‍यो।",
-   "en": "The US State Department urged member states to act on the ICC.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261209de88733",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-09",
-   "cat": "society",
-   "lv": "info",
-   "ja": "皇后さまが63歳の誕生日をむかえました。",
-   "ne": "महारानी ६३ वर्षको हुनुभयो।",
-   "en": "The Empress turned 63.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261208de88635",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-09",
-   "cat": "transport",
-   "lv": "safety",
-   "ja": "JALとANAでシステムの問題があり、飛行機の欠航や遅れが出ました。システムはなおりましたが、影響がつづいています。",
-   "ne": "JAL र ANA मा प्रणाली समस्या आउँदा उडान रद्द र ढिलाइ भए। प्रणाली ठीक भयो तर असर अझै छ।",
-   "en": "A JAL/ANA system failure caused cancellations and delays; systems are restored but effects continue.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261209de89183",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-09",
-   "cat": "safety",
-   "lv": "important",
-   "ja": "北朝鮮が弾道ミサイルの可能性があるものを発射しました。もう落ちたと考えられています。",
-   "ne": "उत्तर कोरियाले ब्यालिस्टिक मिसाइल हुन सक्ने वस्तु प्रक्षेपण गर्‍यो, जुन खसिसकेको अनुमान छ।",
-   "en": "North Korea fired a possible ballistic missile; it is believed to have already fallen.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261209de89050",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-09",
-   "cat": "safety",
-   "lv": "safety",
-   "ja": "広島市安佐南区の歯医者で、拳銃でうたれたと通報があり、2人がなくなりました。",
-   "ne": "हिरोशिमाको आसामिनामी वडाको दन्त क्लिनिकमा पेस्तोलले गोली हानिएको खबर आयो, २ जनाको मृत्यु भयो।",
-   "en": "Two people died after a report of shooting at a dental clinic in Asaminami Ward, Hiroshima.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261209de88760",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-09",
-   "cat": "safety",
-   "lv": "info",
-   "ja": "自民党本部と首相官邸をおそった事件で、被告に懲役15年の判決が出ました。",
-   "ne": "LDP मुख्यालय र प्रधानमन्त्री निवासमा आक्रमण गर्ने प्रतिवादीलाई १५ वर्ष कैदको फैसला भयो।",
-   "en": "The defendant in the attacks on LDP headquarters and the PM office got 15 years in prison.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261209de88947",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-09",
-   "cat": "accident",
-   "lv": "info",
-   "ja": "新潟県長岡市で、工事中に職員が橋から落ちてなくなりました。",
-   "ne": "निगाताको नागाओकामा निर्माण कामका बेला एक कर्मचारी पुलबाट खसेर मृत्यु भयो।",
-   "en": "An official fell from a bridge during construction work in Nagaoka, Niigata, and died.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261209de89094",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-09",
-   "cat": "safety",
-   "lv": "info",
-   "ja": "富山市で行方不明だった50歳の女性が、海岸でなくなっているのが見つかりました。",
-   "ne": "तोयामामा हराएकी ५० वर्षीया महिलाको शव समुद्र किनारमा भेटियो।",
-   "en": "A missing 50-year-old woman from Toyama City was found dead on a beach.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261209de89251",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-09",
-   "cat": "foreigners",
-   "lv": "info",
-   "ja": "アメリカで、エヌビディアの半導体を不正に輸出したうたがいで中国人が起訴されました。",
-   "ne": "एनभिडियाको सेमिकन्डक्टर अवैध रूपमा निर्यात गरेको आरोपमा चिनियाँ नागरिकमाथि मुद्दा चलाइयो।",
-   "en": "A Chinese national was indicted over illegal export of Nvidia chips.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261209de88749",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-09",
-   "cat": "world",
-   "lv": "info",
-   "ja": "サウジアラビアの首都のビルがフーシ派に攻撃されたかもしれません。13人がけがをしました。",
-   "ne": "साउदी अरबको राजधानीको अग्लो भवनमा हुथी समूहको आक्रमण भएको हुन सक्छ, १३ जना घाइते।",
-   "en": "A high-rise in the Saudi capital may have been attacked by the Houthis; 13 injured.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261209de89042",
-   "src": "NHK"
-  },
-  {
-   "d": "2026-12-09",
-   "cat": "society",
-   "lv": "info",
-   "ja": "ハタハタがとても少なくとれず、山形県鶴岡市の行事に影響が出ています。",
-   "ne": "हाताहाता माछा निकै कम पाइएकाले यामागाताको चुरुओकाको पर्वमा असर परेको छ।",
-   "en": "A record-poor hatahata catch is affecting a traditional event in Tsuruoka, Yamagata.",
-   "u": "https://news.web.nhk/newsweb/na/nd-20261209de89112",
    "src": "NHK"
   }
  ]
