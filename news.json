@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01 09:00",
+ "updated": "2027-01-01 21:00",
  "note": "Short summaries in our own easy Japanese, based on NHK headlines. Each item disappears 7 days after its date. Full story: NHK link.",
  "items": [
   {
@@ -80,6 +80,106 @@
    "ne": "दक्षिण कोरियाको सोलमा चिसोमा पनि धेरै मानिसले नयाँ वर्ष मनाए।",
    "en": "Crowds celebrated the New Year in Seoul despite a cold wave.",
    "u": "https://news.web.nhk/newsweb/na/nd-20270101de99828",
+   "src": "NHK"
+  },
+  {
+   "d": "2027-01-01",
+   "cat": "safety",
+   "lv": "safety",
+   "ja": "元日に家の火事がつづき、横浜と長野で合わせて3人がなくなりました。",
+   "ne": "नयाँ वर्षको दिन घरमा आगलागी भइरहे; योकोहामा र नागानोमा ३ जनाको मृत्यु भयो।",
+   "en": "House fires on New Year's Day killed three people in Yokohama and Nagano.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20270101de99958",
+   "src": "NHK"
+  },
+  {
+   "d": "2027-01-01",
+   "cat": "safety",
+   "lv": "safety",
+   "ja": "福島県泉崎村の家で火事があり、2人がなくなっているのが見つかりました。",
+   "ne": "फुकुसिमाको इजुमिजाकीमा घरमा आगलागी हुँदा २ जनाको शव भेटियो।",
+   "en": "Two bodies were found after a house fire in Izumizaki, Fukushima.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20270101de99884",
+   "src": "NHK"
+  },
+  {
+   "d": "2027-01-01",
+   "cat": "weather",
+   "lv": "safety",
+   "ja": "近畿の北部と中部で大雪です。兵庫県では短い時間に雪が強くなるおそれがあります。",
+   "ne": "किन्कीको उत्तर र मध्य भागमा भारी हिमपात; ह्योगोमा छोटो समयमै हिउँ बढ्न सक्छ।",
+   "en": "Heavy snow in northern and central Kinki; snow may intensify suddenly in Hyogo.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20270101de00142",
+   "src": "NHK"
+  },
+  {
+   "d": "2027-01-01",
+   "cat": "weather",
+   "lv": "safety",
+   "ja": "東北の日本海側は、2日の夜まで暴風雪に気をつけてください。",
+   "ne": "तोहोकुको जापान सागरतर्फ २ तारिख रातिसम्म हिउँ-आँधीबाट सावधान रहनुहोस्।",
+   "en": "Northeast Sea of Japan coast: watch for blizzards through the night of the 2nd.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20270101de00092",
+   "src": "NHK"
+  },
+  {
+   "d": "2027-01-01",
+   "cat": "transport",
+   "lv": "safety",
+   "ja": "福井県では、1日と2日に雪で交通に影響が出ています。",
+   "ne": "फुकुईमा १ र २ तारिख हिउँका कारण यातायातमा असर परेको छ।",
+   "en": "Snow is disrupting traffic in Fukui on the 1st and 2nd.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20270101de00137",
+   "src": "NHK"
+  },
+  {
+   "d": "2027-01-01",
+   "cat": "society",
+   "lv": "important",
+   "ja": "能登半島地震から3年の元日、穴水町で住民が花をそなえて犠牲者をしのびました。",
+   "ne": "नोतो भूकम्पको ३ वर्ष पुगेको नयाँ वर्षमा आनामिजुमा बासिन्दाले फूल चढाएर मृतकलाई सम्झे।",
+   "en": "On the 3rd anniversary of the Noto quake, Anamizu residents laid flowers for the victims.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20270101de00098",
+   "src": "NHK"
+  },
+  {
+   "d": "2027-01-01",
+   "cat": "society",
+   "lv": "info",
+   "ja": "皇居で「新年祝賀の儀」があり、天皇陛下が新年のあいさつをしました。",
+   "ne": "इम्पेरियल प्यालेसमा नयाँ वर्ष समारोह भयो; सम्राटले नयाँ वर्षको शुभकामना दिनुभयो।",
+   "en": "The New Year celebration ceremony was held at the Imperial Palace.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20270101de99969",
+   "src": "NHK"
+  },
+  {
+   "d": "2027-01-01",
+   "cat": "culture",
+   "lv": "info",
+   "ja": "なおした首里城の正殿で、新年をいわいました。",
+   "ne": "पुनर्निर्माण गरिएको शुरी महलको मुख्य भवनमा नयाँ वर्ष मनाइयो।",
+   "en": "New Year was celebrated at the restored main hall of Shuri Castle in Naha.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20270101de99952",
+   "src": "NHK"
+  },
+  {
+   "d": "2027-01-01",
+   "cat": "culture",
+   "lv": "info",
+   "ja": "北海道神宮は、初詣の人でにぎわいました。",
+   "ne": "होक्काइडो जिङ्गु मन्दिरमा नयाँ वर्षको पूजा गर्न धेरै मानिस आए।",
+   "en": "Hokkaido Jingu was crowded with New Year visitors.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20270101de99977",
+   "src": "NHK"
+  },
+  {
+   "d": "2027-01-01",
+   "cat": "society",
+   "lv": "info",
+   "ja": "長崎で、元日に被爆者たちが核兵器をなくすよう座りこみをしました。",
+   "ne": "नागासाकीमा नयाँ वर्षको दिन परमाणु बम पीडितहरूले आणविक हतियार हटाउन धर्ना दिए।",
+   "en": "Atomic bomb survivors in Nagasaki held a New Year's Day sit-in against nuclear weapons.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20270101de00007",
    "src": "NHK"
   },
   {
