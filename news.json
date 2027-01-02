@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02 09:00",
+ "updated": "2027-01-02 21:00",
  "note": "Short summaries in our own easy Japanese, based on NHK headlines. Each item disappears 7 days after its date. Full story: NHK link.",
  "items": [
   {
@@ -90,6 +90,76 @@
    "ne": "यस वर्ष जापानको अर्थतन्त्र बिस्तारै बढ्ने अनुमान छ।",
    "en": "Japan's economy is expected to grow moderately this year.",
    "u": "https://news.web.nhk/newsweb/na/nd-20270101de00168",
+   "src": "NHK"
+  },
+  {
+   "d": "2027-01-02",
+   "cat": "world",
+   "lv": "important",
+   "ja": "アメリカとイスラエルが、イランへの大きな攻撃をまた始めました。",
+   "ne": "अमेरिका र इजरायलले इरानमाथि फेरि ठूलो आक्रमण सुरु गरे।",
+   "en": "The US and Israel resumed large-scale attacks on Iran.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20270102de00263",
+   "src": "NHK"
+  },
+  {
+   "d": "2027-01-02",
+   "cat": "weather",
+   "lv": "safety",
+   "ja": "北海道では3日まで暴風雪がつづきます。交通に気をつけてください。",
+   "ne": "होक्काइडोमा ३ तारिखसम्म हिउँ-आँधी जारी रहनेछ; यातायातमा सावधान।",
+   "en": "Blizzards continue in Hokkaido through the 3rd; watch for transport trouble.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20270102de00508",
+   "src": "NHK"
+  },
+  {
+   "d": "2027-01-02",
+   "cat": "weather",
+   "lv": "safety",
+   "ja": "新潟、長野、群馬では3日にかけて大雪になりそうです。",
+   "ne": "निगाता, नागानो र गुन्मामा ३ तारिखसम्म भारी हिमपात हुने सम्भावना छ।",
+   "en": "Heavy snow expected in Niigata, Nagano and Gunma through the 3rd.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20270102de00509",
+   "src": "NHK"
+  },
+  {
+   "d": "2027-01-02",
+   "cat": "weather",
+   "lv": "safety",
+   "ja": "東北の日本海側では、3日にかけて暴風雪に警戒してください。",
+   "ne": "तोहोकुको जापान सागरतर्फ ३ तारिखसम्म हिउँ-आँधीबाट सावधान।",
+   "en": "Watch for blizzards on the Tohoku Sea of Japan side through the 3rd.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20270102de00536",
+   "src": "NHK"
+  },
+  {
+   "d": "2027-01-02",
+   "cat": "weather",
+   "lv": "safety",
+   "ja": "石川県では3日にかけて大雪のおそれがあります。特に朝まで注意してください。",
+   "ne": "इशिकावामा ३ तारिखसम्म भारी हिमपात हुन सक्छ; विशेषगरी बिहानसम्म सावधान।",
+   "en": "Heavy snow possible in Ishikawa through the 3rd, especially until morning.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20270102de00484",
+   "src": "NHK"
+  },
+  {
+   "d": "2027-01-02",
+   "cat": "transport",
+   "lv": "info",
+   "ja": "北陸自動車道の敦賀ICから今庄ICの下りの通行止めが解除されました。",
+   "ne": "होकुरिकु एक्सप्रेसवे चुरुगा–इमाजो खण्ड (तलतर्फ) फेरि खुल्यो।",
+   "en": "The Hokuriku Expressway closure between Tsuruga and Imajo ICs (downbound) was lifted.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20270102de00520",
+   "src": "NHK"
+  },
+  {
+   "d": "2027-01-02",
+   "cat": "sports",
+   "lv": "info",
+   "ja": "箱根駅伝の往路は、早稲田大学が19年ぶりに優勝しました。",
+   "ne": "हाकोने इकिदेन दौडको पहिलो दिन वासेदा विश्वविद्यालयले १९ वर्षपछि जित्यो।",
+   "en": "Waseda won the first day of the Hakone Ekiden for the first time in 19 years.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20270102de00225",
    "src": "NHK"
   },
   {
