@@ -1,7 +1,97 @@
 {
- "updated": "2027-01-01 21:00",
+ "updated": "2027-01-02 09:00",
  "note": "Short summaries in our own easy Japanese, based on NHK headlines. Each item disappears 7 days after its date. Full story: NHK link.",
  "items": [
+  {
+   "d": "2027-01-02",
+   "cat": "transport",
+   "lv": "safety",
+   "ja": "大雪で飛行機の一部が欠航しています。新幹線も止まるかもしれません。",
+   "ne": "भारी हिमपातले केही उडान रद्द भए; सिन्कानसेन पनि रोकिन सक्छ।",
+   "en": "Some flights are cancelled due to snow; shinkansen services may also be suspended.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20270102de00222",
+   "src": "NHK"
+  },
+  {
+   "d": "2027-01-02",
+   "cat": "transport",
+   "lv": "safety",
+   "ja": "東海北陸自動車道などで、午前2時から予防のため通行止めになりました。",
+   "ne": "तोकाई-होकुरिकु एक्सप्रेसवेलगायतमा बिहान २ बजेदेखि सावधानीका लागि बाटो बन्द गरियो।",
+   "en": "Precautionary closures began at 2 a.m. on the Tokai-Hokuriku Expressway and others.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20270102de00207",
+   "src": "NHK"
+  },
+  {
+   "d": "2027-01-02",
+   "cat": "weather",
+   "lv": "safety",
+   "ja": "強い冬型の天気で、山の近くを中心に大雪のおそれがあります。",
+   "ne": "कडा जाडो मौसमले पहाडी क्षेत्रमा भारी हिमपात हुन सक्छ।",
+   "en": "A strong winter pattern may bring heavy snow, mainly in mountain areas.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20270102de00234",
+   "src": "NHK"
+  },
+  {
+   "d": "2027-01-02",
+   "cat": "weather",
+   "lv": "safety",
+   "ja": "東北地方は大荒れの天気になりそうです。交通に気をつけてください。",
+   "ne": "तोहोकुमा मौसम निकै खराब हुने देखिन्छ; यातायातमा सावधान।",
+   "en": "Stormy weather is expected in Tohoku; watch for transport disruption.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20270102de00245",
+   "src": "NHK"
+  },
+  {
+   "d": "2027-01-02",
+   "cat": "weather",
+   "lv": "safety",
+   "ja": "四国では3日の昼前まで、平地でも大雪になるおそれがあります。",
+   "ne": "शिकोकुमा ३ तारिख दिउँसोअघिसम्म समथर भूभागमा पनि भारी हिमपात हुन सक्छ।",
+   "en": "Heavy snow is possible even on low ground in Shikoku until late morning on the 3rd.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20270102de00230",
+   "src": "NHK"
+  },
+  {
+   "d": "2027-01-02",
+   "cat": "weather",
+   "lv": "info",
+   "ja": "近畿北部では、1週間ぐらい雪がつづくかもしれません。",
+   "ne": "किन्कीको उत्तरी भागमा करिब एक हप्ता हिउँ परिरहन सक्छ।",
+   "en": "Northern Kinki may see intermittent snow for about a week.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20270102de00243",
+   "src": "NHK"
+  },
+  {
+   "d": "2027-01-02",
+   "cat": "transport",
+   "lv": "safety",
+   "ja": "JRの宗谷線と石北線は、一日中電車が止まります。",
+   "ne": "JR सोया लाइन र सेकिहोकु लाइन दिनभर बन्द रहनेछन्।",
+   "en": "JR Soya and Sekihoku lines are suspended all day.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20270102de00231",
+   "src": "NHK"
+  },
+  {
+   "d": "2027-01-02",
+   "cat": "weather",
+   "lv": "safety",
+   "ja": "北海道豊富町で暴風雪のため国道40号が通行止めになり、避難所が開かれました。",
+   "ne": "होक्काइडोको तोयोतोमीमा हिउँ-आँधीले राष्ट्रिय राजमार्ग ४० बन्द भयो, आश्रयस्थल खोलियो।",
+   "en": "Blizzards closed Route 40 in Toyotomi, Hokkaido; an evacuation shelter was opened.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20270102de00211",
+   "src": "NHK"
+  },
+  {
+   "d": "2027-01-02",
+   "cat": "economy",
+   "lv": "info",
+   "ja": "ことしの日本の経済は、ゆっくり成長する見通しです。",
+   "ne": "यस वर्ष जापानको अर्थतन्त्र बिस्तारै बढ्ने अनुमान छ।",
+   "en": "Japan's economy is expected to grow moderately this year.",
+   "u": "https://news.web.nhk/newsweb/na/nd-20270101de00168",
+   "src": "NHK"
+  },
   {
    "d": "2027-01-01",
    "cat": "weather",
